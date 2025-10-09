@@ -1,0 +1,45 @@
+import type { Item, WidgetsConfig, TrackedChannelsConfig } from '@/types';
+
+class DataClient {
+  private cache: Map<string, any> = new Map();
+
+  async fetchJSON<T>(path: string): Promise<T> {
+    if (this.cache.has(path)) {
+      return this.cache.get(path);
+    }
+
+    const response = await fetch(path);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch ${path}`);
+    }
+
+    const data = await response.json();
+    this.cache.set(path, data);
+    return data;
+  }
+
+  async getWidgets(): Promise<WidgetsConfig> {
+    return this.fetchJSON<WidgetsConfig>('/data/widgets.json');
+  }
+
+  async getItems(): Promise<Item[]> {
+    return this.fetchJSON<Item[]>('/data/items.json');
+  }
+
+  async getTrackedChannels(): Promise<TrackedChannelsConfig> {
+    return this.fetchJSON<TrackedChannelsConfig>('/data/tracked_channels.json');
+  }
+
+  async getItemById(id: string): Promise<Item | undefined> {
+    const items = await this.getItems();
+    return items.find(item => item.id === id);
+  }
+
+  clearCache() {
+    this.cache.clear();
+  }
+}
+
+export const dataClient = new DataClient();
+
+

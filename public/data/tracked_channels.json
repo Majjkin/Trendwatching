@@ -1,0 +1,20 @@
+{
+  "news": [
+    {"id": "vc_ru", "name": "vc.ru"},
+    {"id": "rbk", "name": "РБК"},
+    {"id": "tass", "name": "ТАСС"},
+    {"id": "interfax", "name": "Интерфакс"},
+    {"id": "kommersant", "name": "Коммерсантъ"},
+    {"id": "vedomosti", "name": "Ведомости"}
+  ],
+  "perf": [
+    {"id": "brand_zara", "name": "@zara"},
+    {"id": "brand_hm", "name": "@hm"},
+    {"id": "brand_mango", "name": "@mango"},
+    {"id": "brand_nike", "name": "@nike"},
+    {"id": "brand_adidas", "name": "@adidas"},
+    {"id": "brand_uniqlo", "name": "@uniqlo"}
+  ]
+}
+
+

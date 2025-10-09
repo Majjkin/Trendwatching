@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-tiktok-gray-200;
+  }
+  
+  body {
+    @apply bg-tiktok-gray-50 text-tiktok-gray-900 font-sans antialiased;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 active:scale-95;
+  }
+  
+  .btn-primary {
+    @apply btn bg-tiktok-red text-white hover:bg-tiktok-red/90 shadow-sm hover:shadow-md;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-white text-tiktok-gray-900 border border-tiktok-gray-300 hover:bg-tiktok-gray-50;
+  }
+  
+  .btn-ghost {
+    @apply btn bg-transparent text-tiktok-gray-700 hover:bg-tiktok-gray-100;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-tiktok-gray-200 hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .input {
+    @apply w-full px-4 py-2.5 rounded-lg border border-tiktok-gray-300 bg-white text-tiktok-gray-900 placeholder:text-tiktok-gray-400 focus:outline-none focus:ring-2 focus:ring-tiktok-red/20 focus:border-tiktok-red transition-all;
+  }
+  
+  .chip {
+    @apply px-3 py-1.5 rounded-full text-sm font-medium bg-tiktok-gray-100 text-tiktok-gray-700 hover:bg-tiktok-gray-200 cursor-pointer transition-colors duration-200;
+  }
+  
+  .chip-active {
+    @apply chip bg-tiktok-red text-white hover:bg-tiktok-red/90;
+  }
+  
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-semibold;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-tiktok-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-tiktok-gray-300 rounded-full hover:bg-tiktok-gray-400;
+}

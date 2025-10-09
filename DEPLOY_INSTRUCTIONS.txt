@@ -1,0 +1,138 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║     TREND WATCHING — ИНСТРУКЦИИ ПО ДЕПЛОЮ НА СЕРВЕР              ║
+║                    v1.1.0 (Final)                                 ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+СЕРВЕР: 94.183.184.171
+ПОЛЬЗОВАТЕЛЬ: root
+ПУТЬ НА СЕРВЕРЕ: /var/www/trend-watching
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ШАГ 1: ЗАГРУЗКА НА СЕРВЕР
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Откройте терминал и выполните (будет запрошен пароль):
+
+cd /Users/mayalikhareva/UA
+scp trend-watching-v1.1.0.tar.gz root@94.183.184.171:/tmp/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ШАГ 2: ПОДКЛЮЧЕНИЕ К СЕРВЕРУ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ssh root@94.183.184.171
+
+(Введите пароль)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ШАГ 3: УСТАНОВКА НА СЕРВЕРЕ (выполнить на сервере)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Создание директории
+mkdir -p /var/www/trend-watching
+
+# Резервная копия (если есть старая версия)
+if [ -d "/var/www/trend-watching/index.html" ]; then
+    mv /var/www/trend-watching /var/www/trend-watching.backup.$(date +%Y%m%d-%H%M%S)
+    mkdir -p /var/www/trend-watching
+fi
+
+# Распаковка
+tar -xzf /tmp/trend-watching-v1.1.0.tar.gz -C /var/www/trend-watching
+
+# Права доступа
+chown -R www-data:www-data /var/www/trend-watching
+chmod -R 755 /var/www/trend-watching
+
+# Удаление архива
+rm /tmp/trend-watching-v1.1.0.tar.gz
+
+echo "✅ Файлы установлены!"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ШАГ 4: НАСТРОЙКА NGINX (выполнить на сервере)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Создание конфигурации
+cat > /etc/nginx/sites-available/trend-watching << 'EOF'
+server {
+    listen 80;
+    server_name 94.183.184.171;
+    
+    root /var/www/trend-watching;
+    index index.html;
+    
+    # Gzip сжатие
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml text/javascript;
+    
+    # SPA routing
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+    
+    # Кэширование статики
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+}
+EOF
+
+# Активация
+ln -sf /etc/nginx/sites-available/trend-watching /etc/nginx/sites-enabled/
+
+# Удаление дефолтной конфигурации (если мешает)
+rm -f /etc/nginx/sites-enabled/default
+
+# Проверка
+nginx -t
+
+# Перезагрузка
+systemctl reload nginx
+
+echo "✅ Nginx настроен!"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ШАГ 5: ПРОВЕРКА
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# На сервере проверить статус
+systemctl status nginx
+
+# Выйти с сервера
+exit
+
+# На локальном компьютере открыть браузер:
+http://94.183.184.171
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Если Nginx не запускается:
+- journalctl -xe | tail -50
+- nginx -t
+
+Если сайт не открывается:
+- curl http://localhost (на сервере)
+- Проверить firewall: ufw status
+
+Если 404:
+- Проверить: ls -la /var/www/trend-watching
+- Должны быть: index.html, assets/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ГОТОВО! 🎉
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ваш сайт должен быть доступен по адресу:
+→ http://94.183.184.171
+
+Следующие шаги:
+1. Проверить работу всех страниц
+2. Настроить домен (опционально)
+3. Установить SSL (Let's Encrypt)
+

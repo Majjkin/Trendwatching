@@ -1,0 +1,31 @@
+{
+  "news": {
+    "topByViews": ["news_1", "news_2", "news_3", "news_4", "news_5"],
+    "topByTrend": ["news_2", "news_1", "news_5", "news_3", "news_4"],
+    "topByReactions": ["news_3", "news_2", "news_1", "news_5", "news_4"]
+  },
+  "ideaOfWeek": {
+    "title": "Укороченные носки и кружева",
+    "visuals": ["мягкий свет", "макро кружева", "лёгкая зернистость"],
+    "topByViews": ["post_1", "post_2", "post_3", "post_4", "post_5"],
+    "topByTrend": ["post_2", "post_1", "post_5", "post_3", "post_4"],
+    "topByReactions": ["post_3", "post_2", "post_1", "post_5", "post_4"]
+  },
+  "viralPosts": {
+    "topByViews": ["post_6", "post_7", "post_8", "post_9", "post_10"],
+    "topByTrend": ["post_7", "post_6", "post_10", "post_8", "post_9"],
+    "topByReactions": ["post_8", "post_7", "post_6", "post_10", "post_9"]
+  },
+  "products": {
+    "topByViews": ["post_11", "post_12", "post_13", "post_14", "post_15"],
+    "topByTrend": ["post_12", "post_11", "post_15", "post_13", "post_14"],
+    "topByReactions": ["post_13", "post_12", "post_11", "post_15", "post_14"]
+  },
+  "creators": {
+    "topByViews": ["post_16", "post_17", "post_18", "post_19", "post_20"],
+    "topByTrend": ["post_17", "post_16", "post_20", "post_18", "post_19"],
+    "topByReactions": ["post_18", "post_17", "post_16", "post_20", "post_19"]
+  }
+}
+
+
