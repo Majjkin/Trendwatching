@@ -4,17 +4,23 @@ class DataClient {
   private cache: Map<string, any> = new Map();
 
   async fetchJSON<T>(path: string): Promise<T> {
-    if (this.cache.has(path)) {
+    // В dev режиме добавляем timestamp для обхода кэша
+    const isDev = import.meta.env.DEV;
+    const cacheKey = isDev ? `${path}?t=${Date.now()}` : path;
+    
+    if (!isDev && this.cache.has(path)) {
       return this.cache.get(path);
     }
 
-    const response = await fetch(path);
+    const response = await fetch(cacheKey);
     if (!response.ok) {
       throw new Error(`Failed to fetch ${path}`);
     }
 
     const data = await response.json();
-    this.cache.set(path, data);
+    if (!isDev) {
+      this.cache.set(path, data);
+    }
     return data;
   }
 
