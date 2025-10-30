@@ -16,7 +16,7 @@
     "badges": [
       "Новость часа"
     ],
-    "createdAt": "2025-10-07T10:00:00Z"
+    "createdAt": "2025-10-29T04:43:38Z"
   },
   {
     "id": "news_2",
@@ -32,7 +32,7 @@
       "reactions_total": 890,
       "trend_score": 1.6
     },
-    "createdAt": "2025-10-07T12:00:00Z"
+    "createdAt": "2025-10-30T04:43:38Z"
   },
   {
     "id": "news_3",
@@ -48,7 +48,7 @@
       "reactions_total": 2100,
       "trend_score": 1.4
     },
-    "createdAt": "2025-10-06T14:00:00Z"
+    "createdAt": "2025-10-24T09:43:38Z"
   },
   {
     "id": "news_4",
@@ -64,7 +64,7 @@
       "reactions_total": 780,
       "trend_score": 1.3
     },
-    "createdAt": "2025-10-06T09:00:00Z"
+    "createdAt": "2025-10-26T06:43:38Z"
   },
   {
     "id": "news_5",
@@ -80,7 +80,7 @@
       "reactions_total": 1500,
       "trend_score": 1.7
     },
-    "createdAt": "2025-10-05T11:00:00Z"
+    "createdAt": "2025-10-28T14:43:38Z"
   },
   {
     "id": "post_1",
@@ -102,7 +102,7 @@
     "badges": [
       "Идея недели"
     ],
-    "createdAt": "2025-10-07T16:00:00Z"
+    "createdAt": "2025-10-28T20:43:38Z"
   },
   {
     "id": "post_2",
@@ -121,7 +121,7 @@
       "comments": 2100,
       "trend_score": 1.7
     },
-    "createdAt": "2025-10-07T14:00:00Z"
+    "createdAt": "2025-10-29T21:43:38Z"
   },
   {
     "id": "post_3",
@@ -138,7 +138,7 @@
       "reactions_total": 12000,
       "trend_score": 1.5
     },
-    "createdAt": "2025-10-07T11:00:00Z"
+    "createdAt": "2025-10-29T22:43:38Z"
   },
   {
     "id": "post_4",
@@ -157,7 +157,7 @@
       "comments": 8900,
       "trend_score": 2.1
     },
-    "createdAt": "2025-10-06T18:00:00Z"
+    "createdAt": "2025-10-27T15:43:38Z"
   },
   {
     "id": "post_5",
@@ -176,7 +176,7 @@
       "comments": 1890,
       "trend_score": 1.6
     },
-    "createdAt": "2025-10-06T15:00:00Z"
+    "createdAt": "2025-10-25T06:43:38Z"
   },
   {
     "id": "post_6",
@@ -198,7 +198,7 @@
     "badges": [
       "Пост дня"
     ],
-    "createdAt": "2025-10-07T19:00:00Z"
+    "createdAt": "2025-10-25T21:43:38Z"
   },
   {
     "id": "post_7",
@@ -217,7 +217,7 @@
       "comments": 5600,
       "trend_score": 1.9
     },
-    "createdAt": "2025-10-07T13:00:00Z"
+    "createdAt": "2025-10-25T18:43:38Z"
   },
   {
     "id": "post_8",
@@ -234,7 +234,7 @@
       "reactions_total": 18000,
       "trend_score": 1.7
     },
-    "createdAt": "2025-10-06T12:00:00Z"
+    "createdAt": "2025-10-25T23:43:38Z"
   },
   {
     "id": "post_9",
@@ -253,7 +253,7 @@
       "comments": 18000,
       "trend_score": 2.5
     },
-    "createdAt": "2025-10-05T20:00:00Z"
+    "createdAt": "2025-10-28T23:43:38Z"
   },
   {
     "id": "post_10",
@@ -272,7 +272,7 @@
       "comments": 2300,
       "trend_score": 1.6
     },
-    "createdAt": "2025-10-05T08:00:00Z"
+    "createdAt": "2025-10-25T21:43:38Z"
   },
   {
     "id": "post_11",
@@ -294,7 +294,7 @@
     "badges": [
       "Товар недели"
     ],
-    "createdAt": "2025-10-07T15:00:00Z"
+    "createdAt": "2025-10-28T11:43:38Z"
   },
   {
     "id": "post_12",
@@ -313,7 +313,7 @@
       "comments": 4200,
       "trend_score": 1.8
     },
-    "createdAt": "2025-10-06T17:00:00Z"
+    "createdAt": "2025-10-26T02:43:38Z"
   },
   {
     "id": "post_13",
@@ -330,7 +330,7 @@
       "reactions_total": 21000,
       "trend_score": 1.7
     },
-    "createdAt": "2025-10-06T10:00:00Z"
+    "createdAt": "2025-10-27T13:43:38Z"
   },
   {
     "id": "post_14",
@@ -349,7 +349,7 @@
       "comments": 7800,
       "trend_score": 2.0
     },
-    "createdAt": "2025-10-05T16:00:00Z"
+    "createdAt": "2025-10-28T13:43:38Z"
   },
   {
     "id": "post_15",
@@ -368,7 +368,7 @@
       "comments": 3400,
       "trend_score": 1.7
     },
-    "createdAt": "2025-10-05T13:00:00Z"
+    "createdAt": "2025-10-28T06:43:38Z"
   },
   {
     "id": "post_16",
@@ -390,7 +390,7 @@
     "badges": [
       "Автор дня"
     ],
-    "createdAt": "2025-10-07T12:00:00Z"
+    "createdAt": "2025-10-23T20:43:38Z"
   },
   {
     "id": "post_17",
@@ -409,7 +409,7 @@
       "comments": 6700,
       "trend_score": 1.9
     },
-    "createdAt": "2025-10-06T14:00:00Z"
+    "createdAt": "2025-10-23T19:43:38Z"
   },
   {
     "id": "post_18",
@@ -426,7 +426,7 @@
       "reactions_total": 28000,
       "trend_score": 1.8
     },
-    "createdAt": "2025-10-06T09:00:00Z"
+    "createdAt": "2025-10-29T18:43:38Z"
   },
   {
     "id": "post_19",
@@ -445,7 +445,7 @@
       "comments": 4900,
       "trend_score": 1.8
     },
-    "createdAt": "2025-10-05T11:00:00Z"
+    "createdAt": "2025-10-24T07:43:38Z"
   },
   {
     "id": "post_20",
@@ -464,7 +464,7 @@
       "comments": 5100,
       "trend_score": 1.8
     },
-    "createdAt": "2025-10-05T10:00:00Z"
+    "createdAt": "2025-10-27T23:43:38Z"
   },
   {
     "id": "news_6",
@@ -480,7 +480,7 @@
       "reactions_total": 950,
       "trend_score": 1.5
     },
-    "createdAt": "2025-10-06T16:00:00Z"
+    "createdAt": "2025-10-25T16:43:38Z"
   },
   {
     "id": "news_7",
@@ -496,7 +496,7 @@
       "reactions_total": 720,
       "trend_score": 1.4
     },
-    "createdAt": "2025-10-06T13:00:00Z"
+    "createdAt": "2025-10-27T04:43:38Z"
   },
   {
     "id": "news_8",
@@ -512,7 +512,7 @@
       "reactions_total": 1100,
       "trend_score": 1.6
     },
-    "createdAt": "2025-10-05T18:00:00Z"
+    "createdAt": "2025-10-23T19:43:38Z"
   },
   {
     "id": "news_9",
@@ -528,7 +528,7 @@
       "reactions_total": 680,
       "trend_score": 1.3
     },
-    "createdAt": "2025-10-05T14:00:00Z"
+    "createdAt": "2025-10-26T05:43:38Z"
   },
   {
     "id": "news_10",
@@ -544,7 +544,7 @@
       "reactions_total": 1050,
       "trend_score": 1.7
     },
-    "createdAt": "2025-10-04T11:00:00Z"
+    "createdAt": "2025-10-27T07:43:38Z"
   },
   {
     "id": "news_11",
@@ -560,7 +560,7 @@
       "reactions_total": 1450,
       "trend_score": 1.9
     },
-    "createdAt": "2025-10-04T09:00:00Z"
+    "createdAt": "2025-10-27T13:43:38Z"
   },
   {
     "id": "news_12",
@@ -576,7 +576,7 @@
       "reactions_total": 590,
       "trend_score": 1.2
     },
-    "createdAt": "2025-10-03T15:00:00Z"
+    "createdAt": "2025-10-24T08:43:38Z"
   },
   {
     "id": "news_13",
@@ -592,7 +592,7 @@
       "reactions_total": 780,
       "trend_score": 1.4
     },
-    "createdAt": "2025-10-03T12:00:00Z"
+    "createdAt": "2025-10-28T01:43:38Z"
   },
   {
     "id": "news_14",
@@ -608,7 +608,7 @@
       "reactions_total": 2300,
       "trend_score": 2.0
     },
-    "createdAt": "2025-10-07T17:00:00Z"
+    "createdAt": "2025-10-25T02:43:38Z"
   },
   {
     "id": "news_15",
@@ -624,7 +624,7 @@
       "reactions_total": 1680,
       "trend_score": 1.8
     },
-    "createdAt": "2025-10-07T08:00:00Z"
+    "createdAt": "2025-10-26T11:43:38Z"
   },
   {
     "id": "news_16",
@@ -640,7 +640,7 @@
       "reactions_total": 920,
       "trend_score": 1.5
     },
-    "createdAt": "2025-10-06T11:00:00Z"
+    "createdAt": "2025-10-29T03:43:38Z"
   },
   {
     "id": "news_17",
@@ -656,7 +656,7 @@
       "reactions_total": 2890,
       "trend_score": 2.1
     },
-    "createdAt": "2025-10-05T15:00:00Z"
+    "createdAt": "2025-10-26T22:43:38Z"
   },
   {
     "id": "news_18",
@@ -672,7 +672,7 @@
       "reactions_total": 1540,
       "trend_score": 1.7
     },
-    "createdAt": "2025-10-04T14:00:00Z"
+    "createdAt": "2025-10-23T14:43:38Z"
   },
   {
     "id": "news_19",
@@ -688,7 +688,7 @@
       "reactions_total": 1120,
       "trend_score": 1.6
     },
-    "createdAt": "2025-10-03T16:00:00Z"
+    "createdAt": "2025-10-25T09:43:38Z"
   },
   {
     "id": "news_20",
@@ -704,7 +704,7 @@
       "reactions_total": 1890,
       "trend_score": 1.9
     },
-    "createdAt": "2025-10-02T10:00:00Z"
+    "createdAt": "2025-10-29T13:43:38Z"
   },
   {
     "id": "post_21",
@@ -723,7 +723,7 @@
       "comments": 4200,
       "trend_score": 1.8
     },
-    "createdAt": "2025-10-07T09:00:00Z"
+    "createdAt": "2025-10-25T14:43:38Z"
   },
   {
     "id": "post_22",
@@ -742,7 +742,7 @@
       "comments": 3100,
       "trend_score": 1.7
     },
-    "createdAt": "2025-10-06T20:00:00Z"
+    "createdAt": "2025-10-26T05:43:38Z"
   },
   {
     "id": "post_23",
@@ -759,7 +759,7 @@
       "reactions_total": 16000,
       "trend_score": 1.6
     },
-    "createdAt": "2025-10-06T08:00:00Z"
+    "createdAt": "2025-10-25T08:43:38Z"
   },
   {
     "id": "post_24",
@@ -778,7 +778,7 @@
       "comments": 6800,
       "trend_score": 1.9
     },
-    "createdAt": "2025-10-05T19:00:00Z"
+    "createdAt": "2025-10-25T15:43:38Z"
   },
   {
     "id": "post_25",
@@ -797,7 +797,7 @@
       "comments": 2400,
       "trend_score": 1.6
     },
-    "createdAt": "2025-10-05T12:00:00Z"
+    "createdAt": "2025-10-27T00:43:38Z"
   },
   {
     "id": "post_26",
@@ -816,7 +816,7 @@
       "comments": 5200,
       "trend_score": 1.8
     },
-    "createdAt": "2025-10-04T16:00:00Z"
+    "createdAt": "2025-10-29T18:43:38Z"
   },
   {
     "id": "post_27",
@@ -835,7 +835,7 @@
       "comments": 3600,
       "trend_score": 1.7
     },
-    "createdAt": "2025-10-04T13:00:00Z"
+    "createdAt": "2025-10-29T14:43:38Z"
   },
   {
     "id": "post_28",
@@ -852,7 +852,7 @@
       "reactions_total": 23000,
       "trend_score": 1.7
     },
-    "createdAt": "2025-10-04T07:00:00Z"
+    "createdAt": "2025-10-28T10:43:38Z"
   },
   {
     "id": "post_29",
@@ -871,7 +871,7 @@
       "comments": 8600,
       "trend_score": 2.0
     },
-    "createdAt": "2025-10-03T18:00:00Z"
+    "createdAt": "2025-10-23T13:43:38Z"
   },
   {
     "id": "post_30",
@@ -890,7 +890,7 @@
       "comments": 2900,
       "trend_score": 1.7
     },
-    "createdAt": "2025-10-03T11:00:00Z"
+    "createdAt": "2025-10-26T16:43:38Z"
   },
   {
     "id": "post_31",
@@ -909,7 +909,7 @@
       "comments": 7100,
       "trend_score": 2.0
     },
-    "createdAt": "2025-10-07T07:00:00Z"
+    "createdAt": "2025-10-30T07:43:38Z"
   },
   {
     "id": "post_32",
@@ -928,7 +928,7 @@
       "comments": 4500,
       "trend_score": 1.8
     },
-    "createdAt": "2025-10-07T06:00:00Z"
+    "createdAt": "2025-10-28T12:43:38Z"
   },
   {
     "id": "post_33",
@@ -945,7 +945,7 @@
       "reactions_total": 26000,
       "trend_score": 1.7
     },
-    "createdAt": "2025-10-06T19:00:00Z"
+    "createdAt": "2025-10-25T11:43:38Z"
   },
   {
     "id": "post_34",
@@ -964,7 +964,7 @@
       "comments": 6200,
       "trend_score": 1.9
     },
-    "createdAt": "2025-10-06T07:00:00Z"
+    "createdAt": "2025-10-29T10:43:38Z"
   },
   {
     "id": "post_35",
@@ -983,7 +983,7 @@
       "comments": 5800,
       "trend_score": 1.9
     },
-    "createdAt": "2025-10-05T17:00:00Z"
+    "createdAt": "2025-10-27T03:43:38Z"
   },
   {
     "id": "post_36",
@@ -1002,7 +1002,7 @@
       "comments": 9100,
       "trend_score": 2.1
     },
-    "createdAt": "2025-10-05T14:00:00Z"
+    "createdAt": "2025-10-26T06:43:38Z"
   },
   {
     "id": "post_37",
@@ -1021,7 +1021,7 @@
       "comments": 4100,
       "trend_score": 1.8
     },
-    "createdAt": "2025-10-04T12:00:00Z"
+    "createdAt": "2025-10-26T18:43:38Z"
   },
   {
     "id": "post_38",
@@ -1038,7 +1038,7 @@
       "reactions_total": 31000,
       "trend_score": 1.8
     },
-    "createdAt": "2025-10-04T08:00:00Z"
+    "createdAt": "2025-10-27T22:43:38Z"
   },
   {
     "id": "post_39",
@@ -1057,7 +1057,7 @@
       "comments": 5900,
       "trend_score": 1.9
     },
-    "createdAt": "2025-10-03T17:00:00Z"
+    "createdAt": "2025-10-30T06:43:38Z"
   },
   {
     "id": "post_40",
@@ -1076,7 +1076,7 @@
       "comments": 6700,
       "trend_score": 2.0
     },
-    "createdAt": "2025-10-03T10:00:00Z"
+    "createdAt": "2025-10-23T22:43:38Z"
   },
   {
     "id": "post_41",
@@ -1095,7 +1095,7 @@
       "comments": 5400,
       "trend_score": 1.9
     },
-    "createdAt": "2025-10-02T18:00:00Z"
+    "createdAt": "2025-10-24T10:43:38Z"
   },
   {
     "id": "post_42",
@@ -1114,7 +1114,7 @@
       "comments": 4800,
       "trend_score": 1.8
     },
-    "createdAt": "2025-10-02T15:00:00Z"
+    "createdAt": "2025-10-29T23:43:38Z"
   },
   {
     "id": "post_43",
@@ -1131,7 +1131,7 @@
       "reactions_total": 38000,
       "trend_score": 1.9
     },
-    "createdAt": "2025-10-02T11:00:00Z"
+    "createdAt": "2025-10-29T19:43:38Z"
   },
   {
     "id": "post_44",
@@ -1150,7 +1150,7 @@
       "comments": 7400,
       "trend_score": 2.0
     },
-    "createdAt": "2025-10-02T08:00:00Z"
+    "createdAt": "2025-10-28T08:43:38Z"
   },
   {
     "id": "post_45",
@@ -1169,7 +1169,7 @@
       "comments": 4600,
       "trend_score": 1.8
     },
-    "createdAt": "2025-10-01T16:00:00Z"
+    "createdAt": "2025-10-28T21:43:38Z"
   },
   {
     "id": "post_46",
@@ -1188,7 +1188,7 @@
       "comments": 6500,
       "trend_score": 1.9
     },
-    "createdAt": "2025-10-01T13:00:00Z"
+    "createdAt": "2025-10-24T08:43:38Z"
   },
   {
     "id": "post_47",
@@ -1207,7 +1207,7 @@
       "comments": 5200,
       "trend_score": 1.9
     },
-    "createdAt": "2025-10-01T10:00:00Z"
+    "createdAt": "2025-10-28T15:43:38Z"
   },
   {
     "id": "post_48",
@@ -1224,7 +1224,7 @@
       "reactions_total": 42000,
       "trend_score": 1.9
     },
-    "createdAt": "2025-09-30T14:00:00Z"
+    "createdAt": "2025-10-24T03:43:38Z"
   },
   {
     "id": "post_49",
@@ -1243,7 +1243,7 @@
       "comments": 8200,
       "trend_score": 2.1
     },
-    "createdAt": "2025-09-30T09:00:00Z"
+    "createdAt": "2025-10-28T06:43:38Z"
   },
   {
     "id": "post_50",
@@ -1262,6 +1262,6 @@
       "comments": 7100,
       "trend_score": 2.0
     },
-    "createdAt": "2025-09-29T12:00:00Z"
+    "createdAt": "2025-10-28T06:43:38Z"
   }
 ]
