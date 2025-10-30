@@ -1263,5 +1263,125 @@
       "trend_score": 2.0
     },
     "createdAt": "2025-10-28T06:43:38Z"
+  },
+  {
+    "id": "vk_1",
+    "type": "post",
+    "platform": "VK",
+    "title": "Подборка трендовых реелсов с VK Клипов",
+    "text": "Собрал самые вирусные клипы за неделю! Смотрите, что сейчас в тренде ВКонтакте 🔥 #вктренды #клипы #вирал",
+    "author": "@vk_trends",
+    "authorUrl": "https://vk.com/vk_trends",
+    "url": "https://vk.com/clip1",
+    "category": "Entertainment",
+    "metrics": {
+      "views": 890000,
+      "reactions_total": 45000,
+      "reposts": 8900,
+      "comments": 3400,
+      "trend_score": 1.8
+    },
+    "badges": [],
+    "createdAt": "2025-10-30T11:46:57Z"
+  },
+  {
+    "id": "vk_2",
+    "type": "post",
+    "platform": "VK",
+    "title": "Рецепт ПП-десерта без сахара",
+    "text": "Готовлю вкусный десерт без муки и сахара! Всего 3 ингредиента. Рецепт в видео 🍰 #пп #рецепты #зож #десерт",
+    "author": "@healthy_food_vk",
+    "authorUrl": "https://vk.com/healthy_food_vk",
+    "url": "https://vk.com/clip2",
+    "category": "Food",
+    "metrics": {
+      "views": 1230000,
+      "reactions_total": 78000,
+      "reposts": 15000,
+      "comments": 5600,
+      "trend_score": 2.1
+    },
+    "badges": [],
+    "createdAt": "2025-10-24T20:46:57Z"
+  },
+  {
+    "id": "vk_3",
+    "type": "post",
+    "platform": "VK",
+    "title": "Обзор новых кроссовок Nike Air Max",
+    "text": "Распаковка и первые впечатления от новых Nike Air Max 2025! Стоит ли покупать? 👟 #nike #кроссовки #обзор #мода",
+    "author": "@sneaker_review",
+    "authorUrl": "https://vk.com/sneaker_review",
+    "url": "https://vk.com/clip3",
+    "category": "Fashion",
+    "metrics": {
+      "views": 670000,
+      "reactions_total": 34000,
+      "reposts": 4500,
+      "comments": 2100,
+      "trend_score": 1.6
+    },
+    "badges": [],
+    "createdAt": "2025-10-27T22:46:57Z"
+  },
+  {
+    "id": "yt_1",
+    "type": "post",
+    "platform": "YT",
+    "title": "Как заработать на Shorts в 2025",
+    "text": "Делюсь своей стратегией монетизации YouTube Shorts! За месяц заработал $3000. Разбираю все секреты 💰 #ютуб #shorts #заработок",
+    "author": "@money_youtube",
+    "authorUrl": "https://youtube.com/@money_youtube",
+    "url": "https://youtube.com/watch?v=abc123",
+    "category": "Ecom",
+    "metrics": {
+      "views": 2340000,
+      "reactions_total": 156000,
+      "reposts": 23000,
+      "comments": 8900,
+      "trend_score": 2.8
+    },
+    "badges": [],
+    "createdAt": "2025-10-27T19:46:57Z"
+  },
+  {
+    "id": "yt_2",
+    "type": "post",
+    "platform": "YT",
+    "title": "Топ-10 гаджетов с AliExpress 2025",
+    "text": "Подборка самых крутых и дешевых гаджетов с алиэкспресс! Протестировал все лично. Ссылки в описании 📱 #гаджеты #aliexpress #обзор",
+    "author": "@tech_shorts",
+    "authorUrl": "https://youtube.com/@tech_shorts",
+    "url": "https://youtube.com/watch?v=def456",
+    "category": "Electronics",
+    "metrics": {
+      "views": 1890000,
+      "reactions_total": 124000,
+      "reposts": 18000,
+      "comments": 6700,
+      "trend_score": 2.4
+    },
+    "badges": [],
+    "createdAt": "2025-10-25T10:46:57Z"
+  },
+  {
+    "id": "yt_3",
+    "type": "post",
+    "platform": "YT",
+    "title": "Домашняя тренировка за 15 минут",
+    "text": "Эффективная тренировка на все группы мышц! Без инвентаря, в домашних условиях. Повторяй за мной! 💪 #тренировка #фитнес #спорт",
+    "author": "@fit_channel",
+    "authorUrl": "https://youtube.com/@fit_channel",
+    "url": "https://youtube.com/watch?v=ghi789",
+    "category": "Sports",
+    "metrics": {
+      "views": 1450000,
+      "reactions_total": 98000,
+      "reposts": 14000,
+      "comments": 5200,
+      "trend_score": 2.2
+    },
+    "badges": [],
+    "createdAt": "2025-10-29T05:46:57Z"
   }
 ]

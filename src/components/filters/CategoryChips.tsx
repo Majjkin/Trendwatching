@@ -11,7 +11,6 @@ export const CATEGORIES = [
   'Sports',
   'Travel',
   'Ecom',
-  'Health',
 ];
 
 interface CategoryChipsProps {

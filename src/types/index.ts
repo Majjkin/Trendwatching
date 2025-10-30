@@ -1,4 +1,4 @@
-export type Platform = 'TG' | 'TT' | 'IG' | 'NEWS';
+export type Platform = 'TG' | 'TT' | 'IG' | 'VK' | 'YT' | 'NEWS';
 export type ItemType = 'post' | 'news';
 export type TabType = 'views' | 'trend' | 'reactions';
 export type SortType = 'new' | 'views' | 'reactions' | 'trend';

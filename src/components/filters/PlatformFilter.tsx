@@ -12,6 +12,8 @@ const platforms: { value: Platform | 'ALL'; label: string; emoji: string }[] = [
   { value: 'TG', label: 'Telegram', emoji: '✈️' },
   { value: 'TT', label: 'TikTok', emoji: '🎵' },
   { value: 'IG', label: 'Instagram', emoji: '📸' },
+  { value: 'VK', label: 'VK', emoji: '🔵' },
+  { value: 'YT', label: 'Youtube', emoji: '🎬' },
   { value: 'NEWS', label: 'СМИ', emoji: '📰' },
 ];
 
