@@ -211,11 +211,11 @@ export function ResearchPage() {
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Sentiment Filter */}
-          <div className="pt-4 border-t border-tiktok-gray-200">
-            <SentimentFilter selected={filterSentiment} onChange={setFilterSentiment} />
-          </div>
+        {/* Sentiment Filter - отдельная строка */}
+        <div className="pt-4 border-t border-tiktok-gray-200">
+          <SentimentFilter selected={filterSentiment} onChange={setFilterSentiment} />
         </div>
       </div>
 
