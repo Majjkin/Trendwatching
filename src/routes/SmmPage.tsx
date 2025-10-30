@@ -1,20 +1,18 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import type { Item, TabType, Hashtag } from '@/types';
+import type { Item, Hashtag } from '@/types';
 import { dataClient } from '@/lib/dataClient';
 import { useFiltersStore } from '@/store/useFiltersStore';
 import { useFilteredItems } from '@/lib/useFilteredItems';
 import { SearchBar } from '@/components/filters/SearchBar';
 import { CategoryChips } from '@/components/filters/CategoryChips';
 import { Sorter } from '@/components/filters/Sorter';
-import { Tabs3 } from '@/components/tabs/Tabs3';
 import { CardList } from '@/components/cards/CardList';
 import { Tile } from '@/components/cards/Tile';
 import { HashtagTrendCard } from '@/components/hashtags/HashtagTrendCard';
 import { Hash, TrendingUp } from 'lucide-react';
 
 export function SmmPage() {
-  const [activeTab, setActiveTab] = useState<TabType>('trend');
   const [items, setItems] = useState<Item[]>([]);
   const [postOfDay, setPostOfDay] = useState<Item | null>(null);
   const [hashtags, setHashtags] = useState<Hashtag[]>([]);
@@ -25,19 +23,12 @@ export function SmmPage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const [itemsData, widgetsData, hashtagsData] = await Promise.all([
+        const [itemsData, hashtagsData] = await Promise.all([
           dataClient.getItems(),
-          dataClient.getWidgets(),
           dataClient.getHashtags(),
         ]);
-        // Get viral posts
-        const viralIds = [
-          ...widgetsData.viralPosts.topByViews,
-          ...widgetsData.viralPosts.topByTrend,
-          ...widgetsData.viralPosts.topByReactions,
-        ];
-        const uniqueIds = Array.from(new Set(viralIds));
-        const viralItems = itemsData.filter(item => uniqueIds.includes(item.id) || item.type === 'post');
+        // Get all posts
+        const viralItems = itemsData.filter(item => item.type === 'post');
         setItems(viralItems);
         // Set post of day (item with "Пост дня" badge)
         const postDayItem = viralItems.find(item => item.badges?.includes('Пост дня'));
@@ -146,9 +137,6 @@ export function SmmPage() {
         <CategoryChips selected={selectedCategories} onToggle={toggleCategory} />
         <Sorter active={sortBy} onChange={setSortBy} />
       </div>
-
-      {/* Tabs */}
-      <Tabs3 active={activeTab} onChange={setActiveTab} />
 
       {/* Content */}
       <div id="smm-list">

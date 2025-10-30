@@ -1,9 +1,8 @@
-import { useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import type { Item, TabType } from '@/types';
-import { Tabs3 } from '@/components/tabs/Tabs3';
+import type { Item } from '@/types';
 import { CardList } from '@/components/cards/CardList';
 import { useFiltersStore } from '@/store/useFiltersStore';
 
@@ -20,14 +19,14 @@ interface WidgetProps {
 }
 
 export function Widget({ title, icon, items, viewAllPath, badgeToHighlight }: WidgetProps) {
-  const [activeTab, setActiveTab] = useState<TabType>('trend');
   const navigate = useNavigate();
   const { searchQuery, selectedCategories } = useFiltersStore();
 
   const hasActiveFilters = searchQuery.trim() !== '' || selectedCategories.length > 0;
 
+  // Показываем items по тренд-скору (по умолчанию)
   const currentItems = useMemo(() => {
-    const rawItems = items[activeTab] || [];
+    const rawItems = items.trend || [];
     
     // If no filters and badge is specified, prioritize item with that badge
     if (!hasActiveFilters && badgeToHighlight) {
@@ -39,7 +38,7 @@ export function Widget({ title, icon, items, viewAllPath, badgeToHighlight }: Wi
     }
     
     return rawItems;
-  }, [items, activeTab, hasActiveFilters, badgeToHighlight]);
+  }, [items, hasActiveFilters, badgeToHighlight]);
 
   const handleItemClick = (item: Item) => {
     navigate(viewAllPath, { state: { scrollToId: item.id } });
@@ -64,11 +63,6 @@ export function Widget({ title, icon, items, viewAllPath, badgeToHighlight }: Wi
           <span>Смотреть всё</span>
           <ArrowRight className="w-4 h-4" />
         </button>
-      </div>
-
-      {/* Tabs */}
-      <div className="mb-6">
-        <Tabs3 active={activeTab} onChange={setActiveTab} />
       </div>
 
       {/* Content */}

@@ -3,16 +3,28 @@ import type { Item, WidgetsConfig, TrackedChannelsConfig, NewsItem, Creator, Pro
 class DataClient {
   private cache: Map<string, any> = new Map();
 
+  clearCache() {
+    this.cache.clear();
+  }
+
   async fetchJSON<T>(path: string): Promise<T> {
     // В dev режиме добавляем timestamp для обхода кэша
     const isDev = import.meta.env.DEV;
-    const cacheKey = isDev ? `${path}?t=${Date.now()}` : path;
+    const cacheBuster = isDev ? `${Date.now()}_${Math.random()}` : '';
+    const cacheKey = isDev ? `${path}?t=${cacheBuster}` : path;
     
     if (!isDev && this.cache.has(path)) {
       return this.cache.get(path);
     }
 
-    const response = await fetch(cacheKey);
+    const response = await fetch(cacheKey, {
+      cache: isDev ? 'no-store' : 'default',
+      headers: isDev ? {
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0'
+      } : {}
+    });
     if (!response.ok) {
       throw new Error(`Failed to fetch ${path}`);
     }
@@ -79,10 +91,6 @@ class DataClient {
   async getCampaigns(): Promise<Campaign[]> {
     const data = await this.fetchJSON<{ campaigns: Campaign[] }>('/data/campaigns.json');
     return data.campaigns;
-  }
-
-  clearCache() {
-    this.cache.clear();
   }
 }
 

@@ -1,21 +1,19 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import type { Item, TabType, TrackedChannel, Campaign } from '@/types';
+import type { Item, TrackedChannel, Campaign } from '@/types';
 import { dataClient } from '@/lib/dataClient';
 import { useFiltersStore } from '@/store/useFiltersStore';
 import { useFilteredItems } from '@/lib/useFilteredItems';
 import { SearchBar } from '@/components/filters/SearchBar';
 import { CategoryChips } from '@/components/filters/CategoryChips';
 import { Sorter } from '@/components/filters/Sorter';
-import { Tabs3 } from '@/components/tabs/Tabs3';
 import { CardList } from '@/components/cards/CardList';
 import { TrackedChannels } from '@/components/tracked/TrackedChannels';
 import { CampaignCard } from '@/components/campaigns/CampaignCard';
 import { Sparkles, Zap, Radio, ChevronRight } from 'lucide-react';
 
 export function PerfPage() {
-  const [activeTab, setActiveTab] = useState<TabType>('trend');
   const [items, setItems] = useState<Item[]>([]);
   const [channels, setChannels] = useState<TrackedChannel[]>([]);
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
@@ -35,20 +33,13 @@ export function PerfPage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const [itemsData, channelsData, widgetsData, campaignsData] = await Promise.all([
+        const [itemsData, channelsData, campaignsData] = await Promise.all([
           dataClient.getItems(),
           dataClient.getTrackedChannels(),
-          dataClient.getWidgets(),
           dataClient.getCampaigns(),
         ]);
-        // Get idea of week items
-        const ideaIds = [
-          ...widgetsData.ideaOfWeek.topByViews,
-          ...widgetsData.ideaOfWeek.topByTrend,
-          ...widgetsData.ideaOfWeek.topByReactions,
-        ];
-        const uniqueIds = Array.from(new Set(ideaIds));
-        setItems(itemsData.filter(item => uniqueIds.includes(item.id) || item.type === 'post'));
+        // Показываем все посты
+        setItems(itemsData.filter(item => item.type === 'post'));
         setChannels(channelsData.perf);
         // Фильтруем только performance кампании
         setCampaigns(campaignsData.filter(c => c.type === 'performance'));
@@ -61,38 +52,9 @@ export function PerfPage() {
     loadData();
   }, []);
 
-  // Get items based on active tab
-  const [widgetsData, setWidgetsData] = useState<any>(null);
-  
-  useEffect(() => {
-    async function loadWidgets() {
-      const data = await dataClient.getWidgets();
-      setWidgetsData(data);
-    }
-    loadWidgets();
-  }, []);
-
-  const tabItems = useMemo(() => {
-    if (!widgetsData) return items;
-    
-    let tabIds: string[] = [];
-    switch (activeTab) {
-      case 'views':
-        tabIds = widgetsData.ideaOfWeek.topByViews;
-        break;
-      case 'trend':
-        tabIds = widgetsData.ideaOfWeek.topByTrend;
-        break;
-      case 'reactions':
-        tabIds = widgetsData.ideaOfWeek.topByReactions;
-        break;
-    }
-    
-    return items.filter(item => tabIds.includes(item.id));
-  }, [items, activeTab, widgetsData]);
-
+  // Показываем все items с фильтрацией и сортировкой
   const filteredItems = useFilteredItems({
-    items: tabItems,
+    items,
     searchQuery,
     selectedCategories,
     selectedPeriod,
@@ -204,9 +166,6 @@ export function PerfPage() {
           </button>
         )}
       </div>
-
-      {/* Tabs */}
-      <Tabs3 active={activeTab} onChange={setActiveTab} />
 
       {/* Content */}
       <CardList items={filteredItems} showActions={true} limit={10} showLoadMore={true} />

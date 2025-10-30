@@ -1444,5 +1444,166 @@
     },
     "createdAt": "2025-10-30T19:20:00Z",
     "sentiment": "positive"
+  },
+  {
+    "id": "perf_1",
+    "type": "post",
+    "platform": "TT",
+    "title": "Базовый гардероб Uniqlo - мои must-have на осень",
+    "text": "Собрала идеальный базовый гардероб в Uniqlo! Водолазка HeatTech, джинсы с высокой посадкой и бомбер - всё по 2000₽ 🔥 Показываю 5 образов на каждый день. Кто ещё обожает качество Uniqlo? Ссылки в профиле!",
+    "author": "@style_basics",
+    "authorUrl": "https://tiktok.com/@style_basics",
+    "url": "https://tiktok.com/perf1",
+    "category": "Fashion",
+    "metrics": {
+      "views": 2340000,
+      "reactions_total": 156000,
+      "reposts": 23000,
+      "comments": 8900,
+      "trend_score": 2.8
+    },
+    "badges": ["Идея недели"],
+    "createdAt": "2025-10-29T14:00:00Z",
+    "sentiment": "positive"
+  },
+  {
+    "id": "perf_2",
+    "type": "post",
+    "platform": "TT",
+    "title": "Распаковка Xiaomi 14 - камера просто 🔥",
+    "text": "Взял новый Xiaomi 14 за 54990₽ - это БОМБА! Камера Leica снимает как флагманы за 100к. Тестил ночную съёмку, портретный режим, видео 8K - всё идеально 📱 В сторис сравнение с iPhone. Промокод на скидку 3000₽!",
+    "author": "@tech_unbox",
+    "authorUrl": "https://tiktok.com/@tech_unbox",
+    "url": "https://tiktok.com/perf2",
+    "category": "Tech",
+    "metrics": {
+      "views": 1890000,
+      "reactions_total": 98000,
+      "reposts": 12000,
+      "comments": 5400,
+      "trend_score": 2.3
+    },
+    "createdAt": "2025-10-28T16:30:00Z",
+    "sentiment": "positive"
+  },
+  {
+    "id": "perf_3",
+    "type": "post",
+    "platform": "IG",
+    "title": "Ботинки Dr. Martens с Lamoda - обзор после месяца носки",
+    "text": "Месяц назад заказала Dr. Martens 1460 на Lamoda за 15990₽. Делюсь честным отзывом! Разносились за неделю, не промокают, подошва супер. Брала размер в размер. Показываю 3 стильных лука 👢 Сейчас скидка -20% по промокоду AUTUMN",
+    "author": "@shoes_obsessed",
+    "authorUrl": "https://instagram.com/shoes_obsessed",
+    "url": "https://instagram.com/perf3",
+    "category": "Fashion",
+    "metrics": {
+      "views": 1450000,
+      "reactions_total": 87000,
+      "reposts": 9800,
+      "comments": 3200,
+      "trend_score": 2.1
+    },
+    "createdAt": "2025-10-29T11:15:00Z",
+    "sentiment": "positive"
+  },
+  {
+    "id": "perf_4",
+    "type": "post",
+    "platform": "TT",
+    "title": "Maybelline Sky High - лучшая тушь из масс-маркета?",
+    "text": "Тестирую тушь Maybelline Sky High (699₽) VS тушь Dior (3500₽). Результат вас УДИВИТ! Maybelline даёт такой же объём и длину 😱 Держится весь день, не осыпается. Это мой новый фаворит! Где покупаю дешевле - в stories",
+    "author": "@beauty_honest",
+    "authorUrl": "https://tiktok.com/@beauty_honest",
+    "url": "https://tiktok.com/perf4",
+    "category": "Beauty",
+    "metrics": {
+      "views": 2100000,
+      "reactions_total": 134000,
+      "reposts": 18000,
+      "comments": 6700,
+      "trend_score": 2.5
+    },
+    "createdAt": "2025-10-28T09:45:00Z",
+    "sentiment": "positive"
+  },
+  {
+    "id": "perf_5",
+    "type": "post",
+    "platform": "YT",
+    "title": "Decathlon - спортивная одежда для зала и улицы",
+    "text": "Закупилась в Decathlon на 12000₽ - показываю всё! Леггинсы, топы, кроссовки и ветровка. Качество топ за свои деньги. Всё тестирую в зале и на пробежке 🏃‍♀️ Что купить в Decathlon - полный гайд в видео. Лайк, если тоже любите Decathlon!",
+    "author": "@fit_with_anna",
+    "authorUrl": "https://youtube.com/@fit_with_anna",
+    "url": "https://youtube.com/perf5",
+    "category": "Sport",
+    "metrics": {
+      "views": 890000,
+      "reactions_total": 54000,
+      "reposts": 4200,
+      "comments": 1900,
+      "trend_score": 1.8
+    },
+    "createdAt": "2025-10-27T15:20:00Z",
+    "sentiment": "positive"
+  },
+  {
+    "id": "perf_6",
+    "type": "post",
+    "platform": "TG",
+    "title": "Ozon - 11 вещей для уюта дома до 1000₽",
+    "text": "Нашла на Ozon 11 крутых товаров для дома, каждый до 1000₽! 🏠\n\n✨ Гирлянды (350₽)\n🕯 Свечи ароматические (450₽)\n🧸 Плед (890₽)\n🌿 Искусственные растения (290₽)\n\nВсё в одном заказе - бесплатная доставка. Ссылки в закрепе!",
+    "author": "@home_cozy",
+    "authorUrl": "https://t.me/home_cozy",
+    "url": "https://t.me/home_cozy/234",
+    "category": "Home",
+    "metrics": {
+      "views": 1230000,
+      "reactions_total": 76000,
+      "reposts": 15000,
+      "comments": 2800,
+      "trend_score": 2.0
+    },
+    "createdAt": "2025-10-29T18:00:00Z",
+    "sentiment": "positive"
+  },
+  {
+    "id": "perf_7",
+    "type": "post",
+    "platform": "VK",
+    "title": "Wildberries - корейская косметика, которая РАБОТАЕТ",
+    "text": "Заказала 7 средств корейской косметики на WB 🇰🇷 Тратила весь бюджет разумно - каждое средство до 800₽!\n\nТОП покупки:\n- Тканевые маски (199₽)\n- Пилинг-скатка (450₽)\n- Крем с муцином улитки (690₽)\n\nПокажу результат через 2 недели. Сохраняй список!",
+    "author": "@k_beauty_rus",
+    "authorUrl": "https://vk.com/k_beauty_rus",
+    "url": "https://vk.com/wall-123456_789",
+    "category": "Beauty",
+    "metrics": {
+      "views": 1560000,
+      "reactions_total": 89000,
+      "reposts": 12000,
+      "comments": 4100,
+      "trend_score": 2.2
+    },
+    "createdAt": "2025-10-28T12:30:00Z",
+    "sentiment": "positive"
+  },
+  {
+    "id": "perf_8",
+    "type": "post",
+    "platform": "TT",
+    "title": "AliExpress - гаджеты из Китая, которые зашли",
+    "text": "Распаковываю посылку с Ali за 5000₽! Умная лампа, беспроводные наушники, чехол-powerbank и ещё 4 вещи 📦 Всё пришло за 2 недели. Качество удивило! Показываю каждый товар + честный обзор. Ссылки и промокоды в комментах ⬇️",
+    "author": "@ali_finds",
+    "authorUrl": "https://tiktok.com/@ali_finds",
+    "url": "https://tiktok.com/perf8",
+    "category": "Tech",
+    "metrics": {
+      "views": 1780000,
+      "reactions_total": 102000,
+      "reposts": 14000,
+      "comments": 5900,
+      "trend_score": 2.4
+    },
+    "createdAt": "2025-10-27T10:00:00Z",
+    "sentiment": "positive"
   }
 ]
