@@ -1,9 +1,10 @@
 import { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { RefreshCw, CheckCircle, AlertCircle, FileText } from 'lucide-react';
-import type { NewsItem, NewsStatus, NewsCategory } from '@/types';
+import type { NewsItem, NewsStatus, NewsCategory, NewsSentiment } from '@/types';
 import { dataClient } from '@/lib/dataClient';
 import { NewsCard } from '@/components/news/NewsCard';
+import { SentimentFilter } from '@/components/filters/SentimentFilter';
 import { formatDate } from '@/lib/utils';
 
 type FilterStatus = 'all' | NewsStatus;
@@ -14,6 +15,7 @@ export function ResearchPage() {
   const [loading, setLoading] = useState(true);
   const [filterStatus, setFilterStatus] = useState<FilterStatus>('all');
   const [filterCategory, setFilterCategory] = useState<FilterCategory>('all');
+  const [filterSentiment, setFilterSentiment] = useState<NewsSentiment | 'ALL'>('ALL');
   const [editingItem, setEditingItem] = useState<NewsItem | null>(null);
 
   useEffect(() => {
@@ -55,13 +57,17 @@ export function ResearchPage() {
       filtered = filtered.filter(item => item.category === filterCategory);
     }
 
+    if (filterSentiment !== 'ALL') {
+      filtered = filtered.filter(item => item.sentiment === filterSentiment);
+    }
+
     // Sort by relevance score and date
     return filtered.sort((a, b) => {
       if (a.status === 'pending' && b.status !== 'pending') return -1;
       if (a.status !== 'pending' && b.status === 'pending') return 1;
       return b.relevanceScore - a.relevanceScore;
     });
-  }, [newsItems, filterStatus, filterCategory]);
+  }, [newsItems, filterStatus, filterCategory, filterSentiment]);
 
   const handleApprove = (id: string) => {
     setNewsItems(items =>
@@ -204,6 +210,11 @@ export function ResearchPage() {
                 </button>
               ))}
             </div>
+          </div>
+
+          {/* Sentiment Filter */}
+          <div className="pt-4 border-t border-tiktok-gray-200">
+            <SentimentFilter selected={filterSentiment} onChange={setFilterSentiment} />
           </div>
         </div>
       </div>

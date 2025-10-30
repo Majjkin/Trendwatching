@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, Check, X, Edit, MessageCircle, Hash } from 'lucide-react';
-import type { NewsItem, NewsStatus } from '@/types';
+import { ExternalLink, Check, X, Edit, MessageCircle, Hash, Smile, Frown, Meh } from 'lucide-react';
+import type { NewsItem, NewsStatus, NewsSentiment } from '@/types';
 import { formatDate } from '@/lib/utils';
 
 interface NewsCardProps {
@@ -23,6 +23,12 @@ const categoryLabels: Record<string, string> = {
   feature: 'Фичи',
   partnership: 'Партнерства',
   other: 'Другое',
+};
+
+const sentimentConfig: Record<NewsSentiment, { label: string; icon: typeof Smile; color: string; emoji: string }> = {
+  positive: { label: 'Положительный', icon: Smile, color: 'bg-green-100 text-green-700 border-green-300', emoji: '😊' },
+  neutral: { label: 'Нейтральный', icon: Meh, color: 'bg-gray-100 text-gray-700 border-gray-300', emoji: '😐' },
+  negative: { label: 'Отрицательный', icon: Frown, color: 'bg-red-100 text-red-700 border-red-300', emoji: '😞' },
 };
 
 export function NewsCard({ item, onApprove, onReject, onEdit }: NewsCardProps) {
@@ -84,6 +90,10 @@ export function NewsCard({ item, onApprove, onReject, onEdit }: NewsCardProps) {
         <span className="flex items-center gap-1">
           <Hash className="w-3 h-3" />
           Релевантность: {item.relevanceScore}%
+        </span>
+        <span className={`badge border text-xs flex items-center gap-1 ${sentimentConfig[item.sentiment].color}`}>
+          {sentimentConfig[item.sentiment].emoji}
+          {sentimentConfig[item.sentiment].label}
         </span>
       </div>
 

@@ -59,6 +59,7 @@ export interface TrackedChannelsConfig {
 export type NewsCategory = 'product_announce' | 'promotion' | 'feature' | 'partnership' | 'other';
 export type NewsStatus = 'pending' | 'approved' | 'rejected' | 'published';
 export type SourceType = 'telegram' | 'website' | 'app';
+export type NewsSentiment = 'positive' | 'negative' | 'neutral';
 
 export interface NewsItem {
   id: string;
@@ -75,6 +76,7 @@ export interface NewsItem {
   keywords: string[]; // Found keywords
   relevanceScore: number; // 0-100
   status: NewsStatus;
+  sentiment: NewsSentiment; // Тональность новости (положительная/отрицательная/нейтральная)
   reviewedBy?: string;
   reviewedAt?: string;
   publishedAt?: string;
