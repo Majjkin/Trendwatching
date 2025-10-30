@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import type { Item, TabType, TrackedChannel } from '@/types';
@@ -48,8 +48,38 @@ export function PerfPage() {
     loadData();
   }, []);
 
+  // Get items based on active tab
+  const [widgetsData, setWidgetsData] = useState<any>(null);
+  
+  useEffect(() => {
+    async function loadWidgets() {
+      const data = await dataClient.getWidgets();
+      setWidgetsData(data);
+    }
+    loadWidgets();
+  }, []);
+
+  const tabItems = useMemo(() => {
+    if (!widgetsData) return items;
+    
+    let tabIds: string[] = [];
+    switch (activeTab) {
+      case 'views':
+        tabIds = widgetsData.ideaOfWeek.topByViews;
+        break;
+      case 'trend':
+        tabIds = widgetsData.ideaOfWeek.topByTrend;
+        break;
+      case 'reactions':
+        tabIds = widgetsData.ideaOfWeek.topByReactions;
+        break;
+    }
+    
+    return items.filter(item => tabIds.includes(item.id));
+  }, [items, activeTab, widgetsData]);
+
   const filteredItems = useFilteredItems({
-    items,
+    items: tabItems,
     searchQuery,
     selectedCategories,
     selectedPeriod,

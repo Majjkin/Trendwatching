@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import type { Item, TabType } from '@/types';
 import { dataClient } from '@/lib/dataClient';

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import type { Item, TabType, TrackedChannel } from '@/types';
 import { dataClient } from '@/lib/dataClient';
@@ -21,17 +21,21 @@ export function NewsPage() {
 
   const { searchQuery, selectedCategories, selectedPeriod, sortBy, setSearchQuery, toggleCategory, setSortBy } = useFiltersStore();
 
+  const [widgetsData, setWidgetsData] = useState<any>(null);
+
   useEffect(() => {
     async function loadData() {
       try {
-        const [itemsData, channelsData] = await Promise.all([
+        const [itemsData, channelsData, widgets] = await Promise.all([
           dataClient.getItems(),
           dataClient.getTrackedChannels(),
+          dataClient.getWidgets(),
         ]);
         // Filter only news items
         const newsItems = itemsData.filter(item => item.type === 'news');
         setItems(newsItems);
         setChannels(channelsData.news);
+        setWidgetsData(widgets);
         // Set news of hour (item with "Новость часа" badge)
         const newsHourItem = newsItems.find(item => item.badges?.includes('Новость часа'));
         if (newsHourItem) {
@@ -48,8 +52,27 @@ export function NewsPage() {
     loadData();
   }, []);
 
+  const tabItems = useMemo(() => {
+    if (!widgetsData) return items;
+    
+    let tabIds: string[] = [];
+    switch (activeTab) {
+      case 'views':
+        tabIds = widgetsData.news.topByViews;
+        break;
+      case 'trend':
+        tabIds = widgetsData.news.topByTrend;
+        break;
+      case 'reactions':
+        tabIds = widgetsData.news.topByReactions;
+        break;
+    }
+    
+    return items.filter(item => tabIds.includes(item.id));
+  }, [items, activeTab, widgetsData]);
+
   const filteredItems = useFilteredItems({
-    items,
+    items: tabItems,
     searchQuery,
     selectedCategories,
     selectedPeriod,
