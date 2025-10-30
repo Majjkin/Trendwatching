@@ -1,46 +1,27 @@
 import { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import type { Item, TabType } from '@/types';
+import type { Product, ProductCategory } from '@/types';
 import { dataClient } from '@/lib/dataClient';
-import { useFiltersStore } from '@/store/useFiltersStore';
-import { useFilteredItems } from '@/lib/useFilteredItems';
 import { SearchBar } from '@/components/filters/SearchBar';
-import { CategoryChips } from '@/components/filters/CategoryChips';
-import { Sorter } from '@/components/filters/Sorter';
-import { Tabs3 } from '@/components/tabs/Tabs3';
-import { CardList } from '@/components/cards/CardList';
-import { Tile } from '@/components/cards/Tile';
+import { ProductCard } from '@/components/products/ProductCard';
+import { ShoppingBag, TrendingUp, Star, DollarSign } from 'lucide-react';
+
+export type ProductSortType = 'trend' | 'rating' | 'price' | 'margin' | 'reviews' | 'new';
 
 export function ProductsPage() {
-  const [activeTab, setActiveTab] = useState<TabType>('trend');
-  const [items, setItems] = useState<Item[]>([]);
-  const [productOfWeek, setProductOfWeek] = useState<Item | null>(null);
+  const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-
-  const { searchQuery, selectedCategories, selectedPeriod, sortBy, setSearchQuery, toggleCategory, setSortBy } = useFiltersStore();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<ProductCategory | 'ALL'>('ALL');
+  const [sortBy, setSortBy] = useState<ProductSortType>('trend');
 
   useEffect(() => {
     async function loadData() {
       try {
-        const [itemsData, widgetsData] = await Promise.all([
-          dataClient.getItems(),
-          dataClient.getWidgets(),
-        ]);
-        // Get product posts
-        const productIds = [
-          ...widgetsData.products.topByViews,
-          ...widgetsData.products.topByTrend,
-          ...widgetsData.products.topByReactions,
-        ];
-        const uniqueIds = Array.from(new Set(productIds));
-        const productItems = itemsData.filter(item => uniqueIds.includes(item.id));
-        setItems(productItems);
-        // Set first item as product of week
-        if (productItems.length > 0) {
-          setProductOfWeek(productItems[0]);
-        }
+        const productsData = await dataClient.getProducts();
+        setProducts(productsData);
       } catch (error) {
-        console.error('Failed to load data:', error);
+        console.error('Failed to load products:', error);
       } finally {
         setLoading(false);
       }
@@ -48,69 +29,175 @@ export function ProductsPage() {
     loadData();
   }, []);
 
-  const filteredItems = useFilteredItems({
-    items,
-    searchQuery,
-    selectedCategories,
-    selectedPeriod,
-    sortBy,
-  });
+  const filteredAndSortedProducts = useMemo(() => {
+    let filtered = [...products];
 
-  const scrollToList = () => {
-    document.getElementById('products-list')?.scrollIntoView({ behavior: 'smooth' });
-  };
+    // Search filter
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(
+        (product) =>
+          product.name.toLowerCase().includes(query) ||
+          product.description.toLowerCase().includes(query) ||
+          product.tags.some(tag => tag.toLowerCase().includes(query))
+      );
+    }
+
+    // Category filter
+    if (selectedCategory !== 'ALL') {
+      filtered = filtered.filter((product) => product.category === selectedCategory);
+    }
+
+    // Sort
+    filtered.sort((a, b) => {
+      switch (sortBy) {
+        case 'trend':
+          return b.metrics.trendScore - a.metrics.trendScore;
+        case 'rating':
+          return b.metrics.amazonRating - a.metrics.amazonRating;
+        case 'price':
+          return a.metrics.priceUSD - b.metrics.priceUSD;
+        case 'margin':
+          return b.metrics.profitMargin - a.metrics.profitMargin;
+        case 'reviews':
+          return b.metrics.amazonReviews - a.metrics.amazonReviews;
+        case 'new':
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        default:
+          return b.metrics.trendScore - a.metrics.trendScore;
+      }
+    });
+
+    return filtered;
+  }, [products, searchQuery, selectedCategory, sortBy]);
 
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-tiktok-red border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-tiktok-gray-600">Загрузка...</p>
+          <p className="text-tiktok-gray-600">Загрузка товаров...</p>
         </div>
       </div>
     );
   }
 
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="space-y-6"
-    >
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-tiktok-gray-900">Закупки / Вирусные товары</h1>
-      </div>
+  const categories: { value: ProductCategory | 'ALL'; label: string }[] = [
+    { value: 'ALL', label: 'Все' },
+    { value: 'Electronics', label: 'Электроника' },
+    { value: 'Fashion', label: 'Мода' },
+    { value: 'Beauty', label: 'Красота' },
+    { value: 'Home', label: 'Дом' },
+    { value: 'Sports', label: 'Спорт' },
+    { value: 'Automotive', label: 'Авто' },
+    { value: 'Health', label: 'Здоровье' },
+    { value: 'Toys', label: 'Игрушки' },
+  ];
 
-      {/* Product of Week Tile */}
-      {productOfWeek && (
-        <Tile
-          item={productOfWeek}
-          title="Товар недели"
-          subtitle="Самый популярный товар по версии TrendWatch"
-          onClick={scrollToList}
-        />
-      )}
+  const sortOptions: { value: ProductSortType; label: string; icon: typeof TrendingUp }[] = [
+    { value: 'trend', label: 'По тренду', icon: TrendingUp },
+    { value: 'rating', label: 'По рейтингу', icon: Star },
+    { value: 'price', label: 'По цене', icon: DollarSign },
+    { value: 'margin', label: 'По марже', icon: TrendingUp },
+    { value: 'reviews', label: 'По отзывам', icon: Star },
+    { value: 'new', label: 'Новинки', icon: ShoppingBag },
+  ];
+
+  const handleProductClick = (product: Product) => {
+    window.open(product.sourceUrl, '_blank');
+  };
+
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-tiktok-gray-900">Закупки / Топовые товары</h1>
+          <p className="text-sm text-tiktok-gray-600 mt-1">
+            Актуальные товары из Китая для закупки с метриками Amazon и маржинальностью
+          </p>
+        </div>
+        <div className="flex items-center gap-2 text-sm text-tiktok-gray-600">
+          <ShoppingBag className="w-5 h-5" />
+          <span className="font-medium">{filteredAndSortedProducts.length} товаров</span>
+        </div>
+      </div>
 
       {/* Filters */}
       <div className="card p-6 space-y-4">
-        <SearchBar
-          value={searchQuery}
-          onChange={setSearchQuery}
-          placeholder="Поиск товаров..."
-        />
-        <CategoryChips selected={selectedCategories} onToggle={toggleCategory} />
-        <Sorter active={sortBy} onChange={setSortBy} />
+        <div className="flex items-center gap-4 flex-wrap">
+          <SearchBar
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder="Поиск товаров..."
+          />
+
+          {/* Category Filter */}
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-tiktok-gray-600 font-medium">Категория:</span>
+            <div className="flex gap-1 flex-wrap">
+              {categories.map((category) => (
+                <button
+                  key={category.value}
+                  onClick={() => setSelectedCategory(category.value)}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                    selectedCategory === category.value
+                      ? 'bg-tiktok-red text-white'
+                      : 'bg-tiktok-gray-100 text-tiktok-gray-700 hover:bg-tiktok-gray-200'
+                  }`}
+                >
+                  {category.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Sort Filter */}
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-tiktok-gray-600 font-medium">Сортировка:</span>
+            <div className="flex gap-1 flex-wrap">
+              {sortOptions.map((option) => {
+                const Icon = option.icon;
+                return (
+                  <button
+                    key={option.value}
+                    onClick={() => setSortBy(option.value)}
+                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ${
+                      sortBy === option.value
+                        ? 'bg-tiktok-red text-white'
+                        : 'bg-tiktok-gray-100 text-tiktok-gray-700 hover:bg-tiktok-gray-200'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Tabs */}
-      <Tabs3 active={activeTab} onChange={setActiveTab} />
-
-      {/* Content */}
-      <div id="products-list">
-        <CardList items={filteredItems} showActions={true} limit={10} showLoadMore={true} />
-      </div>
+      {/* Products Grid */}
+      {filteredAndSortedProducts.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredAndSortedProducts.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              onProductClick={handleProductClick}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="card p-12 text-center">
+          <ShoppingBag className="w-16 h-16 text-tiktok-gray-300 mx-auto mb-4" />
+          <p className="text-tiktok-gray-600">Товары не найдены</p>
+          <p className="text-sm text-tiktok-gray-500 mt-2">
+            Попробуйте изменить параметры поиска или фильтры
+          </p>
+        </div>
+      )}
     </motion.div>
   );
 }
-
-

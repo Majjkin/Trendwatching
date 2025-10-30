@@ -1,4 +1,4 @@
-import type { Item, WidgetsConfig, TrackedChannelsConfig, NewsItem } from '@/types';
+import type { Item, WidgetsConfig, TrackedChannelsConfig, NewsItem, Creator, Product, Hashtag } from '@/types';
 
 class DataClient {
   private cache: Map<string, any> = new Map();
@@ -44,6 +44,21 @@ class DataClient {
   async getNewsItems(): Promise<NewsItem[]> {
     const data = await this.fetchJSON<{ items: NewsItem[] }>('/data/news_items.json');
     return data.items;
+  }
+
+  async getCreators(): Promise<Creator[]> {
+    const data = await this.fetchJSON<{ creators: Creator[] }>('/data/creators.json');
+    return data.creators;
+  }
+
+  async getProducts(): Promise<Product[]> {
+    const data = await this.fetchJSON<{ products: Product[] }>('/data/products.json');
+    return data.products;
+  }
+
+  async getHashtags(): Promise<Hashtag[]> {
+    const data = await this.fetchJSON<{ hashtags: Hashtag[] }>('/data/hashtags.json');
+    return data.hashtags;
   }
 
   clearCache() {

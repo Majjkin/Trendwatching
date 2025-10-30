@@ -19,7 +19,7 @@ export function NewsPage() {
   const [newsOfHour, setNewsOfHour] = useState<Item | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const { searchQuery, selectedCategories, selectedPeriod, sortBy, setSearchQuery, toggleCategory, setSortBy } = useFiltersStore();
+  const { searchQuery, selectedCategories, selectedPeriod, selectedSentiment, sortBy, setSearchQuery, toggleCategory, setSortBy } = useFiltersStore();
 
   const [widgetsData, setWidgetsData] = useState<any>(null);
 
@@ -76,6 +76,7 @@ export function NewsPage() {
     searchQuery,
     selectedCategories,
     selectedPeriod,
+    selectedSentiment,
     sortBy,
   });
 

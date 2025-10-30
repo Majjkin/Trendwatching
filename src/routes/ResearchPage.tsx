@@ -4,8 +4,8 @@ import { RefreshCw, CheckCircle, AlertCircle, FileText } from 'lucide-react';
 import type { NewsItem, NewsStatus, NewsCategory, NewsSentiment } from '@/types';
 import { dataClient } from '@/lib/dataClient';
 import { NewsCard } from '@/components/news/NewsCard';
-import { SentimentFilter } from '@/components/filters/SentimentFilter';
 import { formatDate } from '@/lib/utils';
+import { useFiltersStore } from '@/store/useFiltersStore';
 
 type FilterStatus = 'all' | NewsStatus;
 type FilterCategory = 'all' | NewsCategory;
@@ -15,7 +15,7 @@ export function ResearchPage() {
   const [loading, setLoading] = useState(true);
   const [filterStatus, setFilterStatus] = useState<FilterStatus>('all');
   const [filterCategory, setFilterCategory] = useState<FilterCategory>('all');
-  const [filterSentiment, setFilterSentiment] = useState<NewsSentiment | 'ALL'>('ALL');
+  const { selectedSentiment } = useFiltersStore(); // Используем глобальный фильтр тональности из Header
   const [editingItem, setEditingItem] = useState<NewsItem | null>(null);
 
   useEffect(() => {
@@ -57,8 +57,8 @@ export function ResearchPage() {
       filtered = filtered.filter(item => item.category === filterCategory);
     }
 
-    if (filterSentiment !== 'ALL') {
-      filtered = filtered.filter(item => item.sentiment === filterSentiment);
+    if (selectedSentiment !== 'ALL') {
+      filtered = filtered.filter(item => item.sentiment === selectedSentiment);
     }
 
     // Sort by relevance score and date
@@ -67,7 +67,7 @@ export function ResearchPage() {
       if (a.status !== 'pending' && b.status === 'pending') return 1;
       return b.relevanceScore - a.relevanceScore;
     });
-  }, [newsItems, filterStatus, filterCategory, filterSentiment]);
+  }, [newsItems, filterStatus, filterCategory, selectedSentiment]);
 
   const handleApprove = (id: string) => {
     setNewsItems(items =>
@@ -211,11 +211,6 @@ export function ResearchPage() {
               ))}
             </div>
           </div>
-        </div>
-
-        {/* Sentiment Filter - отдельная строка */}
-        <div className="pt-4 border-t border-tiktok-gray-200">
-          <SentimentFilter selected={filterSentiment} onChange={setFilterSentiment} />
         </div>
       </div>
 

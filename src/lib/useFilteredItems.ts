@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { Item, SortType } from '@/types';
+import type { Item, SortType, NewsSentiment } from '@/types';
 import type { PeriodType } from '@/store/useFiltersStore';
 
 interface UseFilteredItemsOptions {
@@ -7,6 +7,7 @@ interface UseFilteredItemsOptions {
   searchQuery: string;
   selectedCategories: string[];
   selectedPeriod: PeriodType;
+  selectedSentiment?: NewsSentiment | 'ALL';
   sortBy: SortType;
   trackedChannels?: string[];
 }
@@ -16,6 +17,7 @@ export function useFilteredItems({
   searchQuery,
   selectedCategories,
   selectedPeriod,
+  selectedSentiment = 'ALL',
   sortBy,
   trackedChannels,
 }: UseFilteredItemsOptions): Item[] {
@@ -58,6 +60,15 @@ export function useFilteredItems({
       );
     }
 
+    // Sentiment filter
+    if (selectedSentiment && selectedSentiment !== 'ALL') {
+      filtered = filtered.filter((item) => {
+        // Если у поста нет sentiment, пропускаем его при фильтрации по тональности
+        if (!item.sentiment) return false;
+        return item.sentiment === selectedSentiment;
+      });
+    }
+
     // Tracked channels filter (optional)
     if (trackedChannels && trackedChannels.length > 0) {
       // For simplicity, we'll skip this filter if not needed
@@ -84,7 +95,7 @@ export function useFilteredItems({
     });
 
     return filtered;
-  }, [items, searchQuery, selectedCategories, selectedPeriod, sortBy, trackedChannels]);
+  }, [items, searchQuery, selectedCategories, selectedPeriod, selectedSentiment, sortBy, trackedChannels]);
 }
 
 

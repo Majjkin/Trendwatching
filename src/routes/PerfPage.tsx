@@ -20,7 +20,7 @@ export function PerfPage() {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  const { searchQuery, selectedCategories, selectedPeriod, sortBy, setSearchQuery, toggleCategory, setSortBy } = useFiltersStore();
+  const { searchQuery, selectedCategories, selectedPeriod, selectedSentiment, sortBy, setSearchQuery, toggleCategory, setSortBy } = useFiltersStore();
 
   useEffect(() => {
     async function loadData() {
@@ -83,6 +83,7 @@ export function PerfPage() {
     searchQuery,
     selectedCategories,
     selectedPeriod,
+    selectedSentiment,
     sortBy,
   });
 

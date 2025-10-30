@@ -24,6 +24,7 @@ export interface Item {
   metrics: Metrics;
   badges?: string[];
   createdAt?: string;
+  sentiment?: NewsSentiment; // Опциональное поле тональности для обычных постов
 }
 
 export interface WidgetData {
@@ -80,6 +81,100 @@ export interface NewsItem {
   reviewedBy?: string;
   reviewedAt?: string;
   publishedAt?: string;
+}
+
+// Creator Types для рейтинга блогеров
+export type CreatorCategory = 'Fashion' | 'Beauty' | 'Lifestyle';
+
+export interface CreatorMetrics {
+  subscribers: number; // Количество подписчиков
+  postsPerWeek: number; // Среднее кол-во публикаций в неделю
+  absoluteGrowth: number; // Абсолютный прирост подписчиков за период
+  relativeGrowth: number; // Относительный прирост подписчиков (%)
+  avgReach: number; // Средний охват публикации за месяц
+  medianVR: number; // Медиана VR постов (View Rate %)
+  medianERV: number; // Медиана ERV постов (Engagement Rate by Views %)
+  medianER: number; // Медиана ER постов (Engagement Rate %)
+}
+
+export interface CreatorAffinity {
+  highIncome?: number; // Аудитория с высоким уровнем дохода (%)
+  massMarketBeauty?: number; // Покупатели косметики масс-маркет (%)
+  premiumBeauty?: number; // Покупатели косметики премиум (%)
+  massMarketFashion?: number; // Покупатели одежды масс-маркет (%)
+  premiumFashion?: number; // Покупатели одежды премиум (%)
+  digitalSubscriptions?: number; // Покупают подписки на цифровые сервисы (%)
+  taxiSpending?: number; // Тратят на такси/каршеринг от 5000 руб./мес. (%)
+  budgetTravel?: number; // Путешественники по бюджетным направлениям (%)
+  premiumTravel?: number; // Путешественники по дорогим направлениям (%)
+  healthyLifestyle?: number; // Ведут ЗОЖ (%)
+}
+
+export interface Creator {
+  id: string;
+  rank: number; // Позиция в рейтинге
+  category: CreatorCategory;
+  channelName: string; // Название канала в TG
+  channelUrl: string; // Ссылка на канал
+  metrics: CreatorMetrics;
+  affinity: CreatorAffinity;
+  updatedAt: string; // Дата обновления данных
+}
+
+// Product Types для закупок
+export type ProductCategory = 'Electronics' | 'Fashion' | 'Beauty' | 'Home' | 'Sports' | 'Automotive' | 'Health' | 'Toys';
+export type ProductSource = 'Amazon' | 'AliExpress' | '1688' | 'Taobao';
+
+export interface ProductMetrics {
+  amazonRating: number; // Рейтинг на Amazon (1-5)
+  amazonReviews: number; // Количество отзывов на Amazon
+  priceUSD: number; // Цена в долларах
+  priceCNY: number; // Цена в юанях
+  profitMargin: number; // Маржинальность (%)
+  trendScore: number; // Трендовость (0-100)
+  searchVolume: number; // Объем поиска
+  competitionLevel: 'Low' | 'Medium' | 'High'; // Уровень конкуренции
+  shippingTime: number; // Время доставки (дни)
+  moq: number; // Минимальный объем заказа
+}
+
+export interface Product {
+  id: string;
+  name: string; // Название товара
+  description: string; // Описание
+  category: ProductCategory;
+  source: ProductSource;
+  sourceUrl: string; // Ссылка на товар
+  imageUrl: string; // URL изображения
+  metrics: ProductMetrics;
+  tags: string[]; // Теги (тренд, вирусный, новинка и т.д.)
+  createdAt: string; // Дата добавления
+  updatedAt: string; // Дата обновления
+}
+
+// Hashtag Types для трендов
+export type HashtagCategory = 'Развлечения' | 'Лайфстайл' | 'Спорт' | 'Новости' | 'Мода' | 'Технологии';
+export type TrendDirection = 'up' | 'down' | 'stable';
+
+export interface HashtagMetrics {
+  postsCount: number; // Количество постов с хештегом
+  rankChange: number; // Изменение позиции в рейтинге
+  trendDirection: TrendDirection; // Направление тренда
+  growthRate: number; // Темп роста (%)
+  engagement: number; // Вовлеченность
+  reach: number; // Охват
+}
+
+export interface Hashtag {
+  id: string;
+  rank: number; // Позиция в рейтинге
+  hashtag: string; // Хештег (с #)
+  category?: HashtagCategory; // Категория (опционально)
+  metrics: HashtagMetrics;
+  relatedCreators: string[]; // ID связанных креаторов
+  trendData: number[]; // Данные для графика тренда (последние 7 дней)
+  createdAt: string; // Когда хештег начал трендить
+  updatedAt: string; // Последнее обновление
 }
 
 

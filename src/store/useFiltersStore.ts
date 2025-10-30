@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { Platform, SortType } from '@/types';
+import type { Platform, SortType, NewsSentiment } from '@/types';
 
 export type PeriodType = '1day' | '7days' | '30days' | '90days';
 
@@ -9,6 +9,7 @@ interface FiltersState {
   selectedPlatform: Platform | 'ALL';
   selectedRegion: 'RU' | 'WORLD';
   selectedPeriod: PeriodType;
+  selectedSentiment: NewsSentiment | 'ALL';
   sortBy: SortType;
   trackedChannels: string[];
   
@@ -17,6 +18,7 @@ interface FiltersState {
   setPlatform: (platform: Platform | 'ALL') => void;
   setRegion: (region: 'RU' | 'WORLD') => void;
   setPeriod: (period: PeriodType) => void;
+  setSentiment: (sentiment: NewsSentiment | 'ALL') => void;
   setSortBy: (sort: SortType) => void;
   setTrackedChannels: (channels: string[]) => void;
   toggleTrackedChannel: (channelId: string) => void;
@@ -39,6 +41,7 @@ export const useFiltersStore = create<FiltersState>((set) => ({
   selectedPlatform: 'ALL',
   selectedRegion: 'RU',
   selectedPeriod: '7days',
+  selectedSentiment: 'ALL',
   sortBy: 'trend',
   trackedChannels: loadTrackedChannels(),
 
@@ -56,6 +59,8 @@ export const useFiltersStore = create<FiltersState>((set) => ({
   setRegion: (region) => set({ selectedRegion: region }),
   
   setPeriod: (period) => set({ selectedPeriod: period }),
+  
+  setSentiment: (sentiment) => set({ selectedSentiment: sentiment }),
   
   setSortBy: (sortBy) => set({ sortBy }),
   
@@ -79,6 +84,7 @@ export const useFiltersStore = create<FiltersState>((set) => ({
       selectedCategories: [],
       selectedPlatform: 'ALL',
       selectedRegion: 'RU',
+      selectedSentiment: 'ALL',
       sortBy: 'trend',
     }),
 }));

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { PeriodFilter } from '@/components/filters/PeriodFilter';
 import { PlatformFilter } from '@/components/filters/PlatformFilter';
 import { RegionFilter } from '@/components/filters/RegionFilter';
+import { SentimentFilter } from '@/components/filters/SentimentFilter';
 import { useFiltersStore } from '@/store/useFiltersStore';
 
 const navItems = [
@@ -18,7 +19,7 @@ const navItems = [
 
 export function Header() {
   const location = useLocation();
-  const { selectedPeriod, setPeriod, selectedPlatform, setPlatform, selectedRegion, setRegion } = useFiltersStore();
+  const { selectedPeriod, setPeriod, selectedPlatform, setPlatform, selectedRegion, setRegion, selectedSentiment, setSentiment } = useFiltersStore();
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-tiktok-gray-200 shadow-sm">
@@ -72,9 +73,11 @@ export function Header() {
             <PlatformFilter selected={selectedPlatform} onChange={setPlatform} />
           </div>
           
-          {/* Second row: Region */}
-          <div className="flex items-center">
+          {/* Second row: Region + Sentiment */}
+          <div className="flex items-center gap-6">
             <RegionFilter selected={selectedRegion} onChange={setRegion} />
+            <div className="h-6 w-px bg-tiktok-gray-200" />
+            <SentimentFilter selected={selectedSentiment} onChange={setSentiment} />
           </div>
         </div>
       </div>

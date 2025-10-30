@@ -34,6 +34,7 @@ const sentimentConfig: Record<NewsSentiment, { label: string; icon: typeof Smile
 export function NewsCard({ item, onApprove, onReject, onEdit }: NewsCardProps) {
   const status = statusConfig[item.status];
   const summary = item.editedSummary || item.autoSummary;
+  const sentiment = item.sentiment || 'neutral'; // Fallback to neutral if missing
 
   return (
     <motion.div
@@ -91,10 +92,12 @@ export function NewsCard({ item, onApprove, onReject, onEdit }: NewsCardProps) {
           <Hash className="w-3 h-3" />
           Релевантность: {item.relevanceScore}%
         </span>
-        <span className={`badge border text-xs flex items-center gap-1 ${sentimentConfig[item.sentiment].color}`}>
-          {sentimentConfig[item.sentiment].emoji}
-          {sentimentConfig[item.sentiment].label}
-        </span>
+        {sentiment && (
+          <span className={`badge border text-xs flex items-center gap-1 ${sentimentConfig[sentiment].color}`}>
+            {sentimentConfig[sentiment].emoji}
+            {sentimentConfig[sentiment].label}
+          </span>
+        )}
       </div>
 
       {/* Keywords */}

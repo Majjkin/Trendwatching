@@ -1,0 +1,185 @@
+{
+  "hashtags": [
+    {
+      "id": "hashtag_1",
+      "rank": 1,
+      "hashtag": "#нейросети2025",
+      "category": "Технологии",
+      "metrics": {
+        "postsCount": 487000,
+        "rankChange": 1,
+        "trendDirection": "up",
+        "growthRate": 245,
+        "engagement": 8.7,
+        "reach": 2400000
+      },
+      "relatedCreators": [],
+      "trendData": [120, 145, 180, 250, 320, 410, 487],
+      "createdAt": "2025-10-23T10:00:00Z",
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "hashtag_2",
+      "rank": 2,
+      "hashtag": "#зимнийгардероб",
+      "category": "Мода",
+      "metrics": {
+        "postsCount": 392000,
+        "rankChange": 2,
+        "trendDirection": "up",
+        "growthRate": 189,
+        "engagement": 7.2,
+        "reach": 1850000
+      },
+      "relatedCreators": [],
+      "trendData": [95, 125, 160, 210, 270, 330, 392],
+      "createdAt": "2025-10-24T12:00:00Z",
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "hashtag_3",
+      "rank": 3,
+      "hashtag": "#умныйдом",
+      "category": "Технологии",
+      "metrics": {
+        "postsCount": 356000,
+        "rankChange": 3,
+        "trendDirection": "up",
+        "growthRate": 167,
+        "engagement": 6.8,
+        "reach": 1620000
+      },
+      "relatedCreators": [],
+      "trendData": [88, 115, 150, 195, 245, 300, 356],
+      "createdAt": "2025-10-25T14:00:00Z",
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "hashtag_4",
+      "rank": 4,
+      "hashtag": "#здоровоепитание2025",
+      "category": "Лайфстайл",
+      "metrics": {
+        "postsCount": 298000,
+        "rankChange": 1,
+        "trendDirection": "up",
+        "growthRate": 143,
+        "engagement": 6.5,
+        "reach": 1420000
+      },
+      "relatedCreators": [],
+      "trendData": [75, 100, 135, 175, 220, 260, 298],
+      "createdAt": "2025-10-26T09:00:00Z",
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "hashtag_5",
+      "rank": 5,
+      "hashtag": "#новыйгод2025",
+      "category": "Развлечения",
+      "metrics": {
+        "postsCount": 267000,
+        "rankChange": 5,
+        "trendDirection": "up",
+        "growthRate": 312,
+        "engagement": 9.1,
+        "reach": 2100000
+      },
+      "relatedCreators": [],
+      "trendData": [45, 68, 98, 145, 190, 230, 267],
+      "createdAt": "2025-10-27T16:00:00Z",
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "hashtag_6",
+      "rank": 6,
+      "hashtag": "#домашниетренировки",
+      "category": "Спорт",
+      "metrics": {
+        "postsCount": 234000,
+        "rankChange": 2,
+        "trendDirection": "up",
+        "growthRate": 128,
+        "engagement": 5.9,
+        "reach": 1180000
+      },
+      "relatedCreators": [],
+      "trendData": [65, 85, 110, 145, 180, 210, 234],
+      "createdAt": "2025-10-28T11:00:00Z",
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "hashtag_7",
+      "rank": 7,
+      "hashtag": "#подаркиблизким",
+      "category": "Развлечения",
+      "metrics": {
+        "postsCount": 189000,
+        "rankChange": 4,
+        "trendDirection": "up",
+        "growthRate": 156,
+        "engagement": 7.8,
+        "reach": 1350000
+      },
+      "relatedCreators": [],
+      "trendData": [42, 60, 85, 115, 145, 170, 189],
+      "createdAt": "2025-10-29T13:00:00Z",
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "hashtag_8",
+      "rank": 8,
+      "hashtag": "#тренднедели",
+      "category": "Развлечения",
+      "metrics": {
+        "postsCount": 156000,
+        "rankChange": -1,
+        "trendDirection": "down",
+        "growthRate": 78,
+        "engagement": 4.2,
+        "reach": 890000
+      },
+      "relatedCreators": [],
+      "trendData": [85, 95, 105, 120, 135, 148, 156],
+      "createdAt": "2025-10-22T08:00:00Z",
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "hashtag_9",
+      "rank": 9,
+      "hashtag": "#осеннийуют",
+      "category": "Лайфстайл",
+      "metrics": {
+        "postsCount": 142000,
+        "rankChange": -2,
+        "trendDirection": "down",
+        "growthRate": 45,
+        "engagement": 3.8,
+        "reach": 720000
+      },
+      "relatedCreators": [],
+      "trendData": [95, 105, 115, 125, 132, 138, 142],
+      "createdAt": "2025-10-15T10:00:00Z",
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "hashtag_10",
+      "rank": 10,
+      "hashtag": "#бьютихаки",
+      "category": "Мода",
+      "metrics": {
+        "postsCount": 128000,
+        "rankChange": 1,
+        "trendDirection": "stable",
+        "growthRate": 92,
+        "engagement": 5.4,
+        "reach": 980000
+      },
+      "relatedCreators": [],
+      "trendData": [72, 82, 92, 102, 112, 120, 128],
+      "createdAt": "2025-10-20T15:00:00Z",
+      "updatedAt": "2025-10-30T10:00:00Z"
+    }
+  ]
+}
+

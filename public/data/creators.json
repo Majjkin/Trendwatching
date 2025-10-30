@@ -1,0 +1,351 @@
+{
+  "creators": [
+    {
+      "id": "creator_1",
+      "rank": 1,
+      "category": "Fashion",
+      "channelName": "Sashaskvo",
+      "channelUrl": "https://t.me/sashaskvo",
+      "metrics": {
+        "subscribers": 8299,
+        "postsPerWeek": 5,
+        "absoluteGrowth": 1856,
+        "relativeGrowth": 28.63,
+        "avgReach": 4605,
+        "medianVR": 115.2,
+        "medianERV": 4.7,
+        "medianER": 4.2
+      },
+      "affinity": {
+        "highIncome": 373,
+        "massMarketBeauty": 252,
+        "premiumBeauty": 588,
+        "massMarketFashion": 174,
+        "premiumFashion": 553,
+        "digitalSubscriptions": 335,
+        "taxiSpending": 197,
+        "budgetTravel": 209,
+        "premiumTravel": 381,
+        "healthyLifestyle": 299
+      },
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "creator_2",
+      "rank": 2,
+      "category": "Fashion",
+      "channelName": "KAT.MAXIMOVA",
+      "channelUrl": "https://t.me/katmaximova",
+      "metrics": {
+        "subscribers": 11185,
+        "postsPerWeek": 5.8,
+        "absoluteGrowth": 6224,
+        "relativeGrowth": 249.56,
+        "avgReach": 3438,
+        "medianVR": 70.7,
+        "medianERV": 2.7,
+        "medianER": 0.9
+      },
+      "affinity": {
+        "highIncome": 233,
+        "massMarketBeauty": 278,
+        "premiumBeauty": 390,
+        "massMarketFashion": 230,
+        "premiumFashion": 396,
+        "digitalSubscriptions": 221,
+        "taxiSpending": 102,
+        "budgetTravel": 287,
+        "premiumTravel": 286,
+        "healthyLifestyle": 259
+      },
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "creator_3",
+      "rank": 3,
+      "category": "Fashion",
+      "channelName": "dasha and the sundays",
+      "channelUrl": "https://t.me/dashaandthesundays",
+      "metrics": {
+        "subscribers": 5655,
+        "postsPerWeek": 2.2,
+        "absoluteGrowth": 1052,
+        "relativeGrowth": 23.49,
+        "avgReach": 3752,
+        "medianVR": 70.7,
+        "medianERV": 7.2,
+        "medianER": 6.5
+      },
+      "affinity": {
+        "highIncome": 393,
+        "massMarketBeauty": 304,
+        "premiumBeauty": 827,
+        "massMarketFashion": 148,
+        "premiumFashion": 641,
+        "digitalSubscriptions": 275,
+        "taxiSpending": 205,
+        "budgetTravel": 296,
+        "premiumTravel": 385,
+        "healthyLifestyle": 297
+      },
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "creator_4",
+      "rank": 4,
+      "category": "Lifestyle",
+      "channelName": "Живем лишь раз!",
+      "channelUrl": "https://t.me/zhivemlishraz",
+      "metrics": {
+        "subscribers": 11708,
+        "postsPerWeek": 19.2,
+        "absoluteGrowth": 2102,
+        "relativeGrowth": 21.22,
+        "avgReach": 2970,
+        "medianVR": 69.10,
+        "medianERV": 6.2,
+        "medianER": 3.3
+      },
+      "affinity": {},
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "creator_5",
+      "rank": 5,
+      "category": "Lifestyle",
+      "channelName": "Artem Karisalov",
+      "channelUrl": "https://t.me/artemkarisalov",
+      "metrics": {
+        "subscribers": 11813,
+        "postsPerWeek": 6.8,
+        "absoluteGrowth": 1329,
+        "relativeGrowth": 13.04,
+        "avgReach": 5641,
+        "medianVR": 93.9,
+        "medianERV": 2.2,
+        "medianER": 3.9
+      },
+      "affinity": {
+        "highIncome": 266,
+        "massMarketBeauty": 218,
+        "premiumBeauty": 447,
+        "massMarketFashion": 145,
+        "premiumFashion": 333,
+        "digitalSubscriptions": 218,
+        "taxiSpending": 316,
+        "budgetTravel": 225,
+        "premiumTravel": 249,
+        "healthyLifestyle": 285
+      },
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "creator_6",
+      "rank": 6,
+      "category": "Fashion",
+      "channelName": "Заветы Елизаветы",
+      "channelUrl": "https://t.me/zavetyelizavety",
+      "metrics": {
+        "subscribers": 3544,
+        "postsPerWeek": 39.6,
+        "absoluteGrowth": 1058,
+        "relativeGrowth": 43.06,
+        "avgReach": 2490,
+        "medianVR": 66,
+        "medianERV": 4.6,
+        "medianER": 3.4
+      },
+      "affinity": {
+        "massMarketBeauty": 192,
+        "premiumBeauty": 269,
+        "massMarketFashion": 135,
+        "premiumFashion": 158,
+        "digitalSubscriptions": 162,
+        "taxiSpending": 165,
+        "healthyLifestyle": 180
+      },
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "creator_7",
+      "rank": 7,
+      "category": "Lifestyle",
+      "channelName": "Саша радость наша",
+      "channelUrl": "https://t.me/sasharadostnasha",
+      "metrics": {
+        "subscribers": 6199,
+        "postsPerWeek": 10.4,
+        "absoluteGrowth": -41,
+        "relativeGrowth": -0.66,
+        "avgReach": 3217,
+        "medianVR": 70.9,
+        "medianERV": 4.9,
+        "medianER": 3.5
+      },
+      "affinity": {
+        "highIncome": 274,
+        "massMarketBeauty": 281,
+        "premiumBeauty": 686,
+        "massMarketFashion": 171,
+        "premiumFashion": 487,
+        "digitalSubscriptions": 316,
+        "taxiSpending": 253,
+        "budgetTravel": 292,
+        "premiumTravel": 228,
+        "healthyLifestyle": 313
+      },
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "creator_8",
+      "rank": 8,
+      "category": "Fashion",
+      "channelName": "erika iliopulo🎧🤍",
+      "channelUrl": "https://t.me/erikailiopulo",
+      "metrics": {
+        "subscribers": 6168,
+        "postsPerWeek": 10.2,
+        "absoluteGrowth": 79,
+        "relativeGrowth": 1.34,
+        "avgReach": 1845,
+        "medianVR": 22.5,
+        "medianERV": 11.7,
+        "medianER": 2.4
+      },
+      "affinity": {
+        "highIncome": 325,
+        "massMarketBeauty": 343,
+        "premiumBeauty": 869,
+        "massMarketFashion": 177,
+        "premiumFashion": 561,
+        "digitalSubscriptions": 273,
+        "taxiSpending": 211,
+        "budgetTravel": 228,
+        "premiumTravel": 198,
+        "healthyLifestyle": 387
+      },
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "creator_9",
+      "rank": 9,
+      "category": "Fashion",
+      "channelName": "шкомарова",
+      "channelUrl": "https://t.me/shkomarova",
+      "metrics": {
+        "subscribers": 12223,
+        "postsPerWeek": 12,
+        "absoluteGrowth": 2158,
+        "relativeGrowth": 21.82,
+        "avgReach": 6656,
+        "medianVR": 66.4,
+        "medianERV": 3.8,
+        "medianER": 3.6
+      },
+      "affinity": {
+        "highIncome": 241,
+        "massMarketBeauty": 323,
+        "premiumBeauty": 677,
+        "massMarketFashion": 156,
+        "premiumFashion": 549,
+        "digitalSubscriptions": 278,
+        "taxiSpending": 246,
+        "budgetTravel": 340,
+        "premiumTravel": 276,
+        "healthyLifestyle": 355
+      },
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "creator_10",
+      "rank": 10,
+      "category": "Fashion",
+      "channelName": "PIE",
+      "channelUrl": "https://t.me/pie",
+      "metrics": {
+        "subscribers": 9891,
+        "postsPerWeek": 11,
+        "absoluteGrowth": 2811,
+        "relativeGrowth": 42.14,
+        "avgReach": 4157,
+        "medianVR": 66.1,
+        "medianERV": 2.7,
+        "medianER": 2.7
+      },
+      "affinity": {
+        "highIncome": 216,
+        "massMarketBeauty": 202,
+        "premiumBeauty": 420,
+        "massMarketFashion": 144,
+        "premiumFashion": 411,
+        "digitalSubscriptions": 285,
+        "taxiSpending": 435,
+        "budgetTravel": 219,
+        "premiumTravel": 229,
+        "healthyLifestyle": 353
+      },
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "creator_11",
+      "rank": 41,
+      "category": "Beauty",
+      "channelName": "Бьютифак",
+      "channelUrl": "https://t.me/byutifak",
+      "metrics": {
+        "subscribers": 11555,
+        "postsPerWeek": 23.8,
+        "absoluteGrowth": 782,
+        "relativeGrowth": 7.29,
+        "avgReach": 1752,
+        "medianVR": 26.3,
+        "medianERV": 2.4,
+        "medianER": 1
+      },
+      "affinity": {
+        "highIncome": 134,
+        "massMarketBeauty": 218,
+        "premiumBeauty": 308,
+        "massMarketFashion": 169,
+        "premiumFashion": 269,
+        "digitalSubscriptions": 225,
+        "taxiSpending": 117,
+        "budgetTravel": 231,
+        "premiumTravel": 265,
+        "healthyLifestyle": 232
+      },
+      "updatedAt": "2025-10-30T10:00:00Z"
+    },
+    {
+      "id": "creator_12",
+      "rank": 42,
+      "category": "Fashion",
+      "channelName": "MARINARIYS",
+      "channelUrl": "https://t.me/marinariys",
+      "metrics": {
+        "subscribers": 10068,
+        "postsPerWeek": 13,
+        "absoluteGrowth": 982,
+        "relativeGrowth": 10.76,
+        "avgReach": 2698,
+        "medianVR": 35.3,
+        "medianERV": 2.4,
+        "medianER": 1.4
+      },
+      "affinity": {
+        "highIncome": 193,
+        "massMarketBeauty": 327,
+        "premiumBeauty": 589,
+        "massMarketFashion": 195,
+        "premiumFashion": 436,
+        "digitalSubscriptions": 168,
+        "taxiSpending": 135,
+        "budgetTravel": 192,
+        "premiumTravel": 181,
+        "healthyLifestyle": 316
+      },
+      "updatedAt": "2025-10-30T10:00:00Z"
+    }
+  ]
+}
+
