@@ -287,6 +287,102 @@
       "tags": ["Авто", "Магнитная", "Вирусный"],
       "createdAt": "2025-10-19T21:00:00Z",
       "updatedAt": "2025-10-19T21:00:00Z"
+    },
+    {
+      "id": "product_13",
+      "name": "Протеиновые батончики с орехами (упаковка 12 шт)",
+      "description": "Натуральные протеиновые батончики без сахара, 20г белка, миндаль и кешью, упаковка 12 батончиков",
+      "category": "Готовая еда",
+      "source": "Amazon",
+      "sourceUrl": "https://amazon.com/dp/B08ABCD1234",
+      "imageUrl": "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=300",
+      "metrics": {
+        "amazonRating": 4.6,
+        "amazonReviews": 5678,
+        "priceUSD": 24.99,
+        "priceCNY": 169,
+        "profitMargin": 160,
+        "trendScore": 91,
+        "searchVolume": 134000,
+        "competitionLevel": "Medium",
+        "shippingTime": 8,
+        "moq": 100
+      },
+      "tags": ["ЗОЖ", "Тренд", "Фитнес"],
+      "createdAt": "2025-10-30T12:00:00Z",
+      "updatedAt": "2025-10-30T12:00:00Z"
+    },
+    {
+      "id": "product_14",
+      "name": "Замороженные готовые пельмени (1кг)",
+      "description": "Премиум пельмени ручной лепки, говядина и свинина, без консервантов, быстрая заморозка",
+      "category": "Готовая еда",
+      "source": "Taobao",
+      "sourceUrl": "https://item.taobao.com/item.htm?id=5678901234",
+      "imageUrl": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=300",
+      "metrics": {
+        "amazonRating": 4.8,
+        "amazonReviews": 3421,
+        "priceUSD": 15.99,
+        "priceCNY": 109,
+        "profitMargin": 120,
+        "trendScore": 85,
+        "searchVolume": 78000,
+        "competitionLevel": "Low",
+        "shippingTime": 25,
+        "moq": 200
+      },
+      "tags": ["Русская кухня", "Готовая еда"],
+      "createdAt": "2025-10-29T14:00:00Z",
+      "updatedAt": "2025-10-29T14:00:00Z"
+    },
+    {
+      "id": "product_15",
+      "name": "Органический мёд с орехами (500г)",
+      "description": "Натуральный горный мёд с грецкими орехами и миндалем, без добавок, стеклянная банка",
+      "category": "Продукты",
+      "source": "AliExpress",
+      "sourceUrl": "https://aliexpress.com/item/1005006789012345.html",
+      "imageUrl": "https://images.unsplash.com/photo-1587049352846-4a222e784afc?w=300",
+      "metrics": {
+        "amazonRating": 4.9,
+        "amazonReviews": 4521,
+        "priceUSD": 18.99,
+        "priceCNY": 129,
+        "profitMargin": 190,
+        "trendScore": 93,
+        "searchVolume": 145000,
+        "competitionLevel": "Low",
+        "shippingTime": 15,
+        "moq": 150
+      },
+      "tags": ["Органик", "Премиум", "Тренд"],
+      "createdAt": "2025-10-28T10:00:00Z",
+      "updatedAt": "2025-10-28T10:00:00Z"
+    },
+    {
+      "id": "product_16",
+      "name": "Чай улун премиум (200г)",
+      "description": "Китайский чай улун премиум качества, горная плантация, вакуумная упаковка, насыщенный аромат",
+      "category": "Продукты",
+      "source": "1688",
+      "sourceUrl": "https://detail.1688.com/offer/6789012345.html",
+      "imageUrl": "https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?w=300",
+      "metrics": {
+        "amazonRating": 4.7,
+        "amazonReviews": 2897,
+        "priceUSD": 29.99,
+        "priceCNY": 199,
+        "profitMargin": 210,
+        "trendScore": 88,
+        "searchVolume": 92000,
+        "competitionLevel": "Medium",
+        "shippingTime": 18,
+        "moq": 100
+      },
+      "tags": ["Премиум", "Китай", "Чай"],
+      "createdAt": "2025-10-27T16:00:00Z",
+      "updatedAt": "2025-10-27T16:00:00Z"
     }
   ]
 }

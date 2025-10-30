@@ -122,7 +122,7 @@ export interface Creator {
 }
 
 // Product Types для закупок
-export type ProductCategory = 'Electronics' | 'Fashion' | 'Beauty' | 'Home' | 'Sports' | 'Automotive' | 'Health' | 'Toys';
+export type ProductCategory = 'Electronics' | 'Fashion' | 'Beauty' | 'Home' | 'Sports' | 'Automotive' | 'Health' | 'Toys' | 'Готовая еда' | 'Продукты';
 export type ProductSource = 'Amazon' | 'AliExpress' | '1688' | 'Taobao';
 
 export interface ProductMetrics {
@@ -175,6 +175,81 @@ export interface Hashtag {
   trendData: number[]; // Данные для графика тренда (последние 7 дней)
   createdAt: string; // Когда хештег начал трендить
   updatedAt: string; // Последнее обновление
+}
+
+// === Presentation Types ===
+export type PresentationCategory = 'Тренды' | 'Аналитика' | 'Рынок' | 'Конкуренты' | 'Стратегия';
+
+export interface PresentationMetrics {
+  downloads: number; // Количество скачиваний
+  views: number; // Количество просмотров
+  slides: number; // Количество слайдов
+}
+
+export interface Presentation {
+  id: string;
+  title: string; // Название презентации
+  description: string; // Описание
+  category: PresentationCategory;
+  author: string; // Автор презентации
+  metrics: PresentationMetrics;
+  fileUrl: string; // Ссылка на файл для скачивания
+  tags: string[]; // Теги
+  createdAt: string; // Дата создания
+  updatedAt: string; // Дата обновления
+}
+
+// === User Profile Types ===
+export interface UserProfile {
+  id: string;
+  name: string;
+  role: string; // Роль пользователя (инфлюенс маркетолог, SMM и т.д.)
+  avatar?: string;
+  favoriteCreators: string[]; // ID избранных блогеров
+}
+
+export interface Recommendation {
+  id: string;
+  type: 'creator' | 'trend' | 'content';
+  title: string;
+  description: string;
+  creatorId?: string; // Для рекомендации блогера
+  reason: string; // Причина рекомендации
+  priority: 'high' | 'medium' | 'low';
+  metrics?: {
+    growthRate?: number; // Темп роста (%)
+    engagement?: number; // Вовлечённость (%)
+    potential?: number; // Потенциал (0-100)
+  };
+}
+
+// === Campaign Types ===
+export type CampaignStatus = 'active' | 'paused' | 'completed' | 'draft';
+export type CampaignType = 'performance' | 'smm' | 'pr' | 'influencer' | 'commerce';
+
+export interface CampaignMetrics {
+  budget: number; // Общий бюджет
+  spent: number; // Потрачено
+  impressions: number; // Показы
+  clicks: number; // Клики
+  ctr: number; // CTR (%)
+  conversions: number; // Конверсии
+  cr: number; // CR (%)
+  cpa: number; // CPA (cost per acquisition)
+  kpiTarget: number; // Целевой KPI (%)
+  kpiCurrent: number; // Текущий KPI (%)
+}
+
+export interface Campaign {
+  id: string;
+  name: string; // Название кампании
+  type: CampaignType;
+  status: CampaignStatus;
+  startDate: string; // Дата старта
+  endDate: string; // Дата окончания
+  metrics: CampaignMetrics;
+  linkedItemId?: string; // ID связанной идеи/поста (опционально)
+  description?: string; // Описание кампании
 }
 
 

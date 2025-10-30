@@ -1,0 +1,93 @@
+{
+  "campaigns": [
+    {
+      "id": "camp_1",
+      "name": "Кружевные носки — Весенняя коллекция",
+      "type": "performance",
+      "status": "active",
+      "startDate": "2025-10-20T00:00:00Z",
+      "endDate": "2025-11-20T00:00:00Z",
+      "linkedItemId": "perf_mvp_1",
+      "description": "Продвижение тренда на кружевные носки через таргетированную рекламу",
+      "metrics": {
+        "budget": 150000,
+        "spent": 87500,
+        "impressions": 425000,
+        "clicks": 8500,
+        "ctr": 2.0,
+        "conversions": 340,
+        "cr": 4.0,
+        "cpa": 257,
+        "kpiTarget": 100,
+        "kpiCurrent": 113
+      }
+    },
+    {
+      "id": "camp_2",
+      "name": "Минимализм в моде — Контекст",
+      "type": "performance",
+      "status": "active",
+      "startDate": "2025-10-15T00:00:00Z",
+      "endDate": "2025-11-15T00:00:00Z",
+      "linkedItemId": "post_4",
+      "description": "Кампания на основе тренда минималистичной эстетики",
+      "metrics": {
+        "budget": 200000,
+        "spent": 152000,
+        "impressions": 650000,
+        "clicks": 13000,
+        "ctr": 2.0,
+        "conversions": 520,
+        "cr": 4.0,
+        "cpa": 292,
+        "kpiTarget": 100,
+        "kpiCurrent": 95
+      }
+    },
+    {
+      "id": "camp_3",
+      "name": "Уютные оверсайз свитера",
+      "type": "performance",
+      "status": "active",
+      "startDate": "2025-10-25T00:00:00Z",
+      "endDate": "2025-11-25T00:00:00Z",
+      "linkedItemId": "post_31",
+      "description": "Продвижение трендовых оверсайз свитеров для осеннего сезона",
+      "metrics": {
+        "budget": 120000,
+        "spent": 45000,
+        "impressions": 180000,
+        "clicks": 3600,
+        "ctr": 2.0,
+        "conversions": 108,
+        "cr": 3.0,
+        "cpa": 417,
+        "kpiTarget": 100,
+        "kpiCurrent": 67
+      }
+    },
+    {
+      "id": "camp_4",
+      "name": "Монохромные образы — Target",
+      "type": "performance",
+      "status": "paused",
+      "startDate": "2025-10-10T00:00:00Z",
+      "endDate": "2025-11-10T00:00:00Z",
+      "linkedItemId": "post_24",
+      "description": "Таргетированная кампания на монохромные образы",
+      "metrics": {
+        "budget": 80000,
+        "spent": 62000,
+        "impressions": 320000,
+        "clicks": 5760,
+        "ctr": 1.8,
+        "conversions": 173,
+        "cr": 3.0,
+        "cpa": 358,
+        "kpiTarget": 100,
+        "kpiCurrent": 78
+      }
+    }
+  ]
+}
+

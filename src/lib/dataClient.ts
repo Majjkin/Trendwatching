@@ -1,4 +1,4 @@
-import type { Item, WidgetsConfig, TrackedChannelsConfig, NewsItem, Creator, Product, Hashtag } from '@/types';
+import type { Item, WidgetsConfig, TrackedChannelsConfig, NewsItem, Creator, Product, Hashtag, Presentation, UserProfile, Recommendation, Campaign } from '@/types';
 
 class DataClient {
   private cache: Map<string, any> = new Map();
@@ -59,6 +59,26 @@ class DataClient {
   async getHashtags(): Promise<Hashtag[]> {
     const data = await this.fetchJSON<{ hashtags: Hashtag[] }>('/data/hashtags.json');
     return data.hashtags;
+  }
+
+  async getPresentations(): Promise<Presentation[]> {
+    const data = await this.fetchJSON<{ presentations: Presentation[] }>('/data/presentations.json');
+    return data.presentations;
+  }
+
+  async getUserProfile(): Promise<UserProfile> {
+    const data = await this.fetchJSON<{ profile: UserProfile }>('/data/user_profile.json');
+    return data.profile;
+  }
+
+  async getRecommendations(): Promise<Recommendation[]> {
+    const data = await this.fetchJSON<{ recommendations: Recommendation[] }>('/data/user_profile.json');
+    return data.recommendations;
+  }
+
+  async getCampaigns(): Promise<Campaign[]> {
+    const data = await this.fetchJSON<{ campaigns: Campaign[] }>('/data/campaigns.json');
+    return data.campaigns;
   }
 
   clearCache() {

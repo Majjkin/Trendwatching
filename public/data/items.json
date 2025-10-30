@@ -1383,5 +1383,66 @@
     },
     "badges": [],
     "createdAt": "2025-10-29T05:46:57Z"
+  },
+  {
+    "id": "perf_mvp_1",
+    "type": "post",
+    "platform": "TG",
+    "title": "РБК назвали самым влиятельным инфлюэнсером",
+    "text": "РБК снова назвали меня самым влиятельным инфлюэнсером/стилистом России. Это невероятная честь и большая ответственность. Спасибо всем, кто верит в меня и поддерживает! 🖤",
+    "author": "ROGOV",
+    "authorUrl": "https://t.me/rogov24",
+    "url": "https://t.me/rogov24/12345",
+    "category": "Fashion",
+    "metrics": {
+      "views": 28051,
+      "reactions_total": 2887,
+      "trend_score": 0.9,
+      "reposts": 145,
+      "comments": 89
+    },
+    "badges": ["Идея недели"],
+    "createdAt": "2025-10-29T14:30:00Z",
+    "sentiment": "positive"
+  },
+  {
+    "id": "perf_mvp_2",
+    "type": "post",
+    "platform": "TG",
+    "title": "ZARINA x ROGOV в продаже",
+    "text": "Zarina x ROGOV ❤️ Уже в продаже ❤️ Коллаборация, которую ждали все! Стильные вещи для вашего гардероба. Количество ограничено, успейте заказать! 🔥",
+    "author": "ROGOV",
+    "authorUrl": "https://t.me/rogov24",
+    "url": "https://t.me/rogov24/12346",
+    "category": "Fashion",
+    "metrics": {
+      "views": 28671,
+      "reactions_total": 1076,
+      "trend_score": 0.8,
+      "reposts": 234,
+      "comments": 67
+    },
+    "createdAt": "2025-10-28T16:45:00Z",
+    "sentiment": "positive"
+  },
+  {
+    "id": "perf_mvp_3",
+    "type": "post",
+    "platform": "TG",
+    "title": "Вечер ZARINA",
+    "text": "Какой потрясающий вечер организовала команда ZARINA в честь запуска новой коллекции! Невероятная атмосфера, вдохновляющие люди и море эмоций. Благодарю за приглашение! ✨",
+    "author": "ROGOV",
+    "authorUrl": "https://t.me/rogov24",
+    "url": "https://t.me/rogov24/12347",
+    "category": "Fashion",
+    "metrics": {
+      "views": 32152,
+      "reactions_total": 867,
+      "trend_score": 0.7,
+      "reposts": 98,
+      "comments": 45
+    },
+    "createdAt": "2025-10-30T19:20:00Z",
+    "sentiment": "positive"
   }
 ]

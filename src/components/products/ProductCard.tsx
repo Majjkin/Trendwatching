@@ -17,6 +17,8 @@ const categoryColors: Record<string, string> = {
   Automotive: 'bg-gray-100 text-gray-700 border-gray-300',
   Health: 'bg-red-100 text-red-700 border-red-300',
   Toys: 'bg-yellow-100 text-yellow-700 border-yellow-300',
+  'Готовая еда': 'bg-orange-100 text-orange-700 border-orange-300',
+  'Продукты': 'bg-lime-100 text-lime-700 border-lime-300',
 };
 
 const competitionColors = {
@@ -45,13 +47,13 @@ export function ProductCard({ product, onProductClick }: ProductCardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -4 }}
-      className="card p-6 hover:shadow-lg transition-all duration-300 cursor-pointer"
+      className="card p-6 hover:shadow-lg transition-all duration-300 cursor-pointer flex flex-col h-full"
       onClick={() => onProductClick?.(product)}
     >
       {/* Header */}
-      <div className="flex items-start justify-between mb-4">
+      <div className="flex items-start justify-between mb-4 flex-shrink-0">
         <div className="flex-1">
-          <div className="flex items-center gap-2 mb-2">
+          <div className="flex items-center gap-2 mb-2 flex-wrap min-h-[28px]">
             <span className={`badge border text-xs ${categoryColors[product.category]}`}>
               {product.category}
             </span>
@@ -60,10 +62,10 @@ export function ProductCard({ product, onProductClick }: ProductCardProps) {
                metrics.competitionLevel === 'Medium' ? 'Средняя конкуренция' : 'Высокая конкуренция'}
             </span>
           </div>
-          <h3 className="text-lg font-semibold text-tiktok-gray-900 mb-2 line-clamp-2">
+          <h3 className="text-lg font-semibold text-tiktok-gray-900 mb-2 line-clamp-2 min-h-[3.5rem]">
             {product.name}
           </h3>
-          <p className="text-sm text-tiktok-gray-600 line-clamp-2">
+          <p className="text-sm text-tiktok-gray-600 line-clamp-2 min-h-[2.5rem]">
             {product.description}
           </p>
         </div>
@@ -71,23 +73,15 @@ export function ProductCard({ product, onProductClick }: ProductCardProps) {
           href={product.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-tiktok-gray-400 hover:text-tiktok-red transition-colors ml-2"
+          className="text-tiktok-gray-400 hover:text-tiktok-red transition-colors ml-2 flex-shrink-0"
           onClick={(e) => e.stopPropagation()}
         >
           <ExternalLink className="w-5 h-5" />
         </a>
       </div>
 
-      {/* Image placeholder */}
-      <div className="w-full h-48 bg-tiktok-gray-100 rounded-lg mb-4 flex items-center justify-center">
-        <div className="text-center text-tiktok-gray-500">
-          <Package className="w-12 h-12 mx-auto mb-2" />
-          <p className="text-sm">Изображение товара</p>
-        </div>
-      </div>
-
       {/* Metrics Grid */}
-      <div className="grid grid-cols-2 gap-4 mb-4">
+      <div className="grid grid-cols-2 gap-4 mb-4 flex-shrink-0">
         {/* Amazon Rating */}
         <div className="flex items-center gap-2">
           <Star className="w-4 h-4 text-yellow-500" />
@@ -138,7 +132,7 @@ export function ProductCard({ product, onProductClick }: ProductCardProps) {
       </div>
 
       {/* Additional Info */}
-      <div className="flex items-center justify-between text-xs text-tiktok-gray-600 mb-4">
+      <div className="flex items-center justify-between text-xs text-tiktok-gray-600 mb-4 flex-shrink-0">
         <div className="flex items-center gap-1">
           <Clock className="w-3 h-3" />
           <span>{metrics.shippingTime} дней</span>
@@ -154,7 +148,7 @@ export function ProductCard({ product, onProductClick }: ProductCardProps) {
 
       {/* Tags */}
       {product.tags.length > 0 && (
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-1 mt-auto flex-shrink-0">
           {product.tags.map((tag, index) => (
             <span
               key={index}

@@ -60,6 +60,9 @@
       "лёгкая зернистость"
     ],
     "topByViews": [
+      "perf_mvp_3",
+      "perf_mvp_2",
+      "perf_mvp_1",
       "post_4",
       "post_31",
       "post_44",
@@ -71,16 +74,16 @@
       "post_42",
       "post_32",
       "post_45",
-      "post_21",
-      "post_12",
-      "post_22",
-      "post_2"
+      "post_21"
     ],
     "topByTrend": [
+      "perf_mvp_1",
       "post_4",
       "post_31",
+      "perf_mvp_2",
       "post_44",
       "post_1",
+      "perf_mvp_3",
       "post_16",
       "post_24",
       "post_34",
@@ -88,16 +91,16 @@
       "post_12",
       "post_21",
       "post_32",
-      "post_42",
-      "post_45",
-      "post_2",
-      "post_13"
+      "post_42"
     ],
     "topByReactions": [
+      "perf_mvp_1",
+      "perf_mvp_2",
       "post_4",
       "post_31",
       "post_44",
       "post_24",
+      "perf_mvp_3",
       "post_34",
       "post_41",
       "post_16",
@@ -105,10 +108,7 @@
       "post_1",
       "post_32",
       "post_45",
-      "post_21",
-      "post_12",
-      "post_22",
-      "post_2"
+      "post_21"
     ]
   },
   "viralPosts": {

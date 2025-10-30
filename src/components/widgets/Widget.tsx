@@ -72,7 +72,7 @@ export function Widget({ title, icon, items, viewAllPath, badgeToHighlight }: Wi
       </div>
 
       {/* Content */}
-      <CardList items={currentItems} showActions={false} onItemClick={handleItemClick} limit={5} />
+      <CardList items={currentItems} showActions={false} onItemClick={handleItemClick} limit={3} />
     </motion.div>
   );
 }

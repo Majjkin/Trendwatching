@@ -84,12 +84,12 @@ export function CreatorsPage() {
   ];
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between mb-2">
         <div>
           <h1 className="text-3xl font-bold text-tiktok-gray-900">Рейтинг блогеров</h1>
-          <p className="text-sm text-tiktok-gray-600 mt-1">
+          <p className="text-sm text-tiktok-gray-600 mt-2">
             Актуальный рейтинг микро-блогеров в Telegram для сотрудничества
           </p>
         </div>
@@ -112,7 +112,7 @@ export function CreatorsPage() {
       )}
 
       {/* Filters */}
-      <div className="card p-6 space-y-4">
+      <div className="card p-8 space-y-5">
         <div className="flex items-center gap-4 flex-wrap">
           <SearchBar
             value={searchQuery}

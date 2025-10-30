@@ -108,12 +108,12 @@ export function ProductsPage() {
   };
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between mb-2">
         <div>
-          <h1 className="text-3xl font-bold text-tiktok-gray-900">Закупки / Топовые товары</h1>
-          <p className="text-sm text-tiktok-gray-600 mt-1">
+          <h1 className="text-3xl font-bold text-tiktok-gray-900">Топовые товары</h1>
+          <p className="text-sm text-tiktok-gray-600 mt-2">
             Актуальные товары из Китая для закупки с метриками Amazon и маржинальностью
           </p>
         </div>
@@ -124,7 +124,7 @@ export function ProductsPage() {
       </div>
 
       {/* Filters */}
-      <div className="card p-6 space-y-4">
+      <div className="card p-8 space-y-5">
         <div className="flex items-center gap-4 flex-wrap">
           <SearchBar
             value={searchQuery}
@@ -180,7 +180,7 @@ export function ProductsPage() {
 
       {/* Products Grid */}
       {filteredAndSortedProducts.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {filteredAndSortedProducts.map((product, index) => (
             <ProductCard
               key={product.id}

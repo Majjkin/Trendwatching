@@ -89,9 +89,9 @@ export function SmmPage() {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="space-y-6"
+      className="space-y-8"
     >
-      <h1 className="text-3xl font-bold text-tiktok-gray-900">SMM & Креатив / Вирусные посты</h1>
+      <h1 className="text-3xl font-bold text-tiktok-gray-900 mb-2">SMM & Креатив / Вирусные посты</h1>
 
       {/* Post of Day Tile */}
       {postOfDay && (

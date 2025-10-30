@@ -15,7 +15,7 @@ interface CardListProps {
 export function CardList({ items, showActions = false, onItemClick, limit, showLoadMore = false }: CardListProps) {
   const [showAll, setShowAll] = useState(false);
   
-  const shouldLimit = limit && showLoadMore && !showAll;
+  const shouldLimit = limit && !showAll;
   const displayItems = shouldLimit ? items.slice(0, limit) : items;
   const hasMore = items.length > (limit || 0);
 
