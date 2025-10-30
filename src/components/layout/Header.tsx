@@ -63,12 +63,18 @@ export function Header() {
         </div>
         
         {/* Global Filters */}
-        <div className="flex items-center gap-6 pb-4 pt-2 border-t border-tiktok-gray-100">
-          <PeriodFilter selected={selectedPeriod} onChange={setPeriod} />
-          <div className="h-6 w-px bg-tiktok-gray-200" />
-          <PlatformFilter selected={selectedPlatform} onChange={setPlatform} />
-          <div className="h-6 w-px bg-tiktok-gray-200" />
-          <RegionFilter selected={selectedRegion} onChange={setRegion} />
+        <div className="space-y-3 pb-4 pt-2 border-t border-tiktok-gray-100">
+          {/* First row: Period + Platform */}
+          <div className="flex items-center gap-6">
+            <PeriodFilter selected={selectedPeriod} onChange={setPeriod} />
+            <div className="h-6 w-px bg-tiktok-gray-200" />
+            <PlatformFilter selected={selectedPlatform} onChange={setPlatform} />
+          </div>
+          
+          {/* Second row: Region */}
+          <div className="flex items-center">
+            <RegionFilter selected={selectedRegion} onChange={setRegion} />
+          </div>
         </div>
       </div>
     </header>
