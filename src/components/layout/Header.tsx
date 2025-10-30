@@ -13,6 +13,7 @@ const navItems = [
   { path: '/smm', label: 'SMM & Креатив' },
   { path: '/products', label: 'Закупки' },
   { path: '/creators', label: 'Блогеры' },
+  { path: '/research', label: 'Исследования' },
 ];
 
 export function Header() {

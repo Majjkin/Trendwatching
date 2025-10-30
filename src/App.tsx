@@ -6,6 +6,7 @@ import { PerfPage } from './routes/PerfPage';
 import { SmmPage } from './routes/SmmPage';
 import { ProductsPage } from './routes/ProductsPage';
 import { CreatorsPage } from './routes/CreatorsPage';
+import { ResearchPage } from './routes/ResearchPage';
 import { GeneratorModal } from './routes/GeneratorModal';
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
           <Route path="/smm" element={<SmmPage />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/creators" element={<CreatorsPage />} />
+          <Route path="/research" element={<ResearchPage />} />
         </Route>
       </Routes>
       

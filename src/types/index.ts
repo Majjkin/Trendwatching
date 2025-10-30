@@ -55,4 +55,29 @@ export interface TrackedChannelsConfig {
   perf: TrackedChannel[];
 }
 
+// News Automation Types
+export type NewsCategory = 'product_announce' | 'promotion' | 'feature' | 'partnership' | 'other';
+export type NewsStatus = 'pending' | 'approved' | 'rejected' | 'published';
+export type SourceType = 'telegram' | 'website' | 'app';
+
+export interface NewsItem {
+  id: string;
+  source: string; // "wildberries", "ozon", etc.
+  sourceType: SourceType;
+  sourceUrl: string; // Telegram channel, website URL
+  originalText: string;
+  originalLink: string;
+  detectedAt: string; // ISO date
+  autoSummary: string; // Auto-summary (2-3 sentences)
+  editedSummary?: string; // Edited summary
+  category: NewsCategory;
+  autoCategory: string; // Auto-detected category
+  keywords: string[]; // Found keywords
+  relevanceScore: number; // 0-100
+  status: NewsStatus;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  publishedAt?: string;
+}
+
 

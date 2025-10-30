@@ -1,4 +1,4 @@
-import type { Item, WidgetsConfig, TrackedChannelsConfig } from '@/types';
+import type { Item, WidgetsConfig, TrackedChannelsConfig, NewsItem } from '@/types';
 
 class DataClient {
   private cache: Map<string, any> = new Map();
@@ -39,6 +39,11 @@ class DataClient {
   async getItemById(id: string): Promise<Item | undefined> {
     const items = await this.getItems();
     return items.find(item => item.id === id);
+  }
+
+  async getNewsItems(): Promise<NewsItem[]> {
+    const data = await this.fetchJSON<{ items: NewsItem[] }>('/data/news_items.json');
+    return data.items;
   }
 
   clearCache() {
