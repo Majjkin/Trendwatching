@@ -1,31 +1,243 @@
 {
   "news": {
-    "topByViews": ["news_1", "news_2", "news_3", "news_4", "news_5"],
-    "topByTrend": ["news_2", "news_1", "news_5", "news_3", "news_4"],
-    "topByReactions": ["news_3", "news_2", "news_1", "news_5", "news_4"]
+    "topByViews": [
+      "news_17",
+      "news_14",
+      "news_3",
+      "news_20",
+      "news_18",
+      "news_5",
+      "news_11",
+      "news_15",
+      "news_1",
+      "news_19",
+      "news_8",
+      "news_10",
+      "news_2",
+      "news_6",
+      "news_16"
+    ],
+    "topByTrend": [
+      "news_17",
+      "news_14",
+      "news_11",
+      "news_20",
+      "news_1",
+      "news_15",
+      "news_5",
+      "news_10",
+      "news_18",
+      "news_2",
+      "news_8",
+      "news_19",
+      "news_6",
+      "news_16",
+      "news_3"
+    ],
+    "topByReactions": [
+      "news_17",
+      "news_14",
+      "news_3",
+      "news_20",
+      "news_15",
+      "news_18",
+      "news_5",
+      "news_11",
+      "news_1",
+      "news_19",
+      "news_8",
+      "news_10",
+      "news_6",
+      "news_16",
+      "news_2"
+    ]
   },
   "ideaOfWeek": {
     "title": "Укороченные носки и кружева",
-    "visuals": ["мягкий свет", "макро кружева", "лёгкая зернистость"],
-    "topByViews": ["post_1", "post_2", "post_3", "post_4", "post_5"],
-    "topByTrend": ["post_2", "post_1", "post_5", "post_3", "post_4"],
-    "topByReactions": ["post_3", "post_2", "post_1", "post_5", "post_4"]
+    "visuals": [
+      "мягкий свет",
+      "макро кружева",
+      "лёгкая зернистость"
+    ],
+    "topByViews": [
+      "post_4",
+      "post_31",
+      "post_44",
+      "post_24",
+      "post_34",
+      "post_16",
+      "post_41",
+      "post_1",
+      "post_42",
+      "post_32",
+      "post_45",
+      "post_21",
+      "post_12",
+      "post_22",
+      "post_2"
+    ],
+    "topByTrend": [
+      "post_4",
+      "post_31",
+      "post_44",
+      "post_1",
+      "post_16",
+      "post_24",
+      "post_34",
+      "post_41",
+      "post_12",
+      "post_21",
+      "post_32",
+      "post_42",
+      "post_45",
+      "post_2",
+      "post_13"
+    ],
+    "topByReactions": [
+      "post_4",
+      "post_31",
+      "post_44",
+      "post_24",
+      "post_34",
+      "post_41",
+      "post_16",
+      "post_42",
+      "post_1",
+      "post_32",
+      "post_45",
+      "post_21",
+      "post_12",
+      "post_22",
+      "post_2"
+    ]
   },
   "viralPosts": {
-    "topByViews": ["post_6", "post_7", "post_8", "post_9", "post_10"],
-    "topByTrend": ["post_7", "post_6", "post_10", "post_8", "post_9"],
-    "topByReactions": ["post_8", "post_7", "post_6", "post_10", "post_9"]
+    "topByViews": [
+      "post_9",
+      "post_6",
+      "post_49",
+      "post_29",
+      "post_39",
+      "post_35",
+      "post_19",
+      "post_17",
+      "post_7",
+      "post_48",
+      "post_43",
+      "post_38",
+      "post_10",
+      "post_18",
+      "post_28"
+    ],
+    "topByTrend": [
+      "post_9",
+      "post_6",
+      "post_49",
+      "post_29",
+      "post_7",
+      "post_17",
+      "post_35",
+      "post_39",
+      "post_43",
+      "post_48",
+      "post_18",
+      "post_19",
+      "post_38",
+      "post_28",
+      "post_10"
+    ],
+    "topByReactions": [
+      "post_9",
+      "post_6",
+      "post_29",
+      "post_49",
+      "post_39",
+      "post_35",
+      "post_17",
+      "post_7",
+      "post_19",
+      "post_10",
+      "post_48",
+      "post_43",
+      "post_38",
+      "post_18",
+      "post_28"
+    ]
   },
   "products": {
-    "topByViews": ["post_11", "post_12", "post_13", "post_14", "post_15"],
-    "topByTrend": ["post_12", "post_11", "post_15", "post_13", "post_14"],
-    "topByReactions": ["post_13", "post_12", "post_11", "post_15", "post_14"]
+    "topByViews": [
+      "post_36",
+      "post_14",
+      "post_11",
+      "post_46",
+      "post_26",
+      "post_47",
+      "post_37",
+      "post_27",
+      "post_15",
+      "post_8"
+    ],
+    "topByTrend": [
+      "post_36",
+      "post_11",
+      "post_14",
+      "post_46",
+      "post_47",
+      "post_26",
+      "post_37",
+      "post_8",
+      "post_15",
+      "post_27"
+    ],
+    "topByReactions": [
+      "post_36",
+      "post_14",
+      "post_11",
+      "post_46",
+      "post_26",
+      "post_47",
+      "post_37",
+      "post_27",
+      "post_15",
+      "post_8"
+    ]
   },
   "creators": {
-    "topByViews": ["post_16", "post_17", "post_18", "post_19", "post_20"],
-    "topByTrend": ["post_17", "post_16", "post_20", "post_18", "post_19"],
-    "topByReactions": ["post_18", "post_17", "post_16", "post_20", "post_19"]
+    "topByViews": [
+      "post_29",
+      "post_14",
+      "post_50",
+      "post_11",
+      "post_40",
+      "post_17",
+      "post_7",
+      "post_21",
+      "post_20",
+      "post_27"
+    ],
+    "topByTrend": [
+      "post_29",
+      "post_14",
+      "post_11",
+      "post_40",
+      "post_50",
+      "post_17",
+      "post_7",
+      "post_20",
+      "post_21",
+      "post_30"
+    ],
+    "topByReactions": [
+      "post_29",
+      "post_14",
+      "post_50",
+      "post_11",
+      "post_40",
+      "post_17",
+      "post_7",
+      "post_20",
+      "post_21",
+      "post_27"
+    ]
   }
 }
-
-

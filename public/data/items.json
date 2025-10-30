@@ -8,8 +8,14 @@
     "author": "Коммерсантъ",
     "url": "https://example.com/news1",
     "category": "Ecom",
-    "metrics": {"views": 245000, "reactions_total": 1200, "trend_score": 1.8},
-    "badges": ["Новость часа"],
+    "metrics": {
+      "views": 245000,
+      "reactions_total": 1200,
+      "trend_score": 1.8
+    },
+    "badges": [
+      "Новость часа"
+    ],
     "createdAt": "2025-10-07T10:00:00Z"
   },
   {
@@ -21,7 +27,11 @@
     "author": "РБК",
     "url": "https://example.com/news2",
     "category": "Business",
-    "metrics": {"views": 198000, "reactions_total": 890, "trend_score": 1.6},
+    "metrics": {
+      "views": 198000,
+      "reactions_total": 890,
+      "trend_score": 1.6
+    },
     "createdAt": "2025-10-07T12:00:00Z"
   },
   {
@@ -33,7 +43,11 @@
     "author": "vc.ru",
     "url": "https://example.com/news3",
     "category": "Ecom",
-    "metrics": {"views": 312000, "reactions_total": 2100, "trend_score": 1.4},
+    "metrics": {
+      "views": 312000,
+      "reactions_total": 2100,
+      "trend_score": 1.4
+    },
     "createdAt": "2025-10-06T14:00:00Z"
   },
   {
@@ -45,7 +59,11 @@
     "author": "ТАСС",
     "url": "https://example.com/news4",
     "category": "Ecom",
-    "metrics": {"views": 167000, "reactions_total": 780, "trend_score": 1.3},
+    "metrics": {
+      "views": 167000,
+      "reactions_total": 780,
+      "trend_score": 1.3
+    },
     "createdAt": "2025-10-06T09:00:00Z"
   },
   {
@@ -57,7 +75,11 @@
     "author": "Ведомости",
     "url": "https://example.com/news5",
     "category": "Business",
-    "metrics": {"views": 289000, "reactions_total": 1500, "trend_score": 1.7},
+    "metrics": {
+      "views": 289000,
+      "reactions_total": 1500,
+      "trend_score": 1.7
+    },
     "createdAt": "2025-10-05T11:00:00Z"
   },
   {
@@ -70,8 +92,16 @@
     "authorUrl": "https://tiktok.com/@fashion_daily",
     "url": "https://tiktok.com/post1",
     "category": "Fashion",
-    "metrics": {"views": 1540000, "reactions_total": 98000, "reposts": 12000, "comments": 4300, "trend_score": 1.9},
-    "badges": ["Идея недели"],
+    "metrics": {
+      "views": 1540000,
+      "reactions_total": 98000,
+      "reposts": 12000,
+      "comments": 4300,
+      "trend_score": 1.9
+    },
+    "badges": [
+      "Идея недели"
+    ],
     "createdAt": "2025-10-07T16:00:00Z"
   },
   {
@@ -84,7 +114,13 @@
     "authorUrl": "https://instagram.com/beauty_maven",
     "url": "https://instagram.com/post2",
     "category": "Beauty",
-    "metrics": {"views": 892000, "reactions_total": 67000, "reposts": 8500, "comments": 2100, "trend_score": 1.7},
+    "metrics": {
+      "views": 892000,
+      "reactions_total": 67000,
+      "reposts": 8500,
+      "comments": 2100,
+      "trend_score": 1.7
+    },
     "createdAt": "2025-10-07T14:00:00Z"
   },
   {
@@ -97,7 +133,11 @@
     "authorUrl": "https://t.me/home_inspo",
     "url": "https://t.me/home_inspo/123",
     "category": "Home",
-    "metrics": {"views": 456000, "reactions_total": 12000, "trend_score": 1.5},
+    "metrics": {
+      "views": 456000,
+      "reactions_total": 12000,
+      "trend_score": 1.5
+    },
     "createdAt": "2025-10-07T11:00:00Z"
   },
   {
@@ -110,7 +150,13 @@
     "authorUrl": "https://tiktok.com/@food_easy",
     "url": "https://tiktok.com/post4",
     "category": "Food",
-    "metrics": {"views": 2340000, "reactions_total": 156000, "reposts": 23000, "comments": 8900, "trend_score": 2.1},
+    "metrics": {
+      "views": 2340000,
+      "reactions_total": 156000,
+      "reposts": 23000,
+      "comments": 8900,
+      "trend_score": 2.1
+    },
     "createdAt": "2025-10-06T18:00:00Z"
   },
   {
@@ -123,7 +169,13 @@
     "authorUrl": "https://instagram.com/style_capsule",
     "url": "https://instagram.com/post5",
     "category": "Fashion",
-    "metrics": {"views": 678000, "reactions_total": 45000, "reposts": 6700, "comments": 1890, "trend_score": 1.6},
+    "metrics": {
+      "views": 678000,
+      "reactions_total": 45000,
+      "reposts": 6700,
+      "comments": 1890,
+      "trend_score": 1.6
+    },
     "createdAt": "2025-10-06T15:00:00Z"
   },
   {
@@ -136,8 +188,16 @@
     "authorUrl": "https://tiktok.com/@dance_queen",
     "url": "https://tiktok.com/post6",
     "category": "Entertainment",
-    "metrics": {"views": 3450000, "reactions_total": 234000, "reposts": 34000, "comments": 12000, "trend_score": 2.3},
-    "badges": ["Пост дня"],
+    "metrics": {
+      "views": 3450000,
+      "reactions_total": 234000,
+      "reposts": 34000,
+      "comments": 12000,
+      "trend_score": 2.3
+    },
+    "badges": [
+      "Пост дня"
+    ],
     "createdAt": "2025-10-07T19:00:00Z"
   },
   {
@@ -150,7 +210,13 @@
     "authorUrl": "https://instagram.com/smm_guru",
     "url": "https://instagram.com/post7",
     "category": "Business",
-    "metrics": {"views": 1230000, "reactions_total": 89000, "reposts": 15000, "comments": 5600, "trend_score": 1.9},
+    "metrics": {
+      "views": 1230000,
+      "reactions_total": 89000,
+      "reposts": 15000,
+      "comments": 5600,
+      "trend_score": 1.9
+    },
     "createdAt": "2025-10-07T13:00:00Z"
   },
   {
@@ -163,7 +229,11 @@
     "authorUrl": "https://t.me/ai_tools",
     "url": "https://t.me/ai_tools/456",
     "category": "Ecom",
-    "metrics": {"views": 567000, "reactions_total": 18000, "trend_score": 1.7},
+    "metrics": {
+      "views": 567000,
+      "reactions_total": 18000,
+      "trend_score": 1.7
+    },
     "createdAt": "2025-10-06T12:00:00Z"
   },
   {
@@ -176,7 +246,13 @@
     "authorUrl": "https://tiktok.com/@prankster_pro",
     "url": "https://tiktok.com/post9",
     "category": "Entertainment",
-    "metrics": {"views": 4560000, "reactions_total": 312000, "reposts": 45000, "comments": 18000, "trend_score": 2.5},
+    "metrics": {
+      "views": 4560000,
+      "reactions_total": 312000,
+      "reposts": 45000,
+      "comments": 18000,
+      "trend_score": 2.5
+    },
     "createdAt": "2025-10-05T20:00:00Z"
   },
   {
@@ -189,7 +265,13 @@
     "authorUrl": "https://instagram.com/productivity_life",
     "url": "https://instagram.com/post10",
     "category": "Health",
-    "metrics": {"views": 789000, "reactions_total": 56000, "reposts": 7800, "comments": 2300, "trend_score": 1.6},
+    "metrics": {
+      "views": 789000,
+      "reactions_total": 56000,
+      "reposts": 7800,
+      "comments": 2300,
+      "trend_score": 1.6
+    },
     "createdAt": "2025-10-05T08:00:00Z"
   },
   {
@@ -202,8 +284,16 @@
     "authorUrl": "https://tiktok.com/@ali_finds",
     "url": "https://tiktok.com/post11",
     "category": "Electronics",
-    "metrics": {"views": 1890000, "reactions_total": 134000, "reposts": 18000, "comments": 6700, "trend_score": 2.0},
-    "badges": ["Товар недели"],
+    "metrics": {
+      "views": 1890000,
+      "reactions_total": 134000,
+      "reposts": 18000,
+      "comments": 6700,
+      "trend_score": 2.0
+    },
+    "badges": [
+      "Товар недели"
+    ],
     "createdAt": "2025-10-07T15:00:00Z"
   },
   {
@@ -216,7 +306,13 @@
     "authorUrl": "https://instagram.com/beauty_reviews",
     "url": "https://instagram.com/post12",
     "category": "Beauty",
-    "metrics": {"views": 1120000, "reactions_total": 78000, "reposts": 11000, "comments": 4200, "trend_score": 1.8},
+    "metrics": {
+      "views": 1120000,
+      "reactions_total": 78000,
+      "reposts": 11000,
+      "comments": 4200,
+      "trend_score": 1.8
+    },
     "createdAt": "2025-10-06T17:00:00Z"
   },
   {
@@ -229,7 +325,11 @@
     "authorUrl": "https://t.me/ozon_hacks",
     "url": "https://t.me/ozon_hacks/789",
     "category": "Home",
-    "metrics": {"views": 623000, "reactions_total": 21000, "trend_score": 1.7},
+    "metrics": {
+      "views": 623000,
+      "reactions_total": 21000,
+      "trend_score": 1.7
+    },
     "createdAt": "2025-10-06T10:00:00Z"
   },
   {
@@ -242,7 +342,13 @@
     "authorUrl": "https://tiktok.com/@tech_unbox",
     "url": "https://tiktok.com/post14",
     "category": "Electronics",
-    "metrics": {"views": 2010000, "reactions_total": 145000, "reposts": 19000, "comments": 7800, "trend_score": 2.0},
+    "metrics": {
+      "views": 2010000,
+      "reactions_total": 145000,
+      "reposts": 19000,
+      "comments": 7800,
+      "trend_score": 2.0
+    },
     "createdAt": "2025-10-05T16:00:00Z"
   },
   {
@@ -255,7 +361,13 @@
     "authorUrl": "https://instagram.com/mom_shopping",
     "url": "https://instagram.com/post15",
     "category": "Kids",
-    "metrics": {"views": 934000, "reactions_total": 67000, "reposts": 9800, "comments": 3400, "trend_score": 1.7},
+    "metrics": {
+      "views": 934000,
+      "reactions_total": 67000,
+      "reposts": 9800,
+      "comments": 3400,
+      "trend_score": 1.7
+    },
     "createdAt": "2025-10-05T13:00:00Z"
   },
   {
@@ -268,8 +380,16 @@
     "authorUrl": "https://tiktok.com/@blogger_maria",
     "url": "https://tiktok.com/post16",
     "category": "Fashion",
-    "metrics": {"views": 1670000, "reactions_total": 112000, "reposts": 14000, "comments": 5600, "trend_score": 1.9},
-    "badges": ["Автор дня"],
+    "metrics": {
+      "views": 1670000,
+      "reactions_total": 112000,
+      "reposts": 14000,
+      "comments": 5600,
+      "trend_score": 1.9
+    },
+    "badges": [
+      "Автор дня"
+    ],
     "createdAt": "2025-10-07T12:00:00Z"
   },
   {
@@ -282,7 +402,13 @@
     "authorUrl": "https://instagram.com/healthy_blogger",
     "url": "https://instagram.com/post17",
     "category": "Health",
-    "metrics": {"views": 1345000, "reactions_total": 98000, "reposts": 16000, "comments": 6700, "trend_score": 1.9},
+    "metrics": {
+      "views": 1345000,
+      "reactions_total": 98000,
+      "reposts": 16000,
+      "comments": 6700,
+      "trend_score": 1.9
+    },
     "createdAt": "2025-10-06T14:00:00Z"
   },
   {
@@ -295,7 +421,11 @@
     "authorUrl": "https://t.me/telegram_money",
     "url": "https://t.me/telegram_money/234",
     "category": "Business",
-    "metrics": {"views": 789000, "reactions_total": 28000, "trend_score": 1.8},
+    "metrics": {
+      "views": 789000,
+      "reactions_total": 28000,
+      "trend_score": 1.8
+    },
     "createdAt": "2025-10-06T09:00:00Z"
   },
   {
@@ -308,7 +438,13 @@
     "authorUrl": "https://tiktok.com/@pp_diary",
     "url": "https://tiktok.com/post19",
     "category": "Health",
-    "metrics": {"views": 1450000, "reactions_total": 89000, "reposts": 12000, "comments": 4900, "trend_score": 1.8},
+    "metrics": {
+      "views": 1450000,
+      "reactions_total": 89000,
+      "reposts": 12000,
+      "comments": 4900,
+      "trend_score": 1.8
+    },
     "createdAt": "2025-10-05T11:00:00Z"
   },
   {
@@ -321,7 +457,13 @@
     "authorUrl": "https://instagram.com/travel_with_me",
     "url": "https://instagram.com/post20",
     "category": "Travel",
-    "metrics": {"views": 1120000, "reactions_total": 87000, "reposts": 14000, "comments": 5100, "trend_score": 1.8},
+    "metrics": {
+      "views": 1120000,
+      "reactions_total": 87000,
+      "reposts": 14000,
+      "comments": 5100,
+      "trend_score": 1.8
+    },
     "createdAt": "2025-10-05T10:00:00Z"
   },
   {
@@ -333,7 +475,11 @@
     "author": "vc.ru",
     "url": "https://example.com/news6",
     "category": "Ecom",
-    "metrics": {"views": 189000, "reactions_total": 950, "trend_score": 1.5},
+    "metrics": {
+      "views": 189000,
+      "reactions_total": 950,
+      "trend_score": 1.5
+    },
     "createdAt": "2025-10-06T16:00:00Z"
   },
   {
@@ -345,7 +491,11 @@
     "author": "РБК",
     "url": "https://example.com/news7",
     "category": "Ecom",
-    "metrics": {"views": 167000, "reactions_total": 720, "trend_score": 1.4},
+    "metrics": {
+      "views": 167000,
+      "reactions_total": 720,
+      "trend_score": 1.4
+    },
     "createdAt": "2025-10-06T13:00:00Z"
   },
   {
@@ -357,7 +507,11 @@
     "author": "Коммерсантъ",
     "url": "https://example.com/news8",
     "category": "Ecom",
-    "metrics": {"views": 223000, "reactions_total": 1100, "trend_score": 1.6},
+    "metrics": {
+      "views": 223000,
+      "reactions_total": 1100,
+      "trend_score": 1.6
+    },
     "createdAt": "2025-10-05T18:00:00Z"
   },
   {
@@ -369,7 +523,11 @@
     "author": "ТАСС",
     "url": "https://example.com/news9",
     "category": "Business",
-    "metrics": {"views": 145000, "reactions_total": 680, "trend_score": 1.3},
+    "metrics": {
+      "views": 145000,
+      "reactions_total": 680,
+      "trend_score": 1.3
+    },
     "createdAt": "2025-10-05T14:00:00Z"
   },
   {
@@ -381,7 +539,11 @@
     "author": "Ведомости",
     "url": "https://example.com/news10",
     "category": "Business",
-    "metrics": {"views": 201000, "reactions_total": 1050, "trend_score": 1.7},
+    "metrics": {
+      "views": 201000,
+      "reactions_total": 1050,
+      "trend_score": 1.7
+    },
     "createdAt": "2025-10-04T11:00:00Z"
   },
   {
@@ -393,7 +555,11 @@
     "author": "vc.ru",
     "url": "https://example.com/news11",
     "category": "Ecom",
-    "metrics": {"views": 278000, "reactions_total": 1450, "trend_score": 1.9},
+    "metrics": {
+      "views": 278000,
+      "reactions_total": 1450,
+      "trend_score": 1.9
+    },
     "createdAt": "2025-10-04T09:00:00Z"
   },
   {
@@ -405,7 +571,11 @@
     "author": "РБК",
     "url": "https://example.com/news12",
     "category": "Ecom",
-    "metrics": {"views": 134000, "reactions_total": 590, "trend_score": 1.2},
+    "metrics": {
+      "views": 134000,
+      "reactions_total": 590,
+      "trend_score": 1.2
+    },
     "createdAt": "2025-10-03T15:00:00Z"
   },
   {
@@ -417,9 +587,681 @@
     "author": "Интерфакс",
     "url": "https://example.com/news13",
     "category": "Ecom",
-    "metrics": {"views": 156000, "reactions_total": 780, "trend_score": 1.4},
+    "metrics": {
+      "views": 156000,
+      "reactions_total": 780,
+      "trend_score": 1.4
+    },
     "createdAt": "2025-10-03T12:00:00Z"
+  },
+  {
+    "id": "news_14",
+    "type": "news",
+    "platform": "NEWS",
+    "title": "TikTok Shop запускается в России: что нужно знать продавцам",
+    "text": "Официальный анонс: TikTok Shop начинает работу в России с 15 ноября. Продавцы смогут продавать товары напрямую в приложении. Комиссия платформы составит 5% для первых 1000 продавцов.",
+    "author": "vc.ru",
+    "url": "https://example.com/news14",
+    "category": "Ecom",
+    "metrics": {
+      "views": 345000,
+      "reactions_total": 2300,
+      "trend_score": 2.0
+    },
+    "createdAt": "2025-10-07T17:00:00Z"
+  },
+  {
+    "id": "news_15",
+    "type": "news",
+    "platform": "NEWS",
+    "title": "Инфлюенс-маркетинг в России вырос на 60% за год",
+    "text": "По данным исследования АКАР, рынок инфлюенс-маркетинга в России достиг 25 млрд рублей. Основной рост показали TikTok и Telegram. Средний бюджет на одну рекламную интеграцию вырос до 150 тысяч рублей.",
+    "author": "РБК",
+    "url": "https://example.com/news15",
+    "category": "Business",
+    "metrics": {
+      "views": 267000,
+      "reactions_total": 1680,
+      "trend_score": 1.8
+    },
+    "createdAt": "2025-10-07T08:00:00Z"
+  },
+  {
+    "id": "news_16",
+    "type": "news",
+    "platform": "NEWS",
+    "title": "VK Реклама добавила таргетинг по интересам в VKontakte",
+    "text": "VK представила новый инструмент машинного обучения для таргетинга рекламы. Система анализирует поведение пользователей и показывает объявления наиболее заинтересованной аудитории. Тестирование показало рост конверсии на 35%.",
+    "author": "vc.ru",
+    "url": "https://example.com/news16",
+    "category": "Ecom",
+    "metrics": {
+      "views": 189000,
+      "reactions_total": 920,
+      "trend_score": 1.5
+    },
+    "createdAt": "2025-10-06T11:00:00Z"
+  },
+  {
+    "id": "news_17",
+    "type": "news",
+    "platform": "NEWS",
+    "title": "Telegram Premium получил новые функции для бизнеса",
+    "text": "Павел Дуров анонсировал бизнес-функции в Telegram Premium: аналитика каналов, расширенные боты, приоритетная поддержка. Стоимость подписки для бизнеса — 799 рублей в месяц.",
+    "author": "ТАСС",
+    "url": "https://example.com/news17",
+    "category": "Business",
+    "metrics": {
+      "views": 423000,
+      "reactions_total": 2890,
+      "trend_score": 2.1
+    },
+    "createdAt": "2025-10-05T15:00:00Z"
+  },
+  {
+    "id": "news_18",
+    "type": "news",
+    "platform": "NEWS",
+    "title": "Российские селлеры зарабатывают до 10 млн на Amazon",
+    "text": "Исследование показало, что более 500 российских предпринимателей продают товары на Amazon с оборотом от 1 до 10 млн рублей в месяц. Самые популярные категории: электроника, товары для дома, детские игрушки.",
+    "author": "Коммерсантъ",
+    "url": "https://example.com/news18",
+    "category": "Business",
+    "metrics": {
+      "views": 298000,
+      "reactions_total": 1540,
+      "trend_score": 1.7
+    },
+    "createdAt": "2025-10-04T14:00:00Z"
+  },
+  {
+    "id": "news_19",
+    "type": "news",
+    "platform": "NEWS",
+    "title": "YouTube вводит короткие видео длиной до 3 минут",
+    "text": "YouTube Shorts расширяет максимальную длину роликов с 60 до 180 секунд. Это позволит создателям снимать более качественный контент. Обновление уже доступно в России.",
+    "author": "vc.ru",
+    "url": "https://example.com/news19",
+    "category": "Ecom",
+    "metrics": {
+      "views": 234000,
+      "reactions_total": 1120,
+      "trend_score": 1.6
+    },
+    "createdAt": "2025-10-03T16:00:00Z"
+  },
+  {
+    "id": "news_20",
+    "type": "news",
+    "platform": "NEWS",
+    "title": "Ozon запускает программу Ozon Travel для бронирования путешествий",
+    "text": "Маркетплейс Ozon выходит на рынок туризма. Пользователи смогут бронировать отели, авиабилеты и туры. Кэшбэк баллами Ozon до 10% от суммы бронирования. Запуск — 1 ноября.",
+    "author": "Ведомости",
+    "url": "https://example.com/news20",
+    "category": "Travel",
+    "metrics": {
+      "views": 312000,
+      "reactions_total": 1890,
+      "trend_score": 1.9
+    },
+    "createdAt": "2025-10-02T10:00:00Z"
+  },
+  {
+    "id": "post_21",
+    "type": "post",
+    "platform": "TT",
+    "title": "Как собрать идеальный базовый гардероб на зиму",
+    "text": "Мой зимний капсульный гардероб из 15 вещей! Всё сочетается между собой. Можно создать 50+ образов. Список вещей и где купить — в комментариях! ❄️👗 #зимнийгардероб #базовыевещи #стиль",
+    "author": "@style_winter",
+    "authorUrl": "https://tiktok.com/@style_winter",
+    "url": "https://tiktok.com/post21",
+    "category": "Fashion",
+    "metrics": {
+      "views": 1230000,
+      "reactions_total": 87000,
+      "reposts": 11000,
+      "comments": 4200,
+      "trend_score": 1.8
+    },
+    "createdAt": "2025-10-07T09:00:00Z"
+  },
+  {
+    "id": "post_22",
+    "type": "post",
+    "platform": "IG",
+    "title": "Вечерний макияж для новогодней вечеринки: пошаговый туториал",
+    "text": "Создаём эффектный вечерний макияж для праздника! Блестящие smoky eyes + nude губы. Держится всю ночь! Список косметики в описании 💫\n\n#макияж #новыйгод #вечернийобраз #красота",
+    "author": "@makeup_party",
+    "authorUrl": "https://instagram.com/makeup_party",
+    "url": "https://instagram.com/post22",
+    "category": "Beauty",
+    "metrics": {
+      "views": 1045000,
+      "reactions_total": 76000,
+      "reposts": 9200,
+      "comments": 3100,
+      "trend_score": 1.7
+    },
+    "createdAt": "2025-10-06T20:00:00Z"
+  },
+  {
+    "id": "post_23",
+    "type": "post",
+    "platform": "TG",
+    "title": "Лучшие сервисы для продвижения в TikTok в 2025",
+    "text": "Протестировал 10 сервисов для раскрутки TikTok. Вот топ-5:\n\n1. Zengram — накрутка просмотров ($20/мес)\n2. TokBooster — лайки и подписчики ($35/мес)\n3. ViewsExpert — только просмотры ($15/мес)\n4. TokPromo — комплексное SMM ($50/мес)\n5. InstaPlus — мультиплатформа ($40/мес)\n\n⚠️ Используйте осторожно, TikTok банит за накрутку!\n\nМой совет: лучше создавайте качественный контент 🎯",
+    "author": "@smm_hacks",
+    "authorUrl": "https://t.me/smm_hacks",
+    "url": "https://t.me/smm_hacks/567",
+    "category": "Business",
+    "metrics": {
+      "views": 534000,
+      "reactions_total": 16000,
+      "trend_score": 1.6
+    },
+    "createdAt": "2025-10-06T08:00:00Z"
+  },
+  {
+    "id": "post_24",
+    "type": "post",
+    "platform": "TT",
+    "title": "Простой рецепт шоколадного торта без выпечки",
+    "text": "Самый простой рецепт торта! Без духовки, из печенья и творожного крема. Готовится за 15 минут! Идеально для начинающих 🍰🍫 #рецепт #десерт #торт #легко",
+    "author": "@easy_desserts",
+    "authorUrl": "https://tiktok.com/@easy_desserts",
+    "url": "https://tiktok.com/post24",
+    "category": "Food",
+    "metrics": {
+      "views": 1980000,
+      "reactions_total": 132000,
+      "reposts": 17000,
+      "comments": 6800,
+      "trend_score": 1.9
+    },
+    "createdAt": "2025-10-05T19:00:00Z"
+  },
+  {
+    "id": "post_25",
+    "type": "post",
+    "platform": "IG",
+    "title": "DIY: перетяжка старого кресла своими руками",
+    "text": "Превратила бабушкино кресло в стильный акцент! Полная инструкция по перетяжке мебели. Потратила всего 3000₽ на ткань и материалы 🪑✨\n\nЧто понадобится:\n• Ткань для обивки\n• Степлер мебельный\n• Поролон 5см\n• Клей\n\nВидео-процесс в Reels! #diy #мебель #интерьер #своимируками",
+    "author": "@diy_home",
+    "authorUrl": "https://instagram.com/diy_home",
+    "url": "https://instagram.com/post25",
+    "category": "Home",
+    "metrics": {
+      "views": 867000,
+      "reactions_total": 58000,
+      "reposts": 7200,
+      "comments": 2400,
+      "trend_score": 1.6
+    },
+    "createdAt": "2025-10-05T12:00:00Z"
+  },
+  {
+    "id": "post_26",
+    "type": "post",
+    "platform": "TT",
+    "title": "Обзор беспроводных наушников до 5000 рублей",
+    "text": "Протестировал 5 моделей TWS наушников! Сравниваю звук, время работы, удобство. Лучшее соотношение цена/качество! 🎧 #наушники #обзор #гаджеты #tws",
+    "author": "@tech_review",
+    "authorUrl": "https://tiktok.com/@tech_review",
+    "url": "https://tiktok.com/post26",
+    "category": "Electronics",
+    "metrics": {
+      "views": 1680000,
+      "reactions_total": 114000,
+      "reposts": 14000,
+      "comments": 5200,
+      "trend_score": 1.8
+    },
+    "createdAt": "2025-10-04T16:00:00Z"
+  },
+  {
+    "id": "post_27",
+    "type": "post",
+    "platform": "IG",
+    "title": "Что купить ребенку на Новый год: топ-10 подарков 2025",
+    "text": "Составила список лучших подарков для детей 5-10 лет! 🎁\n\n1. Электросамокат\n2. VR-очки для детей\n3. Конструктор LEGO\n4. Планшет для рисования\n5. Интерактивный робот\n6. Настольные игры\n7. Книги с дополненной реальностью\n8. Спортивный уголок\n9. Микроскоп детский\n10. Музыкальный инструмент\n\nСсылки где купить дешевле — в stories! #подарки #дети #новыйгод",
+    "author": "@kids_gifts",
+    "authorUrl": "https://instagram.com/kids_gifts",
+    "url": "https://instagram.com/post27",
+    "category": "Kids",
+    "metrics": {
+      "views": 1120000,
+      "reactions_total": 79000,
+      "reposts": 10000,
+      "comments": 3600,
+      "trend_score": 1.7
+    },
+    "createdAt": "2025-10-04T13:00:00Z"
+  },
+  {
+    "id": "post_28",
+    "type": "post",
+    "platform": "TG",
+    "title": "Тренировка дома: программа на 30 дней без оборудования",
+    "text": "Бесплатная программа домашних тренировок! 💪\n\n📅 План на месяц:\n• Неделя 1-2: база (планка, приседания, отжимания)\n• Неделя 3: усложнение (выпады, берпи)\n• Неделя 4: интервальные тренировки\n\nКаждая тренировка 20-30 минут\nПодходит для новичков\nРезультат: минус 3-5 кг + рельеф\n\nПолная программа в PDF — пишите в комментариях!",
+    "author": "@fitness_home",
+    "authorUrl": "https://t.me/fitness_home",
+    "url": "https://t.me/fitness_home/890",
+    "category": "Health",
+    "metrics": {
+      "views": 678000,
+      "reactions_total": 23000,
+      "trend_score": 1.7
+    },
+    "createdAt": "2025-10-04T07:00:00Z"
+  },
+  {
+    "id": "post_29",
+    "type": "post",
+    "platform": "TT",
+    "title": "Челлендж: 1000 прыжков на скакалке за 10 минут",
+    "text": "Попробовал сделать 1000 прыжков на скакалке! Результат удивил 😅 Сколько калорий сжёг? Смотрите до конца! #челлендж #спорт #скакалка #фитнес",
+    "author": "@sport_challenge",
+    "authorUrl": "https://tiktok.com/@sport_challenge",
+    "url": "https://tiktok.com/post29",
+    "category": "Sports",
+    "metrics": {
+      "views": 2240000,
+      "reactions_total": 167000,
+      "reposts": 21000,
+      "comments": 8600,
+      "trend_score": 2.0
+    },
+    "createdAt": "2025-10-03T18:00:00Z"
+  },
+  {
+    "id": "post_30",
+    "type": "post",
+    "platform": "IG",
+    "title": "Путешествие в Сочи: гайд по лучшим местам зимой",
+    "text": "Съездила в Сочи зимой — это магия! ❄️🏔️\n\nМаршрут на 5 дней:\n• День 1: Олимпийский парк\n• День 2: Красная Поляна + горные лыжи\n• День 3: Сочи Парк (зимние аттракционы)\n• День 4: Скайпарк + экстрим\n• День 5: набережная + spa\n\nБюджет: 35000₽ на двоих\nЛучшее время: декабрь-февраль\n\nПодробный гайд в блоге 👉 ссылка в шапке",
+    "author": "@russia_travel",
+    "authorUrl": "https://instagram.com/russia_travel",
+    "url": "https://instagram.com/post30",
+    "category": "Travel",
+    "metrics": {
+      "views": 945000,
+      "reactions_total": 71000,
+      "reposts": 9100,
+      "comments": 2900,
+      "trend_score": 1.7
+    },
+    "createdAt": "2025-10-03T11:00:00Z"
+  },
+  {
+    "id": "post_31",
+    "type": "post",
+    "platform": "TT",
+    "title": "Тренд: объёмные пуховики oversized на зиму 2025",
+    "text": "Главный тренд сезона — объёмные пуховики! Показываю 5 способов носить oversized пуховик стильно. Где купить + как выбрать размер 🧥 #мода #зима #пуховик #трендсезона",
+    "author": "@fashion_trends_2025",
+    "authorUrl": "https://tiktok.com/@fashion_trends_2025",
+    "url": "https://tiktok.com/post31",
+    "category": "Fashion",
+    "metrics": {
+      "views": 2130000,
+      "reactions_total": 148000,
+      "reposts": 19000,
+      "comments": 7100,
+      "trend_score": 2.0
+    },
+    "createdAt": "2025-10-07T07:00:00Z"
+  },
+  {
+    "id": "post_32",
+    "type": "post",
+    "platform": "IG",
+    "title": "Тренды маникюра осень-зима 2025: топ-10 дизайнов",
+    "text": "Самые актуальные дизайны ногтей на сезон! 💅\n\n1. Винный бордо с золотом\n2. Nude с френчем\n3. Тёмно-зелёный матовый\n4. Глиттер и стразы\n5. Минималистичный нейл-арт\n6. Кошачий глаз\n7. Мраморный эффект\n8. Омбре с блёстками\n9. Геометрия\n10. Бархатный песок\n\nКакой ваш любимый? #маникюр #нейларт #трендыманикюра",
+    "author": "@nails_art",
+    "authorUrl": "https://instagram.com/nails_art",
+    "url": "https://instagram.com/post32",
+    "category": "Beauty",
+    "metrics": {
+      "views": 1340000,
+      "reactions_total": 94000,
+      "reposts": 12000,
+      "comments": 4500,
+      "trend_score": 1.8
+    },
+    "createdAt": "2025-10-07T06:00:00Z"
+  },
+  {
+    "id": "post_33",
+    "type": "post",
+    "platform": "TG",
+    "title": "Скандинавский стиль в интерьере: полный гайд",
+    "text": "Создаём скандинавский интерьер с нуля! 🏠\n\n🎨 Цветовая палитра:\n• Белый + серый + бежевый\n• Акценты: чёрный, синий\n\n🪑 Мебель:\n• Простые формы\n• Натуральное дерево\n• Функциональность\n\n💡 Освещение:\n• Много естественного света\n• Тёплые светильники\n• Минимализм\n\n🌿 Декор:\n• Растения\n• Текстиль (пледы, подушки)\n• Минимум аксессуаров\n\nБюджет на комнату: от 50К. Где купить — в комментариях!",
+    "author": "@scandi_home",
+    "authorUrl": "https://t.me/scandi_home",
+    "url": "https://t.me/scandi_home/234",
+    "category": "Home",
+    "metrics": {
+      "views": 789000,
+      "reactions_total": 26000,
+      "trend_score": 1.7
+    },
+    "createdAt": "2025-10-06T19:00:00Z"
+  },
+  {
+    "id": "post_34",
+    "type": "post",
+    "platform": "TT",
+    "title": "Быстрые завтраки за 5 минут: 7 идей на неделю",
+    "text": "Готовлю завтраки на всю неделю за 5 минут каждый! Быстро, вкусно, полезно 🍳☕\n\n1. Овсянка с бананом\n2. Тосты с авокадо\n3. Йогурт с гранолой\n4. Смузи боул\n5. Яичница с сыром\n6. Творожная запеканка\n7. Панкейки за 3 минуты\n\nРецепты в комментариях! #завтрак #рецепты #быстро #пп",
+    "author": "@breakfast_ideas",
+    "authorUrl": "https://tiktok.com/@breakfast_ideas",
+    "url": "https://tiktok.com/post34",
+    "category": "Food",
+    "metrics": {
+      "views": 1890000,
+      "reactions_total": 126000,
+      "reposts": 16000,
+      "comments": 6200,
+      "trend_score": 1.9
+    },
+    "createdAt": "2025-10-06T07:00:00Z"
+  },
+  {
+    "id": "post_35",
+    "type": "post",
+    "platform": "IG",
+    "title": "Как я создаю контент для Instagram: мой рабочий процесс",
+    "text": "Показываю весь процесс создания контента от идеи до публикации! 📱✨\n\n📝 Планирование:\n• Контент-план на месяц\n• Анализ трендов\n• Изучение конкурентов\n\n📸 Съёмка:\n• Телефон iPhone 14\n• Кольцевая лампа\n• Штатив с пультом\n\n✂️ Монтаж:\n• CapCut для Reels\n• VSCO для фото\n• Canva для обложек\n\n📊 Аналитика:\n• Лучшее время: 11:00, 19:00\n• Вовлечённость: вопросы в описании\n\nВопросы? Пишите в Direct!",
+    "author": "@content_creator",
+    "authorUrl": "https://instagram.com/content_creator",
+    "url": "https://instagram.com/post35",
+    "category": "Business",
+    "metrics": {
+      "views": 1560000,
+      "reactions_total": 109000,
+      "reposts": 14000,
+      "comments": 5800,
+      "trend_score": 1.9
+    },
+    "createdAt": "2025-10-05T17:00:00Z"
+  },
+  {
+    "id": "post_36",
+    "type": "post",
+    "platform": "TT",
+    "title": "ТОП-5 смартфонов до 30 000 рублей в 2025",
+    "text": "Лучшие бюджетные смартфоны! Протестировал всё: камера, производительность, батарея 📱\n\n1. Xiaomi Redmi Note 13 Pro\n2. Samsung Galaxy A54\n3. Realme 11 Pro+\n4. POCO X6 Pro\n5. Honor 90 Lite\n\nПолное сравнение и ссылки где купить — в описании! #смартфоны #обзор #гаджеты #xiaomi",
+    "author": "@phone_reviews",
+    "authorUrl": "https://tiktok.com/@phone_reviews",
+    "url": "https://tiktok.com/post36",
+    "category": "Electronics",
+    "metrics": {
+      "views": 2450000,
+      "reactions_total": 172000,
+      "reposts": 22000,
+      "comments": 9100,
+      "trend_score": 2.1
+    },
+    "createdAt": "2025-10-05T14:00:00Z"
+  },
+  {
+    "id": "post_37",
+    "type": "post",
+    "platform": "IG",
+    "title": "Развивающие игры для детей 3-5 лет: топ-10 бесплатных приложений",
+    "text": "Подборка лучших обучающих приложений для малышей! Все проверены педагогами 📱👶\n\n1. «Сказбука» — чтение\n2. «Математика для детей» — счёт\n3. «Учим цвета» — развитие\n4. «Рисовалка!» — творчество\n5. «Учим животных» — природа\n6. «Фиксики» — логика\n7. «Маша и Медведь» — игры\n8. «Пазлы для малышей»\n9. «Учим английский ABC»\n10. «Детское пианино»\n\nВсе с родительским контролем! Ссылки в stories",
+    "author": "@kids_apps",
+    "authorUrl": "https://instagram.com/kids_apps",
+    "url": "https://instagram.com/post37",
+    "category": "Kids",
+    "metrics": {
+      "views": 1230000,
+      "reactions_total": 86000,
+      "reposts": 11000,
+      "comments": 4100,
+      "trend_score": 1.8
+    },
+    "createdAt": "2025-10-04T12:00:00Z"
+  },
+  {
+    "id": "post_38",
+    "type": "post",
+    "platform": "TG",
+    "title": "Интервальное голодание 16/8: мой опыт и результаты",
+    "text": "3 месяца на интервальном голодании — делюсь результатами! ⏰\n\n📊 Результаты:\n• Минус 8 кг веса\n• Улучшение пищеварения\n• Больше энергии\n• Лучше сон\n\n🕐 Мой режим:\n• Окно питания: 12:00-20:00\n• Голодание: 20:00-12:00\n• Можно: вода, чай, кофе\n\n🍽️ Питание:\n• 2 полноценных приёма пищи\n• Белки, овощи, сложные углеводы\n• Никаких ограничений в калориях\n\n⚠️ Противопоказания:\n• Беременность\n• Диабет\n• Расстройства пищевого поведения\n\nВопросы? Пишите!",
+    "author": "@health_fasting",
+    "authorUrl": "https://t.me/health_fasting",
+    "url": "https://t.me/health_fasting/345",
+    "category": "Health",
+    "metrics": {
+      "views": 912000,
+      "reactions_total": 31000,
+      "trend_score": 1.8
+    },
+    "createdAt": "2025-10-04T08:00:00Z"
+  },
+  {
+    "id": "post_39",
+    "type": "post",
+    "platform": "TT",
+    "title": "Футбольные финты для начинающих: учимся вместе",
+    "text": "Разбираю 5 простых футбольных финтов! Повторяй и учись обыгрывать соперников ⚽🔥 #футбол #спорт #финты #тренировка #tutorial",
+    "author": "@football_skills",
+    "authorUrl": "https://tiktok.com/@football_skills",
+    "url": "https://tiktok.com/post39",
+    "category": "Sports",
+    "metrics": {
+      "views": 1780000,
+      "reactions_total": 123000,
+      "reposts": 15000,
+      "comments": 5900,
+      "trend_score": 1.9
+    },
+    "createdAt": "2025-10-03T17:00:00Z"
+  },
+  {
+    "id": "post_40",
+    "type": "post",
+    "platform": "IG",
+    "title": "Бюджетное путешествие по Европе: как съездить за 30 000₽",
+    "text": "Месяц в Европе за копейки — это реально! Делюсь лайфхаками 🌍✈️\n\n💰 Бюджет на месяц:\n• Авиабилеты: 8000₽ (лоукостеры)\n• Жильё: 12000₽ (хостелы)\n• Еда: 6000₽ (готовим сами)\n• Транспорт: 3000₽ (автобусы)\n• Развлечения: 1000₽\n\n🗺️ Маршрут:\n• Прага (5 дней)\n• Вена (4 дня)\n• Будапешт (5 дней)\n• Краков (3 дня)\n• Варшава (3 дня)\n\n💡 Лайфхаки:\n• Покупайте билеты за 3 месяца\n• Бронируйте хостелы на Hostelworld\n• Ищите free walking tours\n• Готовьте в хостелах\n\nПодробный гайд в блоге!",
+    "author": "@budget_travel",
+    "authorUrl": "https://instagram.com/budget_travel",
+    "url": "https://instagram.com/post40",
+    "category": "Travel",
+    "metrics": {
+      "views": 1890000,
+      "reactions_total": 134000,
+      "reposts": 17000,
+      "comments": 6700,
+      "trend_score": 2.0
+    },
+    "createdAt": "2025-10-03T10:00:00Z"
+  },
+  {
+    "id": "post_41",
+    "type": "post",
+    "platform": "TT",
+    "title": "Тренд: уютный стиль Cozy Girl — как одеваться комфортно и стильно",
+    "text": "Новый модный тренд — Cozy Girl aesthetic! Уют + стиль = идеальный образ для осени 🍂☕ Показываю 5 образов в стиле #cozygirl #мода #осень #уют",
+    "author": "@cozy_fashion",
+    "authorUrl": "https://tiktok.com/@cozy_fashion",
+    "url": "https://tiktok.com/post41",
+    "category": "Fashion",
+    "metrics": {
+      "views": 1670000,
+      "reactions_total": 115000,
+      "reposts": 14000,
+      "comments": 5400,
+      "trend_score": 1.9
+    },
+    "createdAt": "2025-10-02T18:00:00Z"
+  },
+  {
+    "id": "post_42",
+    "type": "post",
+    "platform": "IG",
+    "title": "Уход за кожей зимой: must-have продукты",
+    "text": "Зимний уход — это важно! Моя бьюти-рутина для холодного сезона ❄️💙\n\n1. Плотный крем для лица\n2. Гиалуроновая кислота\n3. Масло для тела\n4. Бальзам для губ SPF\n5. Увлажняющая маска 2 раза в неделю\n6. Термальная вода\n7. Крем для рук в сумке\n\nБренды и цены в карусели ➡️\n\n#уходзакожей #бьюти #зима #косметика",
+    "author": "@winter_skincare",
+    "authorUrl": "https://instagram.com/winter_skincare",
+    "url": "https://instagram.com/post42",
+    "category": "Beauty",
+    "metrics": {
+      "views": 1450000,
+      "reactions_total": 102000,
+      "reposts": 13000,
+      "comments": 4800,
+      "trend_score": 1.8
+    },
+    "createdAt": "2025-10-02T15:00:00Z"
+  },
+  {
+    "id": "post_43",
+    "type": "post",
+    "platform": "TG",
+    "title": "Как заработать на партнёрских программах: пошаговая инструкция",
+    "text": "Зарабатываю 100К+ в месяц на партнёрках. Делюсь опытом! 💰\n\n📈 Что такое партнёрка:\nВы продвигаете товар/услугу → получаете % с продаж\n\n🔝 Топ партнёрских программ:\n1. Wildberries — до 10%\n2. Ozon — до 12%\n3. AliExpress — до 15%\n4. Яндекс.Маркет — до 8%\n5. М.Видео — до 5%\n6. Lamoda — до 7%\n7. Booking.com — до 35%\n\n💡 Где продвигать:\n• Telegram-канал\n• Instagram\n• TikTok\n• YouTube\n• Блог\n\n📝 Мои советы:\n• Выбирайте свою нишу\n• Будьте честны с аудиторией\n• Тестируйте товары сами\n• Показывайте результаты\n• Давайте промокоды\n\nПодробный гайд скоро в канале!",
+    "author": "@partner_money",
+    "authorUrl": "https://t.me/partner_money",
+    "url": "https://t.me/partner_money/456",
+    "category": "Business",
+    "metrics": {
+      "views": 1120000,
+      "reactions_total": 38000,
+      "trend_score": 1.9
+    },
+    "createdAt": "2025-10-02T11:00:00Z"
+  },
+  {
+    "id": "post_44",
+    "type": "post",
+    "platform": "TT",
+    "title": "Простой рецепт пасты Карбонара как в Италии",
+    "text": "Готовлю настоящую итальянскую карбонару! Секреты идеального соуса от шеф-повара 🍝🇮🇹 Только 5 ингредиентов! #рецепт #паста #карбонара #итальянскаякухня",
+    "author": "@italian_food",
+    "authorUrl": "https://tiktok.com/@italian_food",
+    "url": "https://tiktok.com/post44",
+    "category": "Food",
+    "metrics": {
+      "views": 2120000,
+      "reactions_total": 147000,
+      "reposts": 19000,
+      "comments": 7400,
+      "trend_score": 2.0
+    },
+    "createdAt": "2025-10-02T08:00:00Z"
+  },
+  {
+    "id": "post_45",
+    "type": "post",
+    "platform": "IG",
+    "title": "Организация пространства: как навести порядок раз и навсегда",
+    "text": "Избавилась от хаоса дома! Система организации, которая работает 🏠✨\n\n📦 Этапы организации:\n1. Ревизия вещей (правило: не пользовался год = выбрось)\n2. Категоризация (одежда, книги, документы, etc)\n3. Правильное хранение (коробки, органайзеры)\n4. Маркировка всего\n5. Поддержание порядка (правило 1 минуты)\n\n🛍️ Где купить органайзеры:\n• IKEA — базовые решения\n• Wildberries — бюджетные варианты\n• Леруа Мерлен — для гаража/балкона\n\nДо/После в карусели!\n\n#организация #порядок #уборка #минимализм",
+    "author": "@organized_home",
+    "authorUrl": "https://instagram.com/organized_home",
+    "url": "https://instagram.com/post45",
+    "category": "Home",
+    "metrics": {
+      "views": 1340000,
+      "reactions_total": 94000,
+      "reposts": 12000,
+      "comments": 4600,
+      "trend_score": 1.8
+    },
+    "createdAt": "2025-10-01T16:00:00Z"
+  },
+  {
+    "id": "post_46",
+    "type": "post",
+    "platform": "TT",
+    "title": "Распаковка игровой клавиатуры за 15 000 рублей",
+    "text": "Купил топовую механическую клавиатуру для гейминга! Тестирую подсветку, переключатели, звук ⌨️🎮 Стоит ли своих денег? #гейминг #клавиатура #обзор #распаковка",
+    "author": "@gaming_setup",
+    "authorUrl": "https://tiktok.com/@gaming_setup",
+    "url": "https://tiktok.com/post46",
+    "category": "Electronics",
+    "metrics": {
+      "views": 1890000,
+      "reactions_total": 131000,
+      "reposts": 16000,
+      "comments": 6500,
+      "trend_score": 1.9
+    },
+    "createdAt": "2025-10-01T13:00:00Z"
+  },
+  {
+    "id": "post_47",
+    "type": "post",
+    "platform": "IG",
+    "title": "Подготовка к школе: что купить первокласснику (полный список)",
+    "text": "Собираем ребёнка в 1 класс! Список всего необходимого + бюджет 🎒📚\n\n✏️ Канцелярия (3000₽):\n• Рюкзак ортопедический\n• Пенал\n• Тетради, ручки, карандаши\n• Папки для тетрадей\n\n👕 Одежда (8000₽):\n• Школьная форма (2 комплекта)\n• Спортивная форма\n• Сменная обувь\n\n📱 Техника (15000₽):\n• Смарт-часы с GPS\n• Электронная книга\n\n💡 Необязательно, но полезно:\n• Термос для еды\n• Бутылка для воды\n• Ланчбокс\n\nИтого: ~26000₽\n\nГде купить дешевле — сохраняйте пост!",
+    "author": "@school_ready",
+    "authorUrl": "https://instagram.com/school_ready",
+    "url": "https://instagram.com/post47",
+    "category": "Kids",
+    "metrics": {
+      "views": 1560000,
+      "reactions_total": 109000,
+      "reposts": 14000,
+      "comments": 5200,
+      "trend_score": 1.9
+    },
+    "createdAt": "2025-10-01T10:00:00Z"
+  },
+  {
+    "id": "post_48",
+    "type": "post",
+    "platform": "TG",
+    "title": "Биохакинг для начинающих: 10 простых привычек для здоровья",
+    "text": "Прокачай своё здоровье! Биохакинг без сложных схем 🧬💊\n\n1️⃣ Питьевой режим: 2л воды/день\n2️⃣ Сон: 7-8 часов, режим\n3️⃣ Холодный душ утром: бодрость + иммунитет\n4️⃣ Прогулки 10К шагов/день\n5️⃣ Медитация 10 мин/день\n6️⃣ Омега-3: рыбий жир или льняное масло\n7️⃣ Витамин D: особенно зимой\n8️⃣ Магний: от стресса и для сна\n9️⃣ Интервальное голодание 16/8\n🔟 Tracking: приложения для отслеживания показателей\n\n📱 Приложения:\n• MyFitnessPal — питание\n• Sleep Cycle — сон\n• Headspace — медитация\n• Pacer — шаги\n\n💰 Бюджет: ~3000₽/мес на добавки\n\nРезультаты через месяц: +30% энергии, лучше сон, настроение!",
+    "author": "@biohacking_simple",
+    "authorUrl": "https://t.me/biohacking_simple",
+    "url": "https://t.me/biohacking_simple/567",
+    "category": "Health",
+    "metrics": {
+      "views": 1230000,
+      "reactions_total": 42000,
+      "trend_score": 1.9
+    },
+    "createdAt": "2025-09-30T14:00:00Z"
+  },
+  {
+    "id": "post_49",
+    "type": "post",
+    "platform": "TT",
+    "title": "Домашняя тренировка пресса: 10 минут в день",
+    "text": "Качаем пресс дома! Эффективная тренировка без оборудования. Результат за месяц 🔥💪 #пресс #тренировка #фитнес #abs #workout",
+    "author": "@abs_workout",
+    "authorUrl": "https://tiktok.com/@abs_workout",
+    "url": "https://tiktok.com/post49",
+    "category": "Sports",
+    "metrics": {
+      "views": 2340000,
+      "reactions_total": 163000,
+      "reposts": 21000,
+      "comments": 8200,
+      "trend_score": 2.1
+    },
+    "createdAt": "2025-09-30T09:00:00Z"
+  },
+  {
+    "id": "post_50",
+    "type": "post",
+    "platform": "IG",
+    "title": "Мой маршрут по Грузии на 2 недели: от Тбилиси до Батуми",
+    "text": "Идеальный маршрут по Грузии для первого раза! 🇬🇪🍷\n\n📍 Маршрут (14 дней):\n• Тбилиси (3 дня) — старый город, серные бани\n• Мцхета (1 день) — древняя столица\n• Казбеги (2 дня) — горы, Гергетская церковь\n• Кутаиси (1 день) — пещера Прометея\n• Батуми (3 дня) — море, набережная\n• Гонио (1 день) — крепость\n• Винный тур в Кахетии (3 дня)\n\n💰 Бюджет на двоих: 80000₽\n• Жильё: 30000₽ (Airbnb)\n• Еда: 20000₽\n• Транспорт: 15000₽ (аренда авто)\n• Развлечения: 15000₽\n\n🍷 Must try:\n• Хинкали, хачапури\n• Вино в погребе\n• Чача домашняя\n\nПолный гайд в блоге (ссылка в шапке)!",
+    "author": "@georgia_travel",
+    "authorUrl": "https://instagram.com/georgia_travel",
+    "url": "https://instagram.com/post50",
+    "category": "Travel",
+    "metrics": {
+      "views": 2010000,
+      "reactions_total": 142000,
+      "reposts": 18000,
+      "comments": 7100,
+      "trend_score": 2.0
+    },
+    "createdAt": "2025-09-29T12:00:00Z"
   }
 ]
-
-
