@@ -279,6 +279,98 @@
         "kpiTarget": 100,
         "kpiCurrent": 108
       }
+    },
+    {
+      "id": "camp_influencer_1",
+      "name": "Коллаборация с @fashionista_msk",
+      "type": "influencer",
+      "status": "active",
+      "startDate": "2025-10-15T00:00:00Z",
+      "endDate": "2025-11-15T00:00:00Z",
+      "linkedItemId": "creator_1",
+      "description": "Рекламная интеграция в 5 сторис + 2 поста",
+      "metrics": {
+        "totalReach": 890000,
+        "totalEngagements": 78900,
+        "cpm": 450,
+        "totalSpent": 400000,
+        "roi": 3.2,
+        "affinityScore": 87,
+        "contentPublished": 6,
+        "contentPlanned": 7,
+        "avgEngagementRate": 8.9,
+        "kpiTarget": 100,
+        "kpiCurrent": 115
+      }
+    },
+    {
+      "id": "camp_influencer_2",
+      "name": "Коллаборация с @lifestyle_queen",
+      "type": "influencer",
+      "status": "active",
+      "startDate": "2025-10-20T00:00:00Z",
+      "endDate": "2025-11-20T00:00:00Z",
+      "linkedItemId": "creator_2",
+      "description": "Серия постов про beauty продукты",
+      "metrics": {
+        "totalReach": 650000,
+        "totalEngagements": 52000,
+        "cpm": 520,
+        "totalSpent": 338000,
+        "roi": 2.8,
+        "affinityScore": 92,
+        "contentPublished": 4,
+        "contentPlanned": 5,
+        "avgEngagementRate": 8.0,
+        "kpiTarget": 100,
+        "kpiCurrent": 108
+      }
+    },
+    {
+      "id": "camp_influencer_3",
+      "name": "Коллаборация с @tech_blogger_ru",
+      "type": "influencer",
+      "status": "active",
+      "startDate": "2025-10-25T00:00:00Z",
+      "endDate": "2025-11-25T00:00:00Z",
+      "linkedItemId": "creator_3",
+      "description": "Обзор гаджетов с промокодом",
+      "metrics": {
+        "totalReach": 420000,
+        "totalEngagements": 29400,
+        "cpm": 380,
+        "totalSpent": 159600,
+        "roi": 4.1,
+        "affinityScore": 85,
+        "contentPublished": 3,
+        "contentPlanned": 4,
+        "avgEngagementRate": 7.0,
+        "kpiTarget": 100,
+        "kpiCurrent": 142
+      }
+    },
+    {
+      "id": "camp_influencer_4",
+      "name": "Коллаборация с @mama_blogger_life",
+      "type": "influencer",
+      "status": "completed",
+      "startDate": "2025-09-15T00:00:00Z",
+      "endDate": "2025-10-15T00:00:00Z",
+      "linkedItemId": "creator_5",
+      "description": "Промо детских товаров",
+      "metrics": {
+        "totalReach": 580000,
+        "totalEngagements": 46400,
+        "cpm": 490,
+        "totalSpent": 284200,
+        "roi": 3.5,
+        "affinityScore": 90,
+        "contentPublished": 5,
+        "contentPlanned": 5,
+        "avgEngagementRate": 8.0,
+        "kpiTarget": 100,
+        "kpiCurrent": 125
+      }
     }
   ]
 }

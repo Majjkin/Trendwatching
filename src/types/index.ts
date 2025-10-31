@@ -263,6 +263,14 @@ export interface CampaignMetrics {
   reviewsCount?: number; // Количество отзывов
   returnRate?: number; // Процент возвратов
   adSpend?: number; // Расход на рекламу
+  
+  // Influencer-specific metrics
+  cpm?: number; // Cost per mille (стоимость за 1000 показов)
+  totalSpent?: number; // Общий расход
+  roi?: number; // Return on investment
+  affinityScore?: number; // Индекс соответствия аудитории (0-100)
+  contentPublished?: number; // Опубликовано контента
+  contentPlanned?: number; // Запланировано контента
 }
 
 export interface Campaign {

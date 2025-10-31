@@ -1,16 +1,18 @@
 import { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import type { Creator, CreatorCategory } from '@/types';
+import type { Creator, CreatorCategory, Campaign } from '@/types';
 import { dataClient } from '@/lib/dataClient';
 import { SearchBar } from '@/components/filters/SearchBar';
 import { CreatorTable } from '@/components/creators/CreatorTable';
 import { CreatorTile } from '@/components/creators/CreatorTile';
-import { Users, TrendingUp } from 'lucide-react';
+import { InfluencerCampaignCard } from '@/components/campaigns/InfluencerCampaignCard';
+import { Users, TrendingUp, ChevronRight, Handshake } from 'lucide-react';
 
 export type CreatorSortType = 'rank' | 'subscribers' | 'growth' | 'vr' | 'er';
 
 export function CreatorsPage() {
   const [creators, setCreators] = useState<Creator[]>([]);
+  const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [creatorOfDay, setCreatorOfDay] = useState<Creator | null>(null);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -20,8 +22,13 @@ export function CreatorsPage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const creatorsData = await dataClient.getCreators();
+        const [creatorsData, campaignsData] = await Promise.all([
+          dataClient.getCreators(),
+          dataClient.getCampaigns(),
+        ]);
         setCreators(creatorsData);
+        // Фильтруем только influencer кампании
+        setCampaigns(campaignsData.filter(c => c.type === 'influencer'));
         // Set creator of day - top rated creator (rank 1)
         const topCreator = creatorsData.find(c => c.rank === 1) || creatorsData[0];
         if (topCreator) {
@@ -83,6 +90,13 @@ export function CreatorsPage() {
     { value: 'er', label: 'По ER' },
   ];
 
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
       {/* Header */}
@@ -109,6 +123,49 @@ export function CreatorsPage() {
             document.getElementById('creators-table')?.scrollIntoView({ behavior: 'smooth' });
           }}
         />
+      )}
+
+      {/* Quick Navigation */}
+      {campaigns.length > 0 && (
+        <div className="flex items-center gap-4">
+          <span className="text-sm font-medium text-tiktok-gray-600">Быстрый переход:</span>
+          <button
+            onClick={() => scrollToSection('influencer-campaigns')}
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-purple-200 hover:border-purple-300 hover:shadow-md group"
+          >
+            <Handshake className="w-4 h-4 text-purple-600 group-hover:scale-110 transition-transform" />
+            <span className="text-sm font-medium">Активные коллаборации</span>
+            <span className="text-xs px-2 py-0.5 bg-purple-600 text-white rounded-full">
+              {campaigns.length}
+            </span>
+            <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+      )}
+
+      {/* Influencer Campaigns Section */}
+      {campaigns.length > 0 && (
+        <div id="influencer-campaigns" className="scroll-mt-20">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+              <Handshake className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-tiktok-gray-900">Активные коллаборации</h2>
+              <p className="text-sm text-tiktok-gray-600">Мониторинг сотрудничества с инфлюенсерами и метрик эффективности</p>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {campaigns.map((campaign) => (
+              <InfluencerCampaignCard 
+                key={campaign.id} 
+                campaign={campaign}
+                onClick={(c) => console.log('Influencer campaign clicked:', c)}
+              />
+            ))}
+          </div>
+        </div>
       )}
 
       {/* Filters */}
