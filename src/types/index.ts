@@ -271,6 +271,17 @@ export interface CampaignMetrics {
   affinityScore?: number; // Индекс соответствия аудитории (0-100)
   contentPublished?: number; // Опубликовано контента
   contentPlanned?: number; // Запланировано контента
+  
+  // PR-specific metrics
+  mediaReach?: number; // Охват в СМИ
+  miv?: number; // Media Impact Value (медийная ценность)
+  publications?: number; // Количество публикаций
+  backlinks?: number; // Обратные ссылки
+  sentimentPositive?: number; // Позитивные упоминания (%)
+  sentimentNeutral?: number; // Нейтральные упоминания (%)
+  sentimentNegative?: number; // Негативные упоминания (%)
+  growthRate?: number; // Темп роста упоминаемости (%)
+  topMediaOutlets?: number; // Количество топовых СМИ
 }
 
 export interface Campaign {

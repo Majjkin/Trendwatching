@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import type { Item, TrackedChannel } from '@/types';
+import type { Item, TrackedChannel, Campaign } from '@/types';
 import { dataClient } from '@/lib/dataClient';
 import { useFiltersStore } from '@/store/useFiltersStore';
 import { useFilteredItems } from '@/lib/useFilteredItems';
@@ -10,10 +10,13 @@ import { Sorter } from '@/components/filters/Sorter';
 import { CardList } from '@/components/cards/CardList';
 import { TrackedChannels } from '@/components/tracked/TrackedChannels';
 import { Tile } from '@/components/cards/Tile';
+import { PRCampaignCard } from '@/components/campaigns/PRCampaignCard';
+import { Newspaper, ChevronRight } from 'lucide-react';
 
 export function NewsPage() {
   const [items, setItems] = useState<Item[]>([]);
   const [channels, setChannels] = useState<TrackedChannel[]>([]);
+  const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [newsOfHour, setNewsOfHour] = useState<Item | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -22,14 +25,17 @@ export function NewsPage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const [itemsData, channelsData] = await Promise.all([
+        const [itemsData, channelsData, campaignsData] = await Promise.all([
           dataClient.getItems(),
           dataClient.getTrackedChannels(),
+          dataClient.getCampaigns(),
         ]);
         // Filter only news items
         const newsItems = itemsData.filter(item => item.type === 'news');
         setItems(newsItems);
         setChannels(channelsData.news);
+        // Фильтруем только PR кампании
+        setCampaigns(campaignsData.filter(c => c.type === 'pr'));
         // Set news of hour (item with "Новость часа" badge)
         const newsHourItem = newsItems.find(item => item.badges?.includes('Новость часа'));
         if (newsHourItem) {
@@ -71,6 +77,13 @@ export function NewsPage() {
     document.getElementById('news-list')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -89,6 +102,49 @@ export function NewsPage() {
           subtitle="Самая актуальная новость по версии TrendWatch"
           onClick={scrollToList}
         />
+      )}
+
+      {/* Quick Navigation */}
+      {campaigns.length > 0 && (
+        <div className="flex items-center gap-4">
+          <span className="text-sm font-medium text-tiktok-gray-600">Быстрый переход:</span>
+          <button
+            onClick={() => scrollToSection('pr-campaigns')}
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-50 to-cyan-50 hover:from-blue-100 hover:to-cyan-100 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-blue-200 hover:border-blue-300 hover:shadow-md group"
+          >
+            <Newspaper className="w-4 h-4 text-blue-600 group-hover:scale-110 transition-transform" />
+            <span className="text-sm font-medium">Активные PR-кампании</span>
+            <span className="text-xs px-2 py-0.5 bg-blue-600 text-white rounded-full">
+              {campaigns.length}
+            </span>
+            <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+      )}
+
+      {/* PR Campaigns Section */}
+      {campaigns.length > 0 && (
+        <div id="pr-campaigns" className="scroll-mt-20">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center">
+              <Newspaper className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-tiktok-gray-900">Активные PR-кампании</h2>
+              <p className="text-sm text-tiktok-gray-600">Мониторинг медийного охвата и репутации бренда</p>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {campaigns.map((campaign) => (
+              <PRCampaignCard 
+                key={campaign.id} 
+                campaign={campaign}
+                onClick={(c) => console.log('PR campaign clicked:', c)}
+              />
+            ))}
+          </div>
+        </div>
       )}
 
       {/* Filters */}

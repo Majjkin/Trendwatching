@@ -371,6 +371,94 @@
         "kpiTarget": 100,
         "kpiCurrent": 125
       }
+    },
+    {
+      "id": "camp_pr_1",
+      "name": "Запуск новой коллекции в СМИ",
+      "type": "pr",
+      "status": "active",
+      "startDate": "2025-10-15T00:00:00Z",
+      "endDate": "2025-11-15T00:00:00Z",
+      "description": "PR-кампания по продвижению новой коллекции в топовых fashion-изданиях",
+      "metrics": {
+        "mediaReach": 4500000,
+        "miv": 2800000,
+        "publications": 28,
+        "backlinks": 45,
+        "sentimentPositive": 82,
+        "sentimentNeutral": 15,
+        "sentimentNegative": 3,
+        "growthRate": 156,
+        "topMediaOutlets": 12,
+        "kpiTarget": 100,
+        "kpiCurrent": 128
+      }
+    },
+    {
+      "id": "camp_pr_2",
+      "name": "Антикризисный PR",
+      "type": "pr",
+      "status": "active",
+      "startDate": "2025-10-20T00:00:00Z",
+      "endDate": "2025-11-20T00:00:00Z",
+      "description": "Работа с репутацией бренда после негативных отзывов",
+      "metrics": {
+        "mediaReach": 2100000,
+        "miv": 1200000,
+        "publications": 15,
+        "backlinks": 22,
+        "sentimentPositive": 45,
+        "sentimentNeutral": 38,
+        "sentimentNegative": 17,
+        "growthRate": 78,
+        "topMediaOutlets": 8,
+        "kpiTarget": 100,
+        "kpiCurrent": 89
+      }
+    },
+    {
+      "id": "camp_pr_3",
+      "name": "Коллаборация с селебрити",
+      "type": "pr",
+      "status": "active",
+      "startDate": "2025-10-25T00:00:00Z",
+      "endDate": "2025-11-25T00:00:00Z",
+      "description": "PR-освещение коллаборации с известной персоной",
+      "metrics": {
+        "mediaReach": 6800000,
+        "miv": 4200000,
+        "publications": 42,
+        "backlinks": 68,
+        "sentimentPositive": 91,
+        "sentimentNeutral": 8,
+        "sentimentNegative": 1,
+        "growthRate": 215,
+        "topMediaOutlets": 18,
+        "kpiTarget": 100,
+        "kpiCurrent": 152
+      }
+    },
+    {
+      "id": "camp_pr_4",
+      "name": "Благотворительная акция",
+      "type": "pr",
+      "status": "completed",
+      "startDate": "2025-09-15T00:00:00Z",
+      "endDate": "2025-10-15T00:00:00Z",
+      "description": "PR-кампания социальной ответственности бренда",
+      "metrics": {
+        "mediaReach": 3200000,
+        "miv": 1800000,
+        "publications": 24,
+        "backlinks": 38,
+        "sentimentPositive": 95,
+        "sentimentNeutral": 5,
+        "sentimentNegative": 0,
+        "growthRate": 142,
+        "topMediaOutlets": 14,
+        "kpiTarget": 100,
+        "kpiCurrent": 135
+      }
     }
   ]
 }
