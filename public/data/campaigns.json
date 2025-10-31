@@ -87,6 +87,106 @@
         "kpiTarget": 100,
         "kpiCurrent": 78
       }
+    },
+    {
+      "id": "camp_smm_1",
+      "name": "Осенние образы — TikTok контент",
+      "type": "smm",
+      "status": "active",
+      "startDate": "2025-10-20T00:00:00Z",
+      "endDate": "2025-11-20T00:00:00Z",
+      "linkedItemId": "post_9",
+      "description": "Серия креативного контента про осенние тренды для TikTok",
+      "metrics": {
+        "contentPlanCompleted": 24,
+        "contentPlanTotal": 30,
+        "avgEngagementRate": 6.8,
+        "viralCoefficient": 1.4,
+        "costPerEngagement": 3.2,
+        "reachTarget": 2000000,
+        "reachCurrent": 2340000,
+        "bestPostingTime": "18:00",
+        "postsPublished": 24,
+        "totalReach": 2340000,
+        "totalEngagements": 159120,
+        "kpiTarget": 100,
+        "kpiCurrent": 117
+      }
+    },
+    {
+      "id": "camp_smm_2",
+      "name": "Instagram Reels — Beauty тренды",
+      "type": "smm",
+      "status": "active",
+      "startDate": "2025-10-15T00:00:00Z",
+      "endDate": "2025-11-15T00:00:00Z",
+      "linkedItemId": "post_6",
+      "description": "Вирусные Reels про beauty тренды и макияж",
+      "metrics": {
+        "contentPlanCompleted": 18,
+        "contentPlanTotal": 20,
+        "avgEngagementRate": 8.2,
+        "viralCoefficient": 2.1,
+        "costPerEngagement": 2.8,
+        "reachTarget": 1500000,
+        "reachCurrent": 1820000,
+        "bestPostingTime": "19:30",
+        "postsPublished": 18,
+        "totalReach": 1820000,
+        "totalEngagements": 149240,
+        "kpiTarget": 100,
+        "kpiCurrent": 121
+      }
+    },
+    {
+      "id": "camp_smm_3",
+      "name": "YouTube Shorts — Лайфхаки",
+      "type": "smm",
+      "status": "active",
+      "startDate": "2025-10-25T00:00:00Z",
+      "endDate": "2025-11-25T00:00:00Z",
+      "linkedItemId": "post_49",
+      "description": "Серия коротких лайфхаков для YouTube Shorts",
+      "metrics": {
+        "contentPlanCompleted": 12,
+        "contentPlanTotal": 24,
+        "avgEngagementRate": 5.4,
+        "viralCoefficient": 1.2,
+        "costPerEngagement": 4.1,
+        "reachTarget": 1000000,
+        "reachCurrent": 890000,
+        "bestPostingTime": "20:00",
+        "postsPublished": 12,
+        "totalReach": 890000,
+        "totalEngagements": 48060,
+        "kpiTarget": 100,
+        "kpiCurrent": 89
+      }
+    },
+    {
+      "id": "camp_smm_4",
+      "name": "VK клипы — Музыкальные тренды",
+      "type": "smm",
+      "status": "completed",
+      "startDate": "2025-09-20T00:00:00Z",
+      "endDate": "2025-10-20T00:00:00Z",
+      "linkedItemId": "post_29",
+      "description": "Контент с трендовыми аудио для VK клипов",
+      "metrics": {
+        "contentPlanCompleted": 30,
+        "contentPlanTotal": 30,
+        "avgEngagementRate": 7.1,
+        "viralCoefficient": 1.6,
+        "costPerEngagement": 3.5,
+        "reachTarget": 800000,
+        "reachCurrent": 945000,
+        "bestPostingTime": "17:00",
+        "postsPublished": 30,
+        "totalReach": 945000,
+        "totalEngagements": 67095,
+        "kpiTarget": 100,
+        "kpiCurrent": 118
+      }
     }
   ]
 }
