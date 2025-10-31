@@ -111,20 +111,6 @@ export function SmmPage() {
         <div className="flex items-center gap-4">
           <span className="text-sm font-medium text-tiktok-gray-600">Быстрый переход:</span>
           
-          {campaigns.length > 0 && (
-            <button
-              onClick={() => scrollToSection('smm-campaigns')}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-purple-200 hover:border-purple-300 hover:shadow-md group"
-            >
-              <Sparkles className="w-4 h-4 text-purple-600 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium">Производительность контента</span>
-              <span className="text-xs px-2 py-0.5 bg-purple-600 text-white rounded-full">
-                {campaigns.length}
-              </span>
-              <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
-            </button>
-          )}
-          
           {hashtags.length > 0 && (
             <button
               onClick={() => scrollToSection('emerging-trends')}
@@ -138,31 +124,20 @@ export function SmmPage() {
               <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
             </button>
           )}
-        </div>
-      )}
-
-      {/* SMM Campaigns Section */}
-      {campaigns.length > 0 && (
-        <div id="smm-campaigns" className="scroll-mt-20">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
-              <Sparkles className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold text-tiktok-gray-900">Производительность контента</h2>
-              <p className="text-sm text-tiktok-gray-600">Отслеживайте метрики активных SMM-кампаний</p>
-            </div>
-          </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {campaigns.map((campaign) => (
-              <SmmCampaignCard 
-                key={campaign.id} 
-                campaign={campaign}
-                onClick={(c) => console.log('SMM Campaign clicked:', c)}
-              />
-            ))}
-          </div>
+          {campaigns.length > 0 && (
+            <button
+              onClick={() => scrollToSection('smm-campaigns')}
+              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-purple-200 hover:border-purple-300 hover:shadow-md group"
+            >
+              <Sparkles className="w-4 h-4 text-purple-600 group-hover:scale-110 transition-transform" />
+              <span className="text-sm font-medium">Производительность контента</span>
+              <span className="text-xs px-2 py-0.5 bg-purple-600 text-white rounded-full">
+                {campaigns.length}
+              </span>
+              <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
+            </button>
+          )}
         </div>
       )}
 
@@ -199,6 +174,31 @@ export function SmmPage() {
             ))}
           </div>
         </motion.div>
+      )}
+
+      {/* SMM Campaigns Section */}
+      {campaigns.length > 0 && (
+        <div id="smm-campaigns" className="scroll-mt-20">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+              <Sparkles className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-tiktok-gray-900">Производительность контента</h2>
+              <p className="text-sm text-tiktok-gray-600">Отслеживайте метрики активных SMM-кампаний</p>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {campaigns.map((campaign) => (
+              <SmmCampaignCard 
+                key={campaign.id} 
+                campaign={campaign}
+                onClick={(c) => console.log('SMM Campaign clicked:', c)}
+              />
+            ))}
+          </div>
+        </div>
       )}
 
       {/* Filters */}
