@@ -6,6 +6,7 @@ import type { UserProfile, Recommendation, Creator } from '@/types';
 import { dataClient } from '@/lib/dataClient';
 import { CreatorTable } from '@/components/creators/CreatorTable';
 import { RecommendationCard } from '@/components/profile/RecommendationCard';
+import { ProfileAnalyticsSummary } from '@/components/analytics/ProfileAnalyticsSummary';
 
 export function ProfilePage() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -64,6 +65,18 @@ export function ProfilePage() {
     navigate('/creators', { state: { scrollToId: creatorId } });
   };
 
+  // Profile analytics mock data
+  const profileAnalytics = {
+    personalKPI: 112,
+    kpiChange: 8.5,
+    personalROI: 3.8,
+    roiChange: 0.4,
+    teamRating: 8.7,
+    ratingChange: 0.3,
+    activeCampaigns: 5,
+    completedThisMonth: 12,
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
@@ -105,6 +118,9 @@ export function ProfilePage() {
           </div>
         </div>
       </div>
+
+      {/* Profile Analytics */}
+      <ProfileAnalyticsSummary data={profileAnalytics} />
 
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

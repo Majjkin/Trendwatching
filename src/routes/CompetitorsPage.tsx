@@ -6,6 +6,7 @@ import { dataClient } from '@/lib/dataClient';
 import { NewsCard } from '@/components/news/NewsCard';
 import { formatDate } from '@/lib/utils';
 import { useFiltersStore } from '@/store/useFiltersStore';
+import { CompetitorAnalyticsSummary } from '@/components/analytics/CompetitorAnalyticsSummary';
 
 type FilterStatus = 'all' | NewsStatus;
 type FilterCategory = 'all' | NewsCategory;
@@ -118,6 +119,18 @@ export function CompetitorsPage() {
     item => item.status !== 'pending' && item.status !== 'approved' && item.status !== 'published'
   );
 
+  // Mock data for competitor analytics
+  const competitorAnalytics = {
+    shareOfVoice: 34,
+    shareOfVoiceChange: 5.2,
+    totalMentions: 2847,
+    mentionsChange: 12.4,
+    sentimentPositive: 62,
+    sentimentNeutral: 28,
+    sentimentNegative: 10,
+    sentimentDelta: 8,
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
@@ -146,6 +159,9 @@ export function CompetitorsPage() {
           Обновить
         </button>
       </div>
+
+      {/* Competitor Analytics */}
+      <CompetitorAnalyticsSummary data={competitorAnalytics} />
 
       {/* Statistics */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-6">

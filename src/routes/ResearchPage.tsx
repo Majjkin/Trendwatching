@@ -5,6 +5,7 @@ import type { Presentation, PresentationCategory } from '@/types';
 import { dataClient } from '@/lib/dataClient';
 import { PresentationCard } from '@/components/presentations/PresentationCard';
 import { PresentationTile } from '@/components/presentations/PresentationTile';
+import { ResearchAnalyticsSummary } from '@/components/analytics/ResearchAnalyticsSummary';
 
 export function ResearchPage() {
   const [presentations, setPresentations] = useState<Presentation[]>([]);
@@ -70,6 +71,18 @@ export function ResearchPage() {
     };
   }, [presentations]);
 
+  // Research analytics mock data
+  const researchAnalytics = {
+    presentationsCreated: 24,
+    presentationsChange: 15.2,
+    totalDownloads: stats.totalDownloads,
+    downloadsChange: 28.5,
+    adoptionRate: 78,
+    adoptionChange: 12,
+    topInsight: 'Тренды 2026: Микро-инфлюенсеры и аутентичность',
+    topInsightDownloads: 342,
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
@@ -96,6 +109,9 @@ export function ResearchPage() {
           </p>
         </div>
       </div>
+
+      {/* Research Analytics */}
+      <ResearchAnalyticsSummary data={researchAnalytics} />
 
       {/* Statistics */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
