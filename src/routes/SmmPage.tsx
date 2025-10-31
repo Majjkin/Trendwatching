@@ -106,6 +106,24 @@ export function SmmPage() {
         />
       )}
 
+      {/* Quick Navigation */}
+      {campaigns.length > 0 && (
+        <div className="flex items-center gap-4">
+          <span className="text-sm font-medium text-tiktok-gray-600">Быстрый переход к аналитике:</span>
+          <button
+            onClick={() => scrollToSection('smm-campaigns')}
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-purple-200 hover:border-purple-300 hover:shadow-md group"
+          >
+            <Sparkles className="w-4 h-4 text-purple-600 group-hover:scale-110 transition-transform" />
+            <span className="text-sm font-medium">Производительность контента</span>
+            <span className="text-xs px-2 py-0.5 bg-purple-600 text-white rounded-full">
+              {campaigns.length}
+            </span>
+            <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+      )}
+
       {/* Emerging Trends Section */}
       {hashtags.length > 0 && (
         <motion.div
