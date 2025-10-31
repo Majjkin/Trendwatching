@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Item } from '@/types';
+import type { Item, Hashtag } from '@/types';
 import { Card } from './Card';
 import { motion } from 'framer-motion';
 import { Eye } from 'lucide-react';
@@ -10,9 +10,11 @@ interface CardListProps {
   onItemClick?: (item: Item) => void;
   limit?: number;
   showLoadMore?: boolean;
+  allHashtags?: Hashtag[];
+  onTrendClick?: (hashtag: Hashtag) => void;
 }
 
-export function CardList({ items, showActions = false, onItemClick, limit, showLoadMore = false }: CardListProps) {
+export function CardList({ items, showActions = false, onItemClick, limit, showLoadMore = false, allHashtags = [], onTrendClick }: CardListProps) {
   const [showAll, setShowAll] = useState(false);
   
   const shouldLimit = limit && !showAll;
@@ -36,6 +38,8 @@ export function CardList({ items, showActions = false, onItemClick, limit, showL
             item={item}
             showActions={showActions}
             onTitleClick={onItemClick ? () => onItemClick(item) : undefined}
+            allHashtags={allHashtags}
+            onTrendClick={onTrendClick}
           />
         ))}
       </div>

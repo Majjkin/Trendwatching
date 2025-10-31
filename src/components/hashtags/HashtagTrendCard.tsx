@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion';
-import { TrendingUp, TrendingDown, Minus, Hash, Eye, Heart } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, Hash, Eye, Heart, ChevronRight } from 'lucide-react';
 import type { Hashtag } from '@/types';
 import { formatNumber } from '@/lib/utils';
+import { BookmarkButton } from '@/components/bookmarks/BookmarkButton';
 
 interface HashtagTrendCardProps {
   hashtag: Hashtag;
+  onClick?: (hashtag: Hashtag) => void;
 }
 
 const categoryColors: Record<string, string> = {
@@ -16,7 +18,7 @@ const categoryColors: Record<string, string> = {
   'Технологии': 'bg-green-100 text-green-700',
 };
 
-export function HashtagTrendCard({ hashtag }: HashtagTrendCardProps) {
+export function HashtagTrendCard({ hashtag, onClick }: HashtagTrendCardProps) {
   const { metrics } = hashtag;
 
   const getRankChangeIcon = () => {
@@ -50,7 +52,8 @@ export function HashtagTrendCard({ hashtag }: HashtagTrendCardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -2 }}
-      className="card p-5 hover:shadow-md transition-all"
+      onClick={() => onClick?.(hashtag)}
+      className={`card p-5 hover:shadow-md transition-all ${onClick ? 'cursor-pointer group' : ''}`}
     >
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
@@ -67,12 +70,15 @@ export function HashtagTrendCard({ hashtag }: HashtagTrendCardProps) {
           </div>
         </div>
 
-        {/* Category */}
-        {hashtag.category && (
-          <span className={`px-2 py-1 rounded-full text-xs ${categoryColors[hashtag.category]}`}>
-            {hashtag.category}
-          </span>
-        )}
+        <div className="flex items-center gap-2">
+          {/* Category */}
+          {hashtag.category && (
+            <span className={`px-2 py-1 rounded-full text-xs ${categoryColors[hashtag.category]}`}>
+              {hashtag.category}
+            </span>
+          )}
+          <BookmarkButton item={hashtag} type="trend" />
+        </div>
       </div>
 
       {/* Hashtag */}
@@ -105,7 +111,7 @@ export function HashtagTrendCard({ hashtag }: HashtagTrendCardProps) {
       </div>
 
       {/* Metrics */}
-      <div className="grid grid-cols-2 gap-3 text-sm">
+      <div className="grid grid-cols-2 gap-3 text-sm mb-3">
         <div className="flex items-center gap-1.5 text-tiktok-gray-600">
           <Eye className="w-4 h-4" />
           <span>{formatNumber(metrics.reach)}</span>
@@ -118,6 +124,16 @@ export function HashtagTrendCard({ hashtag }: HashtagTrendCardProps) {
           Рост: +{metrics.growthRate}%
         </div>
       </div>
+
+      {/* Action Button */}
+      {onClick && (
+        <div className="pt-3 border-t border-tiktok-gray-100">
+          <button className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-tiktok-gray-50 hover:bg-tiktok-gray-100 text-tiktok-gray-700 rounded-lg transition-colors text-sm font-medium group-hover:bg-tiktok-red/10 group-hover:text-tiktok-red">
+            <span>Открыть детали</span>
+            <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+      )}
     </motion.div>
   );
 }

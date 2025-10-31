@@ -1,21 +1,15 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, Check, X, Edit, MessageCircle, Hash, Smile, Frown, Meh } from 'lucide-react';
-import type { NewsItem, NewsStatus, NewsSentiment } from '@/types';
+import { ExternalLink, MessageCircle, Hash, Smile, Frown, Meh, TrendingUp, ChevronRight } from 'lucide-react';
+import type { NewsItem, NewsSentiment, Hashtag } from '@/types';
 import { formatDate } from '@/lib/utils';
+import { BookmarkButton } from '@/components/bookmarks/BookmarkButton';
 
 interface NewsCardProps {
   item: NewsItem;
-  onApprove?: () => void;
-  onReject?: () => void;
-  onEdit?: () => void;
+  allHashtags?: Hashtag[];
+  onTrendClick?: (hashtag: Hashtag) => void;
 }
 
-const statusConfig: Record<NewsStatus, { label: string; color: string }> = {
-  pending: { label: 'Требует проверки', color: 'bg-yellow-100 text-yellow-700 border-yellow-300' },
-  approved: { label: 'Одобрено', color: 'bg-green-100 text-green-700 border-green-300' },
-  rejected: { label: 'Пропущено', color: 'bg-gray-100 text-gray-700 border-gray-300' },
-  published: { label: 'Опубликовано', color: 'bg-blue-100 text-blue-700 border-blue-300' },
-};
 
 const categoryLabels: Record<string, string> = {
   product_announce: 'Анонсы продуктов',
@@ -31,10 +25,27 @@ const sentimentConfig: Record<NewsSentiment, { label: string; icon: typeof Smile
   negative: { label: 'Отрицательный', icon: Frown, color: 'bg-red-100 text-red-700 border-red-300', emoji: '😞' },
 };
 
-export function NewsCard({ item, onApprove, onReject, onEdit }: NewsCardProps) {
-  const status = statusConfig[item.status];
+export function NewsCard({ item, allHashtags = [], onTrendClick }: NewsCardProps) {
   const summary = item.editedSummary || item.autoSummary;
   const sentiment = item.sentiment || 'neutral'; // Fallback to neutral if missing
+
+  // Находим связанные тренды по keywords из новости
+  const findRelatedTrends = (): Hashtag[] => {
+    if (!allHashtags.length || !item.keywords.length) return [];
+
+    return allHashtags
+      .filter(trend => {
+        const trendName = trend.hashtag.toLowerCase().replace('#', '');
+        return item.keywords.some(keyword => {
+          const keywordLower = keyword.toLowerCase();
+          return trendName.includes(keywordLower) || keywordLower.includes(trendName);
+        });
+      })
+      .slice(0, 3) // Показываем максимум 3 связанных тренда
+      .sort((a, b) => b.metrics.growthRate - a.metrics.growthRate); // Сортируем по росту
+  };
+
+  const relatedTrends = findRelatedTrends();
 
   return (
     <motion.div
@@ -49,9 +60,11 @@ export function NewsCard({ item, onApprove, onReject, onEdit }: NewsCardProps) {
             <span className="text-lg font-bold text-tiktok-gray-900 capitalize">
               {item.source}
             </span>
-            <span className={`badge border text-xs ${status.color}`}>
-              {status.label}
-            </span>
+            {item.relevanceScore >= 70 && (
+              <span className="badge border text-xs bg-green-100 text-green-700 border-green-300">
+                ⭐ Релевантно
+              </span>
+            )}
           </div>
           <div className="flex items-center gap-3 text-xs text-tiktok-gray-500">
             <span className="flex items-center gap-1">
@@ -62,14 +75,18 @@ export function NewsCard({ item, onApprove, onReject, onEdit }: NewsCardProps) {
             <span>{formatDate(item.detectedAt)}</span>
           </div>
         </div>
-        <a
-          href={item.originalLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-tiktok-gray-400 hover:text-tiktok-red transition-colors"
-        >
-          <ExternalLink className="w-5 h-5" />
-        </a>
+        <div className="flex items-center gap-2">
+          <BookmarkButton item={item} type="news" />
+          <a
+            href={item.originalLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-tiktok-gray-400 hover:text-tiktok-red transition-colors"
+            title="Открыть оригинал"
+          >
+            <ExternalLink className="w-5 h-5" />
+          </a>
+        </div>
       </div>
 
       {/* Summary */}
@@ -116,38 +133,31 @@ export function NewsCard({ item, onApprove, onReject, onEdit }: NewsCardProps) {
         </div>
       )}
 
-      {/* Actions */}
-      {item.status === 'pending' && (
-        <div className="flex items-center gap-2 pt-3 border-t border-tiktok-gray-200">
-          <button
-            onClick={onApprove}
-            className="btn-primary flex items-center gap-2 flex-1 justify-center"
-          >
-            <Check className="w-4 h-4" />
-            Одобрить
-          </button>
-          <button
-            onClick={onEdit}
-            className="btn-secondary flex items-center gap-2"
-          >
-            <Edit className="w-4 h-4" />
-            Редактировать
-          </button>
-          <button
-            onClick={onReject}
-            className="btn-secondary flex items-center gap-2"
-          >
-            <X className="w-4 h-4" />
-            Пропустить
-          </button>
+      {/* Related Trends */}
+      {relatedTrends.length > 0 && onTrendClick && (
+        <div className="mb-4 pt-3 border-t border-tiktok-gray-200">
+          <p className="text-xs text-tiktok-gray-500 mb-2 flex items-center gap-1">
+            <TrendingUp className="w-3 h-3" />
+            📊 Связанные тренды:
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {relatedTrends.map((trend) => (
+              <button
+                key={trend.id}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onTrendClick(trend);
+                }}
+                className="px-2 py-1 bg-tiktok-blue/10 text-tiktok-blue text-xs rounded-md hover:bg-tiktok-blue/20 flex items-center gap-1 transition-colors"
+              >
+                {trend.hashtag}
+                <ChevronRight className="w-3 h-3" />
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
-      {item.status === 'approved' && (
-        <div className="pt-3 border-t border-tiktok-gray-200 text-xs text-tiktok-gray-500">
-          Проверено: {item.reviewedBy} • {formatDate(item.reviewedAt!)}
-        </div>
-      )}
     </motion.div>
   );
 }

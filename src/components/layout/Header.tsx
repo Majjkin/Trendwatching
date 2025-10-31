@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { TrendingUp } from 'lucide-react';
+import { TrendingUp, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { PeriodFilter } from '@/components/filters/PeriodFilter';
 import { PlatformFilter } from '@/components/filters/PlatformFilter';
@@ -22,6 +22,7 @@ const navItems = [
 export function Header() {
   const location = useLocation();
   const { selectedPeriod, setPeriod, selectedPlatform, setPlatform, selectedRegion, setRegion, selectedSentiment, setSentiment } = useFiltersStore();
+  const isPromptsPage = location.pathname === '/prompts';
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-tiktok-gray-200 shadow-sm">
@@ -78,11 +79,32 @@ export function Header() {
             <PlatformFilter selected={selectedPlatform} onChange={setPlatform} />
           </div>
           
-          {/* Second row: Region + Sentiment */}
+          {/* Second row: Region + Sentiment + Prompts Bank */}
           <div className="flex items-center gap-6">
             <RegionFilter selected={selectedRegion} onChange={setRegion} />
             <div className="h-8 w-px bg-tiktok-gray-300" />
             <SentimentFilter selected={selectedSentiment} onChange={setSentiment} />
+            <div className="h-8 w-px bg-tiktok-gray-300" />
+            <Link
+              to="/prompts"
+              title="Банк промптов"
+              className={`
+                relative p-2 rounded-lg text-sm font-medium transition-all flex items-center justify-center
+                ${isPromptsPage 
+                  ? 'bg-tiktok-red text-white' 
+                  : 'bg-tiktok-gray-100 text-tiktok-gray-700 hover:bg-tiktok-gray-200'
+                }
+              `}
+            >
+              <Sparkles className="w-4 h-4" />
+              {isPromptsPage && (
+                <motion.div
+                  layoutId="activePromptsTab"
+                  className="absolute inset-0 bg-tiktok-red rounded-lg -z-10"
+                  transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
+                />
+              )}
+            </Link>
           </div>
         </div>
       </div>

@@ -11,7 +11,10 @@ import { CardList } from '@/components/cards/CardList';
 import { TrackedChannels } from '@/components/tracked/TrackedChannels';
 import { Tile } from '@/components/cards/Tile';
 import { PRCampaignCard } from '@/components/campaigns/PRCampaignCard';
-import { Newspaper, ChevronRight } from 'lucide-react';
+import { ConversationalSearchModal } from '@/components/search/ConversationalSearchModal';
+import { SavedSearchesList } from '@/components/search/SavedSearches';
+import { ReportGeneratorModal } from '@/components/reports/ReportGeneratorModal';
+import { Newspaper, ChevronRight, FileText } from 'lucide-react';
 
 export function NewsPage() {
   const [items, setItems] = useState<Item[]>([]);
@@ -19,8 +22,10 @@ export function NewsPage() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [newsOfHour, setNewsOfHour] = useState<Item | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isAISearchOpen, setIsAISearchOpen] = useState(false);
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
 
-  const { searchQuery, selectedCategories, selectedPeriod, selectedSentiment, sortBy, setSearchQuery, toggleCategory, setSortBy } = useFiltersStore();
+  const { searchQuery, selectedCategories, selectedPeriod, selectedSentiment, selectedPlatform, sortBy, setSearchQuery, toggleCategory, setSortBy } = useFiltersStore();
 
   useEffect(() => {
     async function loadData() {
@@ -92,6 +97,27 @@ export function NewsPage() {
     >
       <div className="flex items-center justify-between mb-2">
         <h1 className="text-3xl font-bold text-tiktok-gray-900">PR / Новости</h1>
+        <div className="flex items-center gap-2">
+          <SavedSearchesList
+            onLoadSearch={(search) => {
+              setSearchQuery(search.query);
+              if (search.filters.categories) {
+                search.filters.categories.forEach(cat => {
+                  if (!selectedCategories.includes(cat)) {
+                    toggleCategory(cat);
+                  }
+                });
+              }
+            }}
+          />
+          <button
+            onClick={() => setIsReportModalOpen(true)}
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white rounded-lg transition-all shadow-md hover:shadow-lg"
+          >
+            <FileText className="w-4 h-4" />
+            Отчет
+          </button>
+        </div>
       </div>
 
       {/* News of Hour Tile */}
@@ -103,6 +129,22 @@ export function NewsPage() {
           onClick={scrollToList}
         />
       )}
+
+      {/* Filters */}
+      <div className="card p-6 space-y-4">
+        <SearchBar
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder="Поиск по новостям..."
+          showSaveButton={true}
+        />
+        <CategoryChips 
+          selected={selectedCategories} 
+          onToggle={toggleCategory}
+          onAIClick={() => setIsAISearchOpen(true)}
+        />
+        <Sorter active={sortBy} onChange={setSortBy} />
+      </div>
 
       {/* Quick Navigation */}
       {campaigns.length > 0 && (
@@ -121,17 +163,6 @@ export function NewsPage() {
           </button>
         </div>
       )}
-
-      {/* Filters */}
-      <div className="card p-6 space-y-4">
-        <SearchBar
-          value={searchQuery}
-          onChange={setSearchQuery}
-          placeholder="Поиск по новостям..."
-        />
-        <CategoryChips selected={selectedCategories} onToggle={toggleCategory} />
-        <Sorter active={sortBy} onChange={setSortBy} />
-      </div>
 
       {/* Content */}
       <div id="news-list">
@@ -165,6 +196,23 @@ export function NewsPage() {
           </div>
         </div>
       )}
+
+      {/* AI Search Modal */}
+      <ConversationalSearchModal
+        isOpen={isAISearchOpen}
+        onClose={() => setIsAISearchOpen(false)}
+      />
+
+      {/* Report Generator Modal */}
+      <ReportGeneratorModal
+        isOpen={isReportModalOpen}
+        onClose={() => setIsReportModalOpen(false)}
+        currentFilters={{
+          categories: selectedCategories.length > 0 ? selectedCategories : undefined,
+          platforms: selectedPlatform !== 'ALL' ? [selectedPlatform] : undefined,
+          sentiment: selectedSentiment !== 'ALL' ? selectedSentiment : undefined,
+        }}
+      />
     </motion.div>
   );
 }

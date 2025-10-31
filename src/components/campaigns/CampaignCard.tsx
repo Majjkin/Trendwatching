@@ -11,8 +11,10 @@ export function CampaignCard({ campaign, onClick }: CampaignCardProps) {
   const { metrics } = campaign;
   
   // Вычисляем процент потраченного бюджета
-  const budgetProgress = (metrics.spent / metrics.budget) * 100;
-  const budgetLeft = metrics.budget - metrics.spent;
+  const budget = metrics.budget ?? 0;
+  const spent = metrics.spent ?? 0;
+  const budgetProgress = budget > 0 ? (spent / budget) * 100 : 0;
+  const budgetLeft = budget - spent;
   
   // Определяем статус выполнения KPI
   const kpiProgress = (metrics.kpiCurrent / metrics.kpiTarget) * 100;
@@ -85,8 +87,8 @@ export function CampaignCard({ campaign, onClick }: CampaignCardProps) {
             <span className="text-sm font-medium text-tiktok-gray-700">Бюджет</span>
           </div>
           <div className="text-sm">
-            <span className="font-bold text-tiktok-gray-900">{metrics.spent.toLocaleString()} ₽</span>
-            <span className="text-tiktok-gray-500"> / {metrics.budget.toLocaleString()} ₽</span>
+            <span className="font-bold text-tiktok-gray-900">{spent.toLocaleString()} ₽</span>
+            <span className="text-tiktok-gray-500"> / {budget.toLocaleString()} ₽</span>
           </div>
         </div>
         <div className="w-full bg-tiktok-gray-100 rounded-full h-2 overflow-hidden">
@@ -107,7 +109,7 @@ export function CampaignCard({ campaign, onClick }: CampaignCardProps) {
             <Eye className="w-3 h-3 text-tiktok-gray-500" />
           </div>
           <div className="text-lg font-bold text-tiktok-gray-900">
-            {(metrics.impressions / 1000).toFixed(0)}K
+            {metrics.impressions ? ((metrics.impressions / 1000).toFixed(0)) + 'K' : '—'}
           </div>
           <div className="text-xs text-tiktok-gray-500">Показы</div>
         </div>
@@ -117,7 +119,7 @@ export function CampaignCard({ campaign, onClick }: CampaignCardProps) {
             <MousePointer className="w-3 h-3 text-tiktok-gray-500" />
           </div>
           <div className="text-lg font-bold text-tiktok-gray-900">
-            {metrics.ctr.toFixed(1)}%
+            {metrics.ctr ? metrics.ctr.toFixed(1) + '%' : '—'}
           </div>
           <div className="text-xs text-tiktok-gray-500">CTR</div>
         </div>
@@ -127,7 +129,7 @@ export function CampaignCard({ campaign, onClick }: CampaignCardProps) {
             <ShoppingCart className="w-3 h-3 text-tiktok-gray-500" />
           </div>
           <div className="text-lg font-bold text-tiktok-gray-900">
-            {metrics.cr.toFixed(1)}%
+            {metrics.cr ? metrics.cr.toFixed(1) + '%' : '—'}
           </div>
           <div className="text-xs text-tiktok-gray-500">CR</div>
         </div>
@@ -137,7 +139,7 @@ export function CampaignCard({ campaign, onClick }: CampaignCardProps) {
             <DollarSign className="w-3 h-3 text-tiktok-gray-500" />
           </div>
           <div className="text-lg font-bold text-tiktok-gray-900">
-            {metrics.cpa.toFixed(0)} ₽
+            {metrics.cpa ? metrics.cpa.toFixed(0) + ' ₽' : '—'}
           </div>
           <div className="text-xs text-tiktok-gray-500">CPA</div>
         </div>

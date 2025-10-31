@@ -11,16 +11,25 @@ import { CardList } from '@/components/cards/CardList';
 import { Tile } from '@/components/cards/Tile';
 import { HashtagTrendCard } from '@/components/hashtags/HashtagTrendCard';
 import { SmmCampaignCard } from '@/components/campaigns/SmmCampaignCard';
-import { Hash, TrendingUp, Sparkles, ChevronRight } from 'lucide-react';
+import { TrendDetailModal } from '@/components/trends/TrendDetailModal';
+import { ConversationalSearchModal } from '@/components/search/ConversationalSearchModal';
+import { SavedSearchesList } from '@/components/search/SavedSearches';
+import { ReportGeneratorModal } from '@/components/reports/ReportGeneratorModal';
+import { Hash, TrendingUp, Sparkles, ChevronRight, FileText } from 'lucide-react';
 
 export function SmmPage() {
   const [items, setItems] = useState<Item[]>([]);
   const [postOfDay, setPostOfDay] = useState<Item | null>(null);
   const [hashtags, setHashtags] = useState<Hashtag[]>([]);
+  const [allHashtags, setAllHashtags] = useState<Hashtag[]>([]);
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedTrend, setSelectedTrend] = useState<Hashtag | null>(null);
+  const [isTrendModalOpen, setIsTrendModalOpen] = useState(false);
+  const [isAISearchOpen, setIsAISearchOpen] = useState(false);
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
 
-  const { searchQuery, selectedCategories, selectedPeriod, selectedSentiment, sortBy, setSearchQuery, toggleCategory, setSortBy } = useFiltersStore();
+  const { searchQuery, selectedCategories, selectedPeriod, selectedSentiment, selectedPlatform, sortBy, setSearchQuery, toggleCategory, setSortBy } = useFiltersStore();
 
   useEffect(() => {
     async function loadData() {
@@ -40,7 +49,10 @@ export function SmmPage() {
         } else if (viralItems.length > 0) {
           setPostOfDay(viralItems[0]);
         }
-        // Get trending hashtags (top 5 with positive growth)
+        // Get all hashtags for related trends search
+        setAllHashtags(hashtagsData);
+        
+        // Get trending hashtags (top 5 with positive growth) for display
         const trendingHashtags = hashtagsData
           .filter(h => h.metrics.trendDirection === 'up')
           .sort((a, b) => b.metrics.growthRate - a.metrics.growthRate)
@@ -88,13 +100,46 @@ export function SmmPage() {
     }
   };
 
+  const handleTrendClick = (hashtag: Hashtag) => {
+    setSelectedTrend(hashtag);
+    setIsTrendModalOpen(true);
+  };
+
+  const handleCloseTrendModal = () => {
+    setIsTrendModalOpen(false);
+    setSelectedTrend(null);
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       className="space-y-8"
     >
-      <h1 className="text-3xl font-bold text-tiktok-gray-900 mb-2">SMM & Креатив / Вирусные посты</h1>
+      <div className="flex items-center justify-between mb-2">
+        <h1 className="text-3xl font-bold text-tiktok-gray-900">SMM & Креатив / Вирусные посты</h1>
+        <div className="flex items-center gap-2">
+          <SavedSearchesList
+            onLoadSearch={(search) => {
+              setSearchQuery(search.query);
+              if (search.filters.categories) {
+                search.filters.categories.forEach(cat => {
+                  if (!selectedCategories.includes(cat)) {
+                    toggleCategory(cat);
+                  }
+                });
+              }
+            }}
+          />
+          <button
+            onClick={() => setIsReportModalOpen(true)}
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg transition-all shadow-md hover:shadow-lg"
+          >
+            <FileText className="w-4 h-4" />
+            Отчет
+          </button>
+        </div>
+      </div>
 
       {/* Post of Day Tile */}
       {postOfDay && (
@@ -105,6 +150,22 @@ export function SmmPage() {
           onClick={scrollToList}
         />
       )}
+
+      {/* Filters */}
+      <div className="card p-6 space-y-4">
+        <SearchBar
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder="Поиск вирусных постов..."
+          showSaveButton={true}
+        />
+        <CategoryChips 
+          selected={selectedCategories} 
+          onToggle={toggleCategory}
+          onAIClick={() => setIsAISearchOpen(true)}
+        />
+        <Sorter active={sortBy} onChange={setSortBy} />
+      </div>
 
       {/* Quick Navigation */}
       {campaigns.length > 0 && (
@@ -153,26 +214,26 @@ export function SmmPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             {hashtags.map((hashtag) => (
-              <HashtagTrendCard key={hashtag.id} hashtag={hashtag} />
+              <HashtagTrendCard 
+                key={hashtag.id} 
+                hashtag={hashtag} 
+                onClick={handleTrendClick}
+              />
             ))}
           </div>
         </motion.div>
       )}
 
-      {/* Filters */}
-      <div className="card p-6 space-y-4">
-        <SearchBar
-          value={searchQuery}
-          onChange={setSearchQuery}
-          placeholder="Поиск вирусных постов..."
-        />
-        <CategoryChips selected={selectedCategories} onToggle={toggleCategory} />
-        <Sorter active={sortBy} onChange={setSortBy} />
-      </div>
-
       {/* Content */}
       <div id="smm-list">
-        <CardList items={filteredItems} showActions={true} limit={10} showLoadMore={true} />
+        <CardList 
+          items={filteredItems} 
+          showActions={true} 
+          limit={10} 
+          showLoadMore={true}
+          allHashtags={allHashtags}
+          onTrendClick={handleTrendClick}
+        />
       </div>
 
       {/* SMM Campaigns Section - Аналитика */}
@@ -199,6 +260,32 @@ export function SmmPage() {
           </div>
         </div>
       )}
+
+      {/* Trend Detail Modal */}
+      {selectedTrend && (
+        <TrendDetailModal
+          hashtag={selectedTrend}
+          isOpen={isTrendModalOpen}
+          onClose={handleCloseTrendModal}
+        />
+      )}
+
+      {/* AI Search Modal */}
+      <ConversationalSearchModal
+        isOpen={isAISearchOpen}
+        onClose={() => setIsAISearchOpen(false)}
+      />
+
+      {/* Report Generator Modal */}
+      <ReportGeneratorModal
+        isOpen={isReportModalOpen}
+        onClose={() => setIsReportModalOpen(false)}
+        currentFilters={{
+          categories: selectedCategories.length > 0 ? selectedCategories : undefined,
+          platforms: selectedPlatform !== 'ALL' ? [selectedPlatform] : undefined,
+          sentiment: selectedSentiment !== 'ALL' ? selectedSentiment : undefined,
+        }}
+      />
     </motion.div>
   );
 }

@@ -1,17 +1,19 @@
 import { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { FileText, Download, TrendingUp } from 'lucide-react';
+import { FileText, Download, TrendingUp, Sparkles } from 'lucide-react';
 import type { Presentation, PresentationCategory } from '@/types';
 import { dataClient } from '@/lib/dataClient';
 import { PresentationCard } from '@/components/presentations/PresentationCard';
 import { PresentationTile } from '@/components/presentations/PresentationTile';
 import { ResearchAnalyticsSummary } from '@/components/analytics/ResearchAnalyticsSummary';
+import { ConversationalSearchModal } from '@/components/search/ConversationalSearchModal';
 
 export function ResearchPage() {
   const [presentations, setPresentations] = useState<Presentation[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<PresentationCategory | 'ALL'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isAISearchOpen, setIsAISearchOpen] = useState(false);
 
   useEffect(() => {
     async function loadData() {
@@ -136,14 +138,22 @@ export function ResearchPage() {
       {/* Search and filters */}
       <div className="card p-8 space-y-5">
         {/* Search */}
-        <div>
+        <div className="flex items-center gap-2">
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Поиск по названию, автору, тегам..."
-            className="w-full px-4 py-3 border border-tiktok-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-tiktok-red focus:border-transparent"
+            className="flex-1 px-4 py-3 border border-tiktok-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-tiktok-red focus:border-transparent"
           />
+          <button
+            onClick={() => setIsAISearchOpen(true)}
+            className="flex items-center gap-1.5 px-3 py-3 rounded-lg text-sm font-medium bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 text-purple-700 border border-purple-200 hover:border-purple-300 transition-all whitespace-nowrap"
+            title="AI Поиск"
+          >
+            <Sparkles className="w-4 h-4" />
+            AI
+          </button>
         </div>
 
         {/* Category filter */}
@@ -203,6 +213,12 @@ export function ResearchPage() {
           </p>
         </div>
       )}
+
+      {/* AI Search Modal */}
+      <ConversationalSearchModal
+        isOpen={isAISearchOpen}
+        onClose={() => setIsAISearchOpen(false)}
+      />
     </motion.div>
   );
 }

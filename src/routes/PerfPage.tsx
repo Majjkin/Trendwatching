@@ -11,6 +11,7 @@ import { Sorter } from '@/components/filters/Sorter';
 import { CardList } from '@/components/cards/CardList';
 import { TrackedChannels } from '@/components/tracked/TrackedChannels';
 import { CampaignCard } from '@/components/campaigns/CampaignCard';
+import { ConversationalSearchModal } from '@/components/search/ConversationalSearchModal';
 import { Sparkles, Zap, Radio, ChevronRight } from 'lucide-react';
 
 export function PerfPage() {
@@ -18,6 +19,7 @@ export function PerfPage() {
   const [channels, setChannels] = useState<TrackedChannel[]>([]);
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isAISearchOpen, setIsAISearchOpen] = useState(false);
   const navigate = useNavigate();
 
   const { searchQuery, selectedCategories, selectedPeriod, selectedSentiment, sortBy, setSearchQuery, toggleCategory, setSortBy } = useFiltersStore();
@@ -130,7 +132,11 @@ export function PerfPage() {
           onChange={setSearchQuery}
           placeholder="Поиск идей..."
         />
-        <CategoryChips selected={selectedCategories} onToggle={toggleCategory} />
+        <CategoryChips 
+          selected={selectedCategories} 
+          onToggle={toggleCategory}
+          onAIClick={() => setIsAISearchOpen(true)}
+        />
         <Sorter active={sortBy} onChange={setSortBy} />
       </div>
 
@@ -201,6 +207,12 @@ export function PerfPage() {
       <div id="tracked-channels" className="scroll-mt-20">
         <TrackedChannels channels={channels} />
       </div>
+
+      {/* AI Search Modal */}
+      <ConversationalSearchModal
+        isOpen={isAISearchOpen}
+        onClose={() => setIsAISearchOpen(false)}
+      />
     </motion.div>
   );
 }

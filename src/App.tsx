@@ -9,6 +9,8 @@ import { CreatorsPage } from './routes/CreatorsPage';
 import { CompetitorsPage } from './routes/CompetitorsPage';
 import { ResearchPage } from './routes/ResearchPage';
 import { ProfilePage } from './routes/ProfilePage';
+import { PromptsBankPage } from './routes/PromptsBankPage';
+import { BookmarksPage } from './components/bookmarks/BookmarksPage';
 import { GeneratorModal } from './routes/GeneratorModal';
 
 function App() {
@@ -24,7 +26,9 @@ function App() {
           <Route path="/creators" element={<CreatorsPage />} />
           <Route path="/competitors" element={<CompetitorsPage />} />
           <Route path="/research" element={<ResearchPage />} />
+          <Route path="/prompts" element={<PromptsBankPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/bookmarks" element={<BookmarksPage />} />
         </Route>
       </Routes>
       

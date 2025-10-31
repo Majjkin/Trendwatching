@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Star, TrendingUp, DollarSign, Clock, Package, Target } from 'lucide-react';
 import type { Product } from '@/types';
 import { formatNumber } from '@/lib/utils';
+import { BookmarkButton } from '@/components/bookmarks/BookmarkButton';
 
 interface ProductCardProps {
   product: Product;
@@ -69,15 +70,18 @@ export function ProductCard({ product, onProductClick }: ProductCardProps) {
             {product.description}
           </p>
         </div>
-        <a
-          href={product.sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-tiktok-gray-400 hover:text-tiktok-red transition-colors ml-2 flex-shrink-0"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <ExternalLink className="w-5 h-5" />
-        </a>
+        <div className="flex items-center gap-2 ml-2 flex-shrink-0">
+          <BookmarkButton item={product} type="product" />
+          <a
+            href={product.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-tiktok-gray-400 hover:text-tiktok-red transition-colors"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <ExternalLink className="w-5 h-5" />
+          </a>
+        </div>
       </div>
 
       {/* Metrics Grid */}

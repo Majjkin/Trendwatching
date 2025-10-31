@@ -3,14 +3,14 @@ import { TrendingUp, TrendingDown, Activity, Smile, Meh, Frown, BarChart2 } from
 
 interface CompetitorAnalyticsSummaryProps {
   data: {
-    shareOfVoice: number; // Доля голоса (%)
-    shareOfVoiceChange: number; // Изменение доли голоса
+    shareOfVoice: number; // Доля упоминаний (%)
+    shareOfVoiceChange: number; // Изменение доли упоминаний
     totalMentions: number; // Всего упоминаний
     mentionsChange: number; // Изменение упоминаний (%)
     sentimentPositive: number; // Позитивные упоминания (%)
     sentimentNeutral: number; // Нейтральные упоминания (%)
     sentimentNegative: number; // Негативные упоминания (%)
-    sentimentDelta: number; // Изменение sentiment (+ или -)
+    sentimentDelta: number; // Баланс тональности (+ или -)
   };
 }
 
@@ -36,10 +36,10 @@ export function CompetitorAnalyticsSummary({ data }: CompetitorAnalyticsSummaryP
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* Share of Voice */}
+        {/* Доля упоминаний */}
         <div className="p-4 bg-gradient-to-br from-orange-50 to-amber-50 rounded-lg">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-tiktok-gray-600 font-medium">Share of Voice</span>
+            <span className="text-sm text-tiktok-gray-600 font-medium">Доля упоминаний</span>
             {sovTrend ? (
               <TrendingUp className="w-4 h-4 text-green-600" />
             ) : (
@@ -64,10 +64,10 @@ export function CompetitorAnalyticsSummary({ data }: CompetitorAnalyticsSummaryP
           </p>
         </div>
 
-        {/* Sentiment Delta */}
+        {/* Баланс тональности */}
         <div className="p-4 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-tiktok-gray-600 font-medium">Sentiment Delta</span>
+            <span className="text-sm text-tiktok-gray-600 font-medium">Баланс тональности</span>
             {sentimentTrend ? (
               <Smile className="w-4 h-4 text-green-600" />
             ) : (

@@ -7,11 +7,13 @@ import { Widget } from '@/components/widgets/Widget';
 import { SearchBar } from '@/components/filters/SearchBar';
 import { CategoryChips } from '@/components/filters/CategoryChips';
 import { useFiltersStore } from '@/store/useFiltersStore';
+import { ConversationalSearchModal } from '@/components/search/ConversationalSearchModal';
 
 export function HomePage() {
   const [widgets, setWidgets] = useState<WidgetsConfig | null>(null);
   const [allItems, setAllItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isAISearchOpen, setIsAISearchOpen] = useState(false);
 
   const { searchQuery, selectedCategories, setSearchQuery, toggleCategory } = useFiltersStore();
 
@@ -65,8 +67,18 @@ export function HomePage() {
           onChange={setSearchQuery}
           placeholder="Поиск по всему контенту..."
         />
-        <CategoryChips selected={selectedCategories} onToggle={toggleCategory} />
+        <CategoryChips 
+          selected={selectedCategories} 
+          onToggle={toggleCategory}
+          onAIClick={() => setIsAISearchOpen(true)}
+        />
       </div>
+
+      {/* AI Search Modal */}
+      <ConversationalSearchModal
+        isOpen={isAISearchOpen}
+        onClose={() => setIsAISearchOpen(false)}
+      />
 
       {/* Widgets */}
       <div className="space-y-8">

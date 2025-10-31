@@ -7,6 +7,8 @@ import { dataClient } from '@/lib/dataClient';
 import { CreatorTable } from '@/components/creators/CreatorTable';
 import { RecommendationCard } from '@/components/profile/RecommendationCard';
 import { ProfileAnalyticsSummary } from '@/components/analytics/ProfileAnalyticsSummary';
+import { UserStats } from '@/components/profile/UserStats';
+import { PersonalRecommendations } from '@/components/profile/PersonalRecommendations';
 
 export function ProfilePage() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -119,7 +121,7 @@ export function ProfilePage() {
         </div>
       </div>
 
-      {/* Stats */}
+      {/* Stats - Избранные блогеры */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="card p-6">
           <div className="flex items-center gap-3 mb-2">
@@ -162,30 +164,40 @@ export function ProfilePage() {
         </div>
       </div>
 
-      {/* Recommendations */}
-      <div>
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 bg-gradient-to-br from-tiktok-red to-tiktok-blue rounded-lg flex items-center justify-center">
-            <Sparkles className="w-6 h-6 text-white" />
-          </div>
-          <div>
-            <h2 className="text-2xl font-bold text-tiktok-gray-900">Персональные рекомендации</h2>
-            <p className="text-sm text-tiktok-gray-600">
-              На основе анализа ваших избранных блогеров
-            </p>
-          </div>
-        </div>
+      {/* User Activity Stats */}
+      <UserStats />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {recommendations.map((rec) => (
-            <RecommendationCard
-              key={rec.id}
-              recommendation={rec}
-              onViewCreator={handleViewCreator}
-            />
-          ))}
+      {/* Recommendations - Блогеры */}
+      {recommendations.filter(r => r.type === 'creator').length > 0 && (
+        <div>
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-10 h-10 bg-gradient-to-br from-tiktok-red to-tiktok-blue rounded-lg flex items-center justify-center">
+              <Sparkles className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-tiktok-gray-900">Рекомендации блогеров</h2>
+              <p className="text-sm text-tiktok-gray-600">
+                На основе анализа ваших избранных блогеров
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {recommendations
+              .filter((rec) => rec.type === 'creator')
+              .map((rec) => (
+                <RecommendationCard
+                  key={rec.id}
+                  recommendation={rec}
+                  onViewCreator={handleViewCreator}
+                />
+              ))}
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Recommendations - Тренды и Контент */}
+      <PersonalRecommendations />
 
       {/* Favorite Creators */}
       <div>

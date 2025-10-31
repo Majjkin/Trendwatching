@@ -6,7 +6,9 @@ import { SearchBar } from '@/components/filters/SearchBar';
 import { CreatorTable } from '@/components/creators/CreatorTable';
 import { CreatorTile } from '@/components/creators/CreatorTile';
 import { InfluencerCampaignCard } from '@/components/campaigns/InfluencerCampaignCard';
-import { Users, TrendingUp, ChevronRight, Handshake } from 'lucide-react';
+import { ConversationalSearchModal } from '@/components/search/ConversationalSearchModal';
+import { Users, TrendingUp, ChevronRight, Handshake, Sparkles, FileText } from 'lucide-react';
+import { ReportGeneratorModal } from '@/components/reports/ReportGeneratorModal';
 
 export type CreatorSortType = 'rank' | 'subscribers' | 'growth' | 'vr' | 'er';
 
@@ -18,6 +20,8 @@ export function CreatorsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<CreatorCategory | 'ALL'>('ALL');
   const [sortBy, setSortBy] = useState<CreatorSortType>('rank');
+  const [isAISearchOpen, setIsAISearchOpen] = useState(false);
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
 
   useEffect(() => {
     async function loadData() {
@@ -107,9 +111,18 @@ export function CreatorsPage() {
             Актуальный рейтинг микро-блогеров в Telegram для сотрудничества
           </p>
         </div>
-        <div className="flex items-center gap-2 text-sm text-tiktok-gray-600">
-          <Users className="w-5 h-5" />
-          <span className="font-medium">{filteredCreators.length} блогеров</span>
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 text-sm text-tiktok-gray-600">
+            <Users className="w-5 h-5" />
+            <span className="font-medium">{filteredCreators.length} блогеров</span>
+          </div>
+          <button
+            onClick={() => setIsReportModalOpen(true)}
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg transition-all shadow-md hover:shadow-lg"
+          >
+            <FileText className="w-4 h-4" />
+            Отчет
+          </button>
         </div>
       </div>
 
@@ -125,32 +138,24 @@ export function CreatorsPage() {
         />
       )}
 
-      {/* Quick Navigation */}
-      {campaigns.length > 0 && (
-        <div className="flex items-center gap-4">
-          <span className="text-sm font-medium text-tiktok-gray-600">Быстрый переход к аналитике:</span>
-          <button
-            onClick={() => scrollToSection('influencer-campaigns')}
-            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-purple-200 hover:border-purple-300 hover:shadow-md group"
-          >
-            <Handshake className="w-4 h-4 text-purple-600 group-hover:scale-110 transition-transform" />
-            <span className="text-sm font-medium">Активные коллаборации</span>
-            <span className="text-xs px-2 py-0.5 bg-purple-600 text-white rounded-full">
-              {campaigns.length}
-            </span>
-            <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
-      )}
-
       {/* Filters */}
       <div className="card p-8 space-y-5">
         <div className="flex items-center gap-4 flex-wrap">
-          <SearchBar
-            value={searchQuery}
-            onChange={setSearchQuery}
-            placeholder="Поиск по названию канала..."
-          />
+          <div className="flex items-center gap-2 flex-1">
+            <SearchBar
+              value={searchQuery}
+              onChange={setSearchQuery}
+              placeholder="Поиск по названию канала..."
+            />
+            <button
+              onClick={() => setIsAISearchOpen(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 text-purple-700 border border-purple-200 hover:border-purple-300 transition-all whitespace-nowrap"
+              title="AI Поиск"
+            >
+              <Sparkles className="w-4 h-4" />
+              AI
+            </button>
+          </div>
 
           {/* Category Filter */}
           <div className="flex items-center gap-2">
@@ -194,6 +199,39 @@ export function CreatorsPage() {
           </div>
         </div>
       </div>
+
+      {/* AI Search Modal */}
+      <ConversationalSearchModal
+        isOpen={isAISearchOpen}
+        onClose={() => setIsAISearchOpen(false)}
+      />
+
+      {/* Report Generator Modal */}
+      <ReportGeneratorModal
+        isOpen={isReportModalOpen}
+        onClose={() => setIsReportModalOpen(false)}
+        currentFilters={{
+          categories: selectedCategory !== 'ALL' ? [selectedCategory] : undefined,
+        }}
+      />
+
+      {/* Quick Navigation */}
+      {campaigns.length > 0 && (
+        <div className="flex items-center gap-4">
+          <span className="text-sm font-medium text-tiktok-gray-600">Быстрый переход к аналитике:</span>
+          <button
+            onClick={() => scrollToSection('influencer-campaigns')}
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-purple-200 hover:border-purple-300 hover:shadow-md group"
+          >
+            <Handshake className="w-4 h-4 text-purple-600 group-hover:scale-110 transition-transform" />
+            <span className="text-sm font-medium">Активные коллаборации</span>
+            <span className="text-xs px-2 py-0.5 bg-purple-600 text-white rounded-full">
+              {campaigns.length}
+            </span>
+            <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+      )}
 
       {/* Table */}
       <div id="creators-table">
