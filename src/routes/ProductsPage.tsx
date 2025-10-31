@@ -137,49 +137,6 @@ export function ProductsPage() {
         </div>
       </div>
 
-      {/* Quick Navigation */}
-      {campaigns.length > 0 && (
-        <div className="flex items-center gap-4">
-          <span className="text-sm font-medium text-tiktok-gray-600">Быстрый переход:</span>
-          <button
-            onClick={() => scrollToSection('commerce-campaigns')}
-            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-50 to-emerald-50 hover:from-green-100 hover:to-emerald-100 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-green-200 hover:border-green-300 hover:shadow-md group"
-          >
-            <DollarSign className="w-4 h-4 text-green-600 group-hover:scale-110 transition-transform" />
-            <span className="text-sm font-medium">Активные продажи</span>
-            <span className="text-xs px-2 py-0.5 bg-green-600 text-white rounded-full">
-              {campaigns.length}
-            </span>
-            <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
-      )}
-
-      {/* Commerce Campaigns Section */}
-      {campaigns.length > 0 && (
-        <div id="commerce-campaigns" className="scroll-mt-20">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center">
-              <DollarSign className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold text-tiktok-gray-900">Активные продажи</h2>
-              <p className="text-sm text-tiktok-gray-600">Мониторинг коммерческих кампаний и метрик продаж</p>
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {campaigns.map((campaign) => (
-              <CommerceCampaignCard 
-                key={campaign.id} 
-                campaign={campaign}
-                onClick={(c) => console.log('Commerce campaign clicked:', c)}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* Filters */}
       <div className="card p-8 space-y-5">
         <div className="flex items-center gap-4 flex-wrap">
@@ -253,6 +210,31 @@ export function ProductsPage() {
           <p className="text-sm text-tiktok-gray-500 mt-2">
             Попробуйте изменить параметры поиска или фильтры
           </p>
+        </div>
+      )}
+
+      {/* Commerce Campaigns Section - Аналитика */}
+      {campaigns.length > 0 && (
+        <div id="commerce-campaigns" className="scroll-mt-20">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center">
+              <DollarSign className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-tiktok-gray-900">Активные продажи</h2>
+              <p className="text-sm text-tiktok-gray-600">Мониторинг коммерческих кампаний и метрик продаж</p>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {campaigns.map((campaign) => (
+              <CommerceCampaignCard 
+                key={campaign.id} 
+                campaign={campaign}
+                onClick={(c) => console.log('Commerce campaign clicked:', c)}
+              />
+            ))}
+          </div>
         </div>
       )}
     </motion.div>

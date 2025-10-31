@@ -134,39 +134,6 @@ export function PerfPage() {
         <Sorter active={sortBy} onChange={setSortBy} />
       </div>
 
-      {/* Quick Navigation */}
-      <div className="flex items-center gap-4">
-        <span className="text-sm font-medium text-tiktok-gray-600">Быстрый переход:</span>
-        
-        {campaigns.length > 0 && (
-          <button
-            onClick={() => scrollToSection('campaigns')}
-            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-tiktok-red/10 to-tiktok-blue/10 hover:from-tiktok-red/20 hover:to-tiktok-blue/20 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-tiktok-red/20 hover:border-tiktok-red/30 hover:shadow-md group"
-          >
-            <Zap className="w-4 h-4 text-tiktok-red group-hover:scale-110 transition-transform" />
-            <span className="text-sm font-medium">Активные кампании</span>
-            <span className="text-xs px-2 py-0.5 bg-tiktok-red text-white rounded-full">
-              {campaigns.length}
-            </span>
-            <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
-          </button>
-        )}
-        
-        {channels.length > 0 && (
-          <button
-            onClick={() => scrollToSection('tracked-channels')}
-            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-50 to-purple-50 hover:from-blue-100 hover:to-purple-100 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-blue-200 hover:border-blue-300 hover:shadow-md group"
-          >
-            <Radio className="w-4 h-4 text-blue-600 group-hover:scale-110 transition-transform" />
-            <span className="text-sm font-medium">Отслеживаемые каналы</span>
-            <span className="text-xs px-2 py-0.5 bg-blue-600 text-white rounded-full">
-              {channels.length}
-            </span>
-            <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
-          </button>
-        )}
-      </div>
-
       {/* Content */}
       <CardList items={filteredItems} showActions={true} limit={10} showLoadMore={true} />
 

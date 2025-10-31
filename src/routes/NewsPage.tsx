@@ -104,25 +104,26 @@ export function NewsPage() {
         />
       )}
 
-      {/* Quick Navigation */}
-      {campaigns.length > 0 && (
-        <div className="flex items-center gap-4">
-          <span className="text-sm font-medium text-tiktok-gray-600">Быстрый переход:</span>
-          <button
-            onClick={() => scrollToSection('pr-campaigns')}
-            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-50 to-cyan-50 hover:from-blue-100 hover:to-cyan-100 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-blue-200 hover:border-blue-300 hover:shadow-md group"
-          >
-            <Newspaper className="w-4 h-4 text-blue-600 group-hover:scale-110 transition-transform" />
-            <span className="text-sm font-medium">Активные PR-кампании</span>
-            <span className="text-xs px-2 py-0.5 bg-blue-600 text-white rounded-full">
-              {campaigns.length}
-            </span>
-            <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
-      )}
+      {/* Filters */}
+      <div className="card p-6 space-y-4">
+        <SearchBar
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder="Поиск по новостям..."
+        />
+        <CategoryChips selected={selectedCategories} onToggle={toggleCategory} />
+        <Sorter active={sortBy} onChange={setSortBy} />
+      </div>
 
-      {/* PR Campaigns Section */}
+      {/* Content */}
+      <div id="news-list">
+        <CardList items={filteredItems} showActions={true} limit={10} showLoadMore={true} />
+      </div>
+
+      {/* Tracked Channels */}
+      <TrackedChannels channels={channels} />
+
+      {/* PR Campaigns Section - Аналитика */}
       {campaigns.length > 0 && (
         <div id="pr-campaigns" className="scroll-mt-20">
           <div className="flex items-center gap-3 mb-6">
@@ -146,25 +147,6 @@ export function NewsPage() {
           </div>
         </div>
       )}
-
-      {/* Filters */}
-      <div className="card p-6 space-y-4">
-        <SearchBar
-          value={searchQuery}
-          onChange={setSearchQuery}
-          placeholder="Поиск по новостям..."
-        />
-        <CategoryChips selected={selectedCategories} onToggle={toggleCategory} />
-        <Sorter active={sortBy} onChange={setSortBy} />
-      </div>
-
-      {/* Content */}
-      <div id="news-list">
-        <CardList items={filteredItems} showActions={true} limit={10} showLoadMore={true} />
-      </div>
-
-      {/* Tracked Channels */}
-      <TrackedChannels channels={channels} />
     </motion.div>
   );
 }

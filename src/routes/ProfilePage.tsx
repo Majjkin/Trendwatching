@@ -119,9 +119,6 @@ export function ProfilePage() {
         </div>
       </div>
 
-      {/* Profile Analytics */}
-      <ProfileAnalyticsSummary data={profileAnalytics} />
-
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="card p-6">
@@ -215,6 +212,9 @@ export function ProfilePage() {
           </div>
         )}
       </div>
+
+      {/* Profile Analytics - Аналитика */}
+      <ProfileAnalyticsSummary data={profileAnalytics} />
     </motion.div>
   );
 }

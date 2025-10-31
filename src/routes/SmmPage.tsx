@@ -106,41 +106,6 @@ export function SmmPage() {
         />
       )}
 
-      {/* Quick Navigation */}
-      {(campaigns.length > 0 || hashtags.length > 0) && (
-        <div className="flex items-center gap-4">
-          <span className="text-sm font-medium text-tiktok-gray-600">Быстрый переход:</span>
-          
-          {hashtags.length > 0 && (
-            <button
-              onClick={() => scrollToSection('emerging-trends')}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-tiktok-red/10 to-tiktok-blue/10 hover:from-tiktok-red/20 hover:to-tiktok-blue/20 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-tiktok-red/20 hover:border-tiktok-red/30 hover:shadow-md group"
-            >
-              <Hash className="w-4 h-4 text-tiktok-red group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium">Зарождающиеся тренды</span>
-              <span className="text-xs px-2 py-0.5 bg-tiktok-red text-white rounded-full">
-                {hashtags.length}
-              </span>
-              <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
-            </button>
-          )}
-          
-          {campaigns.length > 0 && (
-            <button
-              onClick={() => scrollToSection('smm-campaigns')}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-purple-200 hover:border-purple-300 hover:shadow-md group"
-            >
-              <Sparkles className="w-4 h-4 text-purple-600 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium">Производительность контента</span>
-              <span className="text-xs px-2 py-0.5 bg-purple-600 text-white rounded-full">
-                {campaigns.length}
-              </span>
-              <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
-            </button>
-          )}
-        </div>
-      )}
-
       {/* Emerging Trends Section */}
       {hashtags.length > 0 && (
         <motion.div
@@ -176,7 +141,23 @@ export function SmmPage() {
         </motion.div>
       )}
 
-      {/* SMM Campaigns Section */}
+      {/* Filters */}
+      <div className="card p-6 space-y-4">
+        <SearchBar
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder="Поиск вирусных постов..."
+        />
+        <CategoryChips selected={selectedCategories} onToggle={toggleCategory} />
+        <Sorter active={sortBy} onChange={setSortBy} />
+      </div>
+
+      {/* Content */}
+      <div id="smm-list">
+        <CardList items={filteredItems} showActions={true} limit={10} showLoadMore={true} />
+      </div>
+
+      {/* SMM Campaigns Section - Аналитика */}
       {campaigns.length > 0 && (
         <div id="smm-campaigns" className="scroll-mt-20">
           <div className="flex items-center gap-3 mb-6">
@@ -200,22 +181,6 @@ export function SmmPage() {
           </div>
         </div>
       )}
-
-      {/* Filters */}
-      <div className="card p-6 space-y-4">
-        <SearchBar
-          value={searchQuery}
-          onChange={setSearchQuery}
-          placeholder="Поиск вирусных постов..."
-        />
-        <CategoryChips selected={selectedCategories} onToggle={toggleCategory} />
-        <Sorter active={sortBy} onChange={setSortBy} />
-      </div>
-
-      {/* Content */}
-      <div id="smm-list">
-        <CardList items={filteredItems} showActions={true} limit={10} showLoadMore={true} />
-      </div>
     </motion.div>
   );
 }
