@@ -187,6 +187,98 @@
         "kpiTarget": 100,
         "kpiCurrent": 118
       }
+    },
+    {
+      "id": "camp_commerce_1",
+      "name": "Зимняя коллекция одежды",
+      "type": "commerce",
+      "status": "active",
+      "startDate": "2025-10-15T00:00:00Z",
+      "endDate": "2025-12-15T00:00:00Z",
+      "description": "Продажи зимней коллекции через маркетплейсы",
+      "metrics": {
+        "revenue": 2450000,
+        "orders": 487,
+        "averageCheck": 5030,
+        "conversion": 3.8,
+        "margin": 42,
+        "roas": 4.2,
+        "rating": 4.7,
+        "reviewsCount": 234,
+        "returnRate": 8,
+        "adSpend": 583000,
+        "kpiTarget": 100,
+        "kpiCurrent": 118
+      }
+    },
+    {
+      "id": "camp_commerce_2",
+      "name": "Умные гаджеты - распродажа",
+      "type": "commerce",
+      "status": "active",
+      "startDate": "2025-10-20T00:00:00Z",
+      "endDate": "2025-11-20T00:00:00Z",
+      "description": "Акция на умные гаджеты с Aliexpress",
+      "metrics": {
+        "revenue": 1890000,
+        "orders": 342,
+        "averageCheck": 5526,
+        "conversion": 4.2,
+        "margin": 35,
+        "roas": 3.8,
+        "rating": 4.5,
+        "reviewsCount": 187,
+        "returnRate": 12,
+        "adSpend": 497000,
+        "kpiTarget": 100,
+        "kpiCurrent": 105
+      }
+    },
+    {
+      "id": "camp_commerce_3",
+      "name": "Корейская косметика WB",
+      "type": "commerce",
+      "status": "active",
+      "startDate": "2025-10-25T00:00:00Z",
+      "endDate": "2025-11-25T00:00:00Z",
+      "description": "Продвижение корейской косметики на Wildberries",
+      "metrics": {
+        "revenue": 980000,
+        "orders": 623,
+        "averageCheck": 1573,
+        "conversion": 5.1,
+        "margin": 48,
+        "roas": 5.6,
+        "rating": 4.8,
+        "reviewsCount": 412,
+        "returnRate": 5,
+        "adSpend": 175000,
+        "kpiTarget": 100,
+        "kpiCurrent": 142
+      }
+    },
+    {
+      "id": "camp_commerce_4",
+      "name": "Товары для дома Ozon",
+      "type": "commerce",
+      "status": "completed",
+      "startDate": "2025-09-15T00:00:00Z",
+      "endDate": "2025-10-15T00:00:00Z",
+      "description": "Сезонная акция товаров для дома",
+      "metrics": {
+        "revenue": 3200000,
+        "orders": 892,
+        "averageCheck": 3587,
+        "conversion": 3.2,
+        "margin": 38,
+        "roas": 3.5,
+        "rating": 4.6,
+        "reviewsCount": 567,
+        "returnRate": 9,
+        "adSpend": 914000,
+        "kpiTarget": 100,
+        "kpiCurrent": 108
+      }
     }
   ]
 }

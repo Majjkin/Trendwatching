@@ -228,16 +228,41 @@ export type CampaignStatus = 'active' | 'paused' | 'completed' | 'draft';
 export type CampaignType = 'performance' | 'smm' | 'pr' | 'influencer' | 'commerce';
 
 export interface CampaignMetrics {
-  budget: number; // Общий бюджет
-  spent: number; // Потрачено
-  impressions: number; // Показы
-  clicks: number; // Клики
-  ctr: number; // CTR (%)
-  conversions: number; // Конверсии
-  cr: number; // CR (%)
-  cpa: number; // CPA (cost per acquisition)
+  budget?: number; // Общий бюджет
+  spent?: number; // Потрачено
+  impressions?: number; // Показы
+  clicks?: number; // Клики
+  ctr?: number; // CTR (%)
+  conversions?: number; // Конверсии
+  cr?: number; // CR (%)
+  cpa?: number; // CPA (cost per acquisition)
   kpiTarget: number; // Целевой KPI (%)
   kpiCurrent: number; // Текущий KPI (%)
+  
+  // SMM-specific metrics
+  contentPlanCompleted?: number; // Выполнено постов по контент-плану
+  contentPlanTotal?: number; // Всего постов в контент-плане
+  avgEngagementRate?: number; // Средний ER (%)
+  viralCoefficient?: number; // Коэффициент виральности
+  costPerEngagement?: number; // Стоимость вовлечения
+  reachTarget?: number; // Целевой охват
+  reachCurrent?: number; // Текущий охват
+  bestPostingTime?: string; // Лучшее время публикации
+  postsPublished?: number; // Опубликовано постов
+  totalReach?: number; // Общий охват
+  totalEngagements?: number; // Общее вовлечение
+  
+  // Commerce-specific metrics
+  revenue?: number; // Выручка
+  orders?: number; // Количество заказов
+  averageCheck?: number; // Средний чек
+  conversion?: number; // Конверсия (%)
+  margin?: number; // Маржа (%)
+  roas?: number; // ROAS (return on ad spend)
+  rating?: number; // Рейтинг товара
+  reviewsCount?: number; // Количество отзывов
+  returnRate?: number; // Процент возвратов
+  adSpend?: number; // Расход на рекламу
 }
 
 export interface Campaign {

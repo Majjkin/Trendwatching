@@ -1,15 +1,17 @@
 import { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import type { Product, ProductCategory } from '@/types';
+import type { Product, ProductCategory, Campaign } from '@/types';
 import { dataClient } from '@/lib/dataClient';
 import { SearchBar } from '@/components/filters/SearchBar';
 import { ProductCard } from '@/components/products/ProductCard';
-import { ShoppingBag, TrendingUp, Star, DollarSign } from 'lucide-react';
+import { CommerceCampaignCard } from '@/components/campaigns/CommerceCampaignCard';
+import { ShoppingBag, TrendingUp, Star, DollarSign, ChevronRight } from 'lucide-react';
 
 export type ProductSortType = 'trend' | 'rating' | 'price' | 'margin' | 'reviews' | 'new';
 
 export function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | 'ALL'>('ALL');
@@ -18,8 +20,13 @@ export function ProductsPage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const productsData = await dataClient.getProducts();
+        const [productsData, campaignsData] = await Promise.all([
+          dataClient.getProducts(),
+          dataClient.getCampaigns(),
+        ]);
         setProducts(productsData);
+        // Фильтруем только commerce кампании
+        setCampaigns(campaignsData.filter(c => c.type === 'commerce'));
       } catch (error) {
         console.error('Failed to load products:', error);
       } finally {
@@ -107,6 +114,13 @@ export function ProductsPage() {
     window.open(product.sourceUrl, '_blank');
   };
 
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
       {/* Header */}
@@ -122,6 +136,49 @@ export function ProductsPage() {
           <span className="font-medium">{filteredAndSortedProducts.length} товаров</span>
         </div>
       </div>
+
+      {/* Quick Navigation */}
+      {campaigns.length > 0 && (
+        <div className="flex items-center gap-4">
+          <span className="text-sm font-medium text-tiktok-gray-600">Быстрый переход:</span>
+          <button
+            onClick={() => scrollToSection('commerce-campaigns')}
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-50 to-emerald-50 hover:from-green-100 hover:to-emerald-100 text-tiktok-gray-900 rounded-lg transition-all duration-200 border border-green-200 hover:border-green-300 hover:shadow-md group"
+          >
+            <DollarSign className="w-4 h-4 text-green-600 group-hover:scale-110 transition-transform" />
+            <span className="text-sm font-medium">Активные продажи</span>
+            <span className="text-xs px-2 py-0.5 bg-green-600 text-white rounded-full">
+              {campaigns.length}
+            </span>
+            <ChevronRight className="w-4 h-4 text-tiktok-gray-400 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+      )}
+
+      {/* Commerce Campaigns Section */}
+      {campaigns.length > 0 && (
+        <div id="commerce-campaigns" className="scroll-mt-20">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center">
+              <DollarSign className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-tiktok-gray-900">Активные продажи</h2>
+              <p className="text-sm text-tiktok-gray-600">Мониторинг коммерческих кампаний и метрик продаж</p>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {campaigns.map((campaign) => (
+              <CommerceCampaignCard 
+                key={campaign.id} 
+                campaign={campaign}
+                onClick={(c) => console.log('Commerce campaign clicked:', c)}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Filters */}
       <div className="card p-8 space-y-5">
